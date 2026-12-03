@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>அருணைக் குரல் | Arunai Kural Digital Hub - Ganesh CSC, Land Survey & Matrimony</title>
+  <title>அருணைக் குரல் | Arunai Kural Digital Hub - Ganesh CSC & e-Sevai</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -91,9 +91,7 @@
     .side-ad-box {
       background: #fff; border-radius: 10px; overflow: hidden; border: 1px solid #cbd5e1;
       box-shadow: 0 2px 8px rgba(0,0,0,0.07); cursor: pointer; text-align: center;
-      transition: transform 0.2s;
     }
-    .side-ad-box:hover { transform: scale(1.03); }
     .side-ad-box img { width: 100%; height: 240px; object-fit: cover; display: block; }
     .side-ad-caption { padding: 7px; font-size: 0.75rem; font-weight: 700; color: #0b3960; background: #fffbeb; }
 
@@ -110,9 +108,7 @@
       background: linear-gradient(120deg, #fffbeb, #eff6ff); cursor: pointer;
     }
     .ad-slide.active { display: block; animation: fadeIn 0.35s; }
-    .ad-slide img.ad-banner-img {
-      width: 100%; max-height: 155px; object-fit: cover; border-radius: 8px; margin-bottom: 8px;
-    }
+    .ad-slide img.ad-banner-img { width: 100%; max-height: 155px; object-fit: cover; border-radius: 8px; margin-bottom: 8px; }
     .ad-tag {
       display: inline-block; background: var(--primary); color: #fff;
       font-size: 0.68rem; padding: 2px 8px; border-radius: 20px; margin-bottom: 4px;
@@ -124,28 +120,18 @@
       padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700;
     }
     .ad-dots { text-align: center; padding: 3px 0 10px; }
-    .dot {
-      height: 7px; width: 7px; margin: 0 2px; background-color: #cbd5e1;
-      border-radius: 50%; display: inline-block; cursor: pointer;
-    }
+    .dot { height: 7px; width: 7px; margin: 0 2px; background-color: #cbd5e1; border-radius: 50%; display: inline-block; cursor: pointer; }
     .dot.active { background-color: var(--primary); width: 16px; border-radius: 4px; }
 
-    .thumb-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; margin-bottom: 16px;
-    }
+    .thumb-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; margin-bottom: 16px; }
     @media (min-width: 680px) { .thumb-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; } }
     .thumb-card {
       background: #fff; border-radius: 12px; overflow: hidden;
       border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-      cursor: pointer; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      cursor: pointer; transition: transform 0.25s ease, box-shadow 0.25s ease;
       display: flex; flex-direction: column;
     }
-    .thumb-card:hover {
-      transform: scale(1.06);
-      box-shadow: 0 10px 22px rgba(15, 76, 129, 0.22);
-      border-color: var(--primary);
-      z-index: 5;
-    }
+    .thumb-card:hover { transform: scale(1.06); box-shadow: 0 10px 22px rgba(15, 76, 129, 0.22); border-color: var(--primary); z-index: 5; }
     .thumb-img { width: 100%; height: 105px; object-fit: cover; background: #e2e8f0; }
     .thumb-body { padding: 9px 8px; text-align: center; flex: 1; display: flex; flex-direction: column; justify-content: center; }
     .thumb-title { font-size: 0.82rem; font-weight: 800; color: #0b3960; line-height: 1.3; }
@@ -188,6 +174,7 @@
       margin: 14px 0 8px; padding-left: 8px; border-left: 4px solid var(--secondary);
     }
 
+    /* Interactive Crop & Signature Canvas */
     .crop-stage {
       position: relative; width: 100%; max-width: 340px; margin: 10px auto;
       border: 2px dashed var(--primary); border-radius: 8px; overflow: hidden;
@@ -195,6 +182,22 @@
     }
     .crop-stage canvas { display: block; width: 100%; cursor: crosshair; }
 
+    .sig-pad-wrap {
+      border: 2px dashed #0f4c81; border-radius: 8px; background: #fff;
+      padding: 6px; text-align: center; margin-top: 8px;
+    }
+    .sig-pad-wrap canvas {
+      width: 100%; max-width: 320px; height: 110px; background: #f8fafc;
+      border: 1px solid #cbd5e1; touch-action: none; cursor: crosshair;
+    }
+
+    /* Embedded Self-Declaration Box inside e-Sevai Form */
+    .decl-preview {
+      background: #fffbeb; border: 1.5px solid #f59e0b; padding: 14px; border-radius: 8px;
+      margin-top: 12px; font-size: 0.84rem; line-height: 1.7;
+    }
+
+    /* Matrimony */
     .matri-hero {
       background: linear-gradient(135deg, #6b0f2b, #a4133c);
       color: #fff; border-radius: 12px; padding: 16px; margin-bottom: 12px;
@@ -209,28 +212,15 @@
       background: #fff; border-radius: 12px; overflow: hidden;
       border: 1px solid #f3d5dc; box-shadow: 0 3px 10px rgba(139,30,63,0.08);
     }
-    .matri-top {
-      display: flex; gap: 12px; padding: 12px; background: #fff8fa; border-bottom: 1px solid #fce7f3;
-    }
-    .matri-avatar {
-      width: 78px; height: 92px; border-radius: 8px; object-fit: cover;
-      border: 2px solid #ffb703; background: #f1f5f9; flex-shrink: 0;
-    }
-    .matri-id {
-      display: inline-block; background: var(--matri); color: #fff;
-      font-size: 0.7rem; padding: 2px 8px; border-radius: 4px; font-weight: 700;
-    }
+    .matri-top { display: flex; gap: 12px; padding: 12px; background: #fff8fa; border-bottom: 1px solid #fce7f3; }
+    .matri-avatar { width: 78px; height: 92px; border-radius: 8px; object-fit: cover; border: 2px solid #ffb703; background: #f1f5f9; flex-shrink: 0; }
+    .matri-id { display: inline-block; background: var(--matri); color: #fff; font-size: 0.7rem; padding: 2px 8px; border-radius: 4px; font-weight: 700; }
     .matri-details { padding: 10px 12px; font-size: 0.8rem; color: #334155; }
     .matri-actions { padding: 8px 12px 12px; display: flex; gap: 6px; flex-wrap: wrap; }
 
     .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 0.7rem; font-weight: 700; }
     .badge-edu { background: #e0e7ff; color: #3730a3; }
     .badge-drive { background: #fef3c7; color: #92400e; }
-
-    .decl-preview {
-      background: #fff; border: 1px solid #94a3b8; padding: 14px; border-radius: 8px;
-      margin-top: 10px; font-size: 0.84rem; line-height: 1.7;
-    }
 
     .modal-bg {
       display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.68);
@@ -262,10 +252,7 @@
       background: #fff; border-radius: 14px; box-shadow: 0 8px 25px rgba(0,0,0,0.25);
       border: 1px solid #cbd5e1; z-index: 1000; overflow: hidden;
     }
-    .ai-header {
-      background: #0b3960; color: #fff; padding: 10px 14px; font-weight: 700;
-      font-size: 0.85rem; display: flex; justify-content: space-between;
-    }
+    .ai-header { background: #0b3960; color: #fff; padding: 10px 14px; font-weight: 700; font-size: 0.85rem; display: flex; justify-content: space-between; }
     .ai-messages { height: 210px; overflow-y: auto; padding: 10px; font-size: 0.8rem; background: #f8fafc; }
     .msg-bot { background: #e0f2fe; color: #0c4a6e; padding: 8px 10px; border-radius: 10px 10px 10px 2px; margin-bottom: 8px; }
     .msg-user { background: #0f4c81; color: #fff; padding: 8px 10px; border-radius: 10px 10px 2px 10px; margin-bottom: 8px; text-align: right; }
@@ -275,20 +262,13 @@
     .ai-input-row input { flex: 1; border: none; padding: 8px 10px; font-size: 0.82rem; font-family: inherit; }
     .ai-input-row button { background: var(--primary); color: #fff; border: none; padding: 0 12px; font-weight: 700; cursor: pointer; }
 
-    footer {
-      background: #0f172a; color: #cbd5e1; text-align: center;
-      padding: 18px 12px; margin-top: 22px; font-size: 0.78rem;
-    }
+    footer { background: #0f172a; color: #cbd5e1; text-align: center; padding: 18px 12px; margin-top: 22px; font-size: 0.78rem; }
     footer a { color: #38bdf8; text-decoration: none; }
-    .admin-footer-btn {
-      margin-top: 12px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3);
-      color: #fff; padding: 6px 14px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; font-family: inherit;
-    }
+    .admin-footer-btn { margin-top: 12px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 6px 14px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; font-family: inherit; }
     @keyframes fadeIn { from { opacity: 0.4; } to { opacity: 1; } }
     @media print {
       header, .nav-wrapper, .ticker-wrap, .ad-slider, .ad-dots, .no-print, .ai-fab, .bottom-bar, .side-ad-col, footer { display: none !important; }
       body { background: #fff; padding: 0; }
-      .decl-preview { border: none; font-size: 14pt; }
     }
   </style>
 </head>
@@ -300,13 +280,13 @@
     <div class="brand-logo" id="siteLogo">அகு</div>
     <div>
       <h1 data-ta="ARUNAI KURAL DIGITAL HUB (அருணைக் குரல்)" data-en="ARUNAI KURAL DIGITAL HUB">ARUNAI KURAL DIGITAL HUB (அருணைக் குரல்)</h1>
-      <p data-ta="Ganesh CSC & e-Sevai • எண் 500, பஜார் வீதி, வடமாதிமங்கலம் - 606907" data-en="Ganesh CSC & e-Sevai • No. 500, Bazaar Street, Vadamathimangalam - 606907">Ganesh CSC & e-Sevai • எண் 500, பஜார் வீதி, வடமாதிமங்கலம் - 606907</p>
+      <p>Ganesh CSC & e-Sevai • எண் 500, பஜார் வீதி, வடமாதிமங்கலம் - 606907</p>
     </div>
   </div>
 </header>
 
 <div class="ticker-wrap">
-  <span class="ticker-badge" data-ta="📢 அறிவிப்பு" data-en="📢 NEWS">📢 அறிவிப்பு</span>
+  <span class="ticker-badge">📢 அறிவிப்பு</span>
   <marquee id="newsTicker" scrollamount="5">
     அருணைக் குரல் டிஜிட்டல் தளம் இப்போது www.arunaikural.in முகவரியில்! இ-சேவை சான்றிதழ்கள், நில அளவை & சட்ட ஆலோசனை (+91 9677465290), Drive PDF Study Notes, திருமண வரன் பதிவு & தீபம் டிராவல்ஸ் தொடர்புக்கு: 9843382824
   </marquee>
@@ -314,14 +294,14 @@
 
 <div class="nav-wrapper">
   <div class="nav-bar" id="navBar">
-    <button class="nav-pill active" onclick="showTab('home', this)" data-ta="🏠 முகப்பு" data-en="🏠 Home">🏠 முகப்பு</button>
-    <button class="nav-pill" onclick="showTab('apply', this)" data-ta="📝 இ-சேவை" data-en="📝 e-Sevai">📝 இ-சேவை</button>
-    <button class="nav-pill" onclick="showTab('matrimony', this)" data-ta="💍 திருமணம்" data-en="💍 Matrimony">💍 திருமணம்</button>
-    <button class="nav-pill" onclick="showTab('govt', this)" data-ta="🏛️ அரசு லிங்க்" data-en="🏛️ Govt Links">🏛️ அரசு லிங்க்</button>
-    <button class="nav-pill" onclick="showTab('study', this)" data-ta="📚 Study Notes" data-en="📚 Study Notes">📚 Study Notes</button>
-    <button class="nav-pill" onclick="showTab('tools', this)" data-ta="✂️ Crop & Resize" data-en="✂️ Crop & Resize">✂️ Crop & Resize</button>
-    <button class="nav-pill" onclick="showTab('status', this)" data-ta="🔍 விண்ணப்ப நிலை" data-en="🔍 Track Status">🔍 விண்ணப்ப நிலை</button>
-    <button class="nav-pill" onclick="showTab('design', this)" data-ta="🎨 பேனர் & ஃபிரேம்" data-en="🎨 Banner & Frame">🎨 பேனர் & ஃபிரேம்</button>
+    <button class="nav-pill active" onclick="showTab('home', this)">🏠 முகப்பு</button>
+    <button class="nav-pill" onclick="showTab('apply', this)">📝 இ-சேவை & Declaration</button>
+    <button class="nav-pill" onclick="showTab('tools', this)">✂️ Crop & ID Card A4</button>
+    <button class="nav-pill" onclick="showTab('matrimony', this)">💍 திருமணம்</button>
+    <button class="nav-pill" onclick="showTab('govt', this)">🏛️ அரசு லிங்க்</button>
+    <button class="nav-pill" onclick="showTab('study', this)">📚 Study Notes</button>
+    <button class="nav-pill" onclick="showTab('status', this)">🔍 விண்ணப்ப நிலை</button>
+    <button class="nav-pill" onclick="showTab('design', this)">🎨 பேனர் & ஃபிரேம்</button>
   </div>
   <button class="nav-scroll-btn" onclick="document.getElementById('navBar').scrollBy({left: 160, behavior: 'smooth'})">❯</button>
 </div>
@@ -333,27 +313,28 @@
     <div class="ad-slider" id="adSlider"></div>
     <div class="ad-dots" id="adDots"></div>
 
-    <!-- TAB 0: HOME -->
+    <!-- TAB 0: HOME THUMBNAILS -->
     <div id="home" class="section active">
-      <div class="cat-title" style="margin-top:2px;" data-ta="🖼️ நமது சேவைகள் (சேவையைத் தேர்வு செய்ய கிளிக் செய்யவும்)" data-en="🖼️ Our Services (Click any card to open)">🖼️ நமது சேவைகள் (சேவையைத் தேர்வு செய்ய கிளிக் செய்யவும்)</div>
+      <div class="cat-title" style="margin-top:2px;">🖼️ நமது சேவைகள் (சேவையைத் தேர்வு செய்ய கிளிக் செய்யவும்)</div>
       <div class="thumb-grid" id="serviceThumbGrid"></div>
     </div>
 
-    <!-- TAB 1: E-SEVAI -->
+    <!-- TAB 1: E-SEVAI APPLICATION + IN-FORM PHOTO CROP + EMBEDDED SELF-DECLARATION WITH SIGNATURE -->
     <div id="apply" class="section">
       <div class="card">
-        <h4>📝 ஆன்லைன் சான்றிதழ் விண்ணப்பம் & ஆவணங்கள் பதிவேற்றம்</h4>
-        <p>உங்கள் விண்ணப்பம் மற்றும் ஆவணங்கள் நேரடியாக எங்கள் Google Sheet & Drive-ல் சேமிக்கப்படும்.</p>
+        <h4>📝 ஆன்லைன் சான்றிதழ் விண்ணப்பம் (Photo Crop & சுய உறுதிமொழி கையொப்பத்துடன்)</h4>
+        <p>கீழே விவரங்களைப் பூர்த்தி செய்தவுடன், அதிலேயே <b>சுய உறுதிமொழிப் படிவம் (Self-Declaration)</b> உருவாகும் — அதில் கையொப்பமிட்டு விண்ணப்பத்தைச் சமர்ப்பிக்கலாம்.</p>
         <div style="margin-bottom:12px;">
-          <a id="gFormBtn" class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdtMHVx8q0blbiDtTCYyWrnLNk56OAXYY0_KOLcl0xFt8fgyw/viewform?usp=header" target="_blank">📋 Google Form வழியாக ஆவணங்கள் பதிவேற்ற</a>
+          <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdtMHVx8q0blbiDtTCYyWrnLNk56OAXYY0_KOLcl0xFt8fgyw/viewform?usp=header" target="_blank">📋 Google Form வழியாக ஆவணங்கள் பதிவேற்ற</a>
         </div>
+
         <form onsubmit="submitServiceApp(event)">
           <div class="grid">
-            <div class="form-group"><label>விண்ணப்பதாரர் பெயர் *</label><input type="text" id="appName" required placeholder="ஆதார் கார்டில் உள்ளபடி பெயர்" /></div>
-            <div class="form-group"><label>தந்தை / கணவர் பெயர் *</label><input type="text" id="appFather" required /></div>
+            <div class="form-group"><label>விண்ணப்பதாரர் பெயர் (Applicant Name) *</label><input type="text" id="appName" required placeholder="ஆதார் கார்டில் உள்ளபடி பெயர்" oninput="syncAppDeclaration()" /></div>
+            <div class="form-group"><label>தந்தை / கணவர் பெயர் *</label><input type="text" id="appFather" required oninput="syncAppDeclaration()" /></div>
             <div class="form-group"><label>மொபைல் / WhatsApp எண் *</label><input type="tel" id="appPhone" required /></div>
             <div class="form-group"><label>தேவைப்படும் சான்றிதழ் / சேவை *</label>
-              <select id="appService" required>
+              <select id="appService" required onchange="syncAppDeclaration()">
                 <option value="சாதிச் சான்றிதழ் (Community Certificate)">சாதிச் சான்றிதழ் (Community Certificate)</option>
                 <option value="வருமானச் சான்றிதழ் (Income Certificate)">வருமானச் சான்றிதழ் (Income Certificate)</option>
                 <option value="இருப்பிடச் சான்றிதழ் (Nativity Certificate)">இருப்பிடச் சான்றிதழ் (Nativity Certificate)</option>
@@ -364,134 +345,75 @@
                 <option value="ரேஷன் கார்டு புதியது / திருத்தம் (TNPDS)">ரேஷன் கார்டு புதியது / திருத்தம் (TNPDS)</option>
               </select>
             </div>
-            <div class="form-group"><label>கிராமம் & தாலுகா *</label><input type="text" id="appVillage" required placeholder="உதா: வடமாதிமங்கலம், போளூர்" /></div>
-            <div class="form-group"><label>ஆவணங்கள் பதிவேற்றம் (Photo, Aadhar, Smart Card, TC)</label><input type="file" id="appFiles" multiple accept="image/*,.pdf" /></div>
+            <div class="form-group" style="grid-column: 1 / -1;"><label>முழு முகவரி (கிராமம் & தாலுகா) *</label><input type="text" id="appVillage" required placeholder="கதவு எண், தெரு, கிராமம், வட்டம், மாவட்டம்" oninput="syncAppDeclaration()" /></div>
           </div>
-          <button type="submit" id="appSubmitBtn" class="btn btn-wa">✅ விண்ணப்பம் & ஆவணங்களைப் பதிவு செய்</button>
+
+          <!-- Quick Photo Capture / Crop inside Application -->
+          <div class="card" style="background:#f8fafc; margin:10px 0;">
+            <h4>📸 விண்ணப்பதாரர் புகைப்படம் (கேமரா மூலம் எடுக்க / Upload & Crop)</h4>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+              <label class="btn btn-primary" style="margin:0;">📷 கேமராவில் படம் எடு (Camera)
+                <input type="file" accept="image/*" capture="user" style="display:none;" onchange="loadCropImage(event)" />
+              </label>
+              <label class="btn btn-outline" style="margin:0;">🖼️ கேலரியிலிருந்து தேர்வு செய் (Upload)
+                <input type="file" accept="image/*" style="display:none;" onchange="loadCropImage(event)" />
+              </label>
+              <button type="button" class="btn btn-matri" style="margin:0;" onclick="openServiceTab('tools')">✂️ Full Photo Crop & ID A4 Tool</button>
+            </div>
+            <div id="inlinePhotoPreview"></div>
+          </div>
+
+          <!-- Other Documents Upload -->
+          <div class="form-group">
+            <label>📎 பிற ஆவணங்கள் (ஆதார், ரேஷன் கார்டு, TC - கேமரா அல்லது File தேர்வு)</label>
+            <input type="file" id="appFiles" multiple accept="image/*,.pdf" />
+          </div>
+
+          <!-- EMBEDDED SELF-DECLARATION WITH SIGNATURE PAD + UPLOAD -->
+          <div class="decl-preview" id="appDeclBox"></div>
+
+          <div class="sig-pad-wrap no-print">
+            <label style="font-size:0.8rem; font-weight:800; color:#0f4c81; display:block; margin-bottom:4px;">
+              ✍️ கீழே உள்ள பெட்டியில் விரலால் கையொப்பமிடவும் (Draw Signature) அல்லது கையொப்பப் படம் Upload செய்யவும்:
+            </label>
+            <canvas id="sigCanvas" width="320" height="110"></canvas><br>
+            <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:6px;">
+              <button type="button" class="btn btn-danger" onclick="clearSigPad()">🗑️ அழி (Clear Sign)</button>
+              <label class="btn btn-outline" style="margin:0;">📤 கையொப்பப் படம் Upload செய்
+                <input type="file" id="sigUploadInput" accept="image/*" style="display:none;" onchange="loadSignatureImage(event)" />
+              </label>
+              <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ Declaration பிரிண்ட்</button>
+            </div>
+          </div>
+
+          <button type="submit" id="appSubmitBtn" class="btn btn-wa" style="width:100%; margin-top:12px; font-size:0.9rem;">
+            ✅ விண்ணப்பம், புகைப்படம் & கையொப்பமிட்ட Declaration-ஐ சமர்ப்பி
+          </button>
         </form>
       </div>
     </div>
 
-    <!-- LAND SURVEY -->
-    <div id="survey" class="section">
-      <div class="card" style="border-top:4px solid #15803d;">
-        <button class="btn btn-outline" style="margin-bottom:10px;" onclick="openServiceTab('home')">⬅️ முகப்பு திரும்ப</button>
-        <h4 style="color:#15803d;">📐 நில அளவை, பாகப்பிரிவினை & சட்ட ஆலோசனை (Licensed Surveyor & Legal Opinion)</h4>
-        <div class="grid" style="margin:10px 0;">
-          <div class="card" style="background:#f0fdf4;">
-            <h4>📏 நில அளவை & எல்லை நிர்ணயம்</h4>
-            <p>நன்செய், புன்செய் நிலங்கள், வீட்டுமனைகள் (Plots) அளந்து அத்துக்கற்கள் நட்டுத் தரப்படும்.</p>
-          </div>
-          <div class="card" style="background:#f0fdf4;">
-            <h4>🗺️ பாகப்பிரிவினை & FMB வரைபடம்</h4>
-            <p>குடும்ப பாகப்பிரிவினை (Partition Sketch), உட்பிரிவு பட்டா மாறுதல் வரைபடம் தயார் செய்தல்.</p>
-          </div>
-          <div class="card" style="background:#f0fdf4;">
-            <h4>⚖️ சொத்து சட்ட ஆலோசனை (Legal Opinion)</h4>
-            <p>நிலம் வாங்கும் முன் பத்திரம், பட்டா, வில்லங்கச் சான்று (EC) சரிபார்த்து சட்ட ஆலோசனை வழங்குதல்.</p>
-          </div>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
-          <a class="btn btn-wa" href="https://wa.me/919677465290?text=வணக்கம்%20அருணைக்%20குரல்%20வழியாக%20வருகிறேன்.%20நில%20அளவை%20/%20பாகப்பிரிவினை%20/%20சட்ட%20ஆலோசனை%20பற்றி%20விவரம்%20வேண்டும்." target="_blank">💬 WhatsApp: +91 9677465290</a>
-          <a class="btn btn-primary" href="tel:+919677465290">📞 நேரடி அழைப்பு: +91 9677465290</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB 2: MATRIMONY (WITH SUBSCRIBE-TO-DOWNLOAD BIODATA) -->
-    <div id="matrimony" class="section">
-      <div class="matri-hero">
-        <h3>💍 அருணைக் குரல் திருமணத் தகவல் மையம்</h3>
-        <p>உங்களுக்குப் பிடித்த வரனின் முழு Biodata அட்டையை நேரடியாகப் பதிவிறக்கம் (Download) செய்து கொள்ளலாம்!</p>
-        <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn" style="background:#ffb703; color:#000;" onclick="document.getElementById('matriRegBox').scrollIntoView({behavior:'smooth'})">➕ இலவச வரன் பதிவு செய்</button>
-          <a class="btn btn-wa" href="https://wa.me/919843382824?text=வணக்கம்,%20திருமணத்%20தகவல்%20மையம்%20வரன்%20தேடல்%20விவரம்%20வேண்டும்" target="_blank">💬 WhatsApp உதவி</a>
-        </div>
-      </div>
-
-      <div class="matri-filter">
-        <div class="form-group" style="margin:0;">
-          <label>தேடல் (Looking For)</label>
-          <select id="fGender" onchange="renderApprovedMatrimony()">
-            <option value="">அனைத்தும் (All)</option>
-            <option value="மணமகன்">மணமகன் (Groom)</option>
-            <option value="மணமகள்">மணமகள் (Bride)</option>
-          </select>
-        </div>
-        <div class="form-group" style="margin:0;"><label>சமூகம் (Caste)</label><input type="text" id="fCaste" placeholder="வன்னியர், முதலியார்..." onkeyup="renderApprovedMatrimony()" /></div>
-        <div class="form-group" style="margin:0;"><label>கல்வி / தொழில்</label><input type="text" id="fEdu" placeholder="B.E, Govt, Teacher..." onkeyup="renderApprovedMatrimony()" /></div>
-        <div class="form-group" style="margin:0;"><label>ஊர் (Location)</label><input type="text" id="fNative" placeholder="போளூர், திருவண்ணாமலை" onkeyup="renderApprovedMatrimony()" /></div>
-      </div>
-
-      <h4 style="margin-bottom:10px; color:#6b0f2b;">✅ அங்கீகரிக்கப்பட்ட வரன்கள் (Verified Profiles)</h4>
-      <div id="approvedProfiles" class="grid" style="margin-bottom:18px;"></div>
-
-      <div class="card" id="matriRegBox" style="border-top:4px solid var(--matri);">
-        <h4 style="color:var(--matri);">📝 புதிய வரன் இலவசப் பதிவு படிவம்</h4>
-        <form onsubmit="submitMatrimony(event)">
-          <div class="grid">
-            <div class="form-group"><label>வரன் முழுப் பெயர் *</label><input type="text" id="mName" required /></div>
-            <div class="form-group"><label>பாலினம் *</label><select id="mGender"><option value="மணமகன் (Groom)">மணமகன் (Groom)</option><option value="மணமகள் (Bride)">மணமகள் (Bride)</option></select></div>
-            <div class="form-group"><label>பிறந்த தேதி & வயது *</label><input type="text" id="mDob" required placeholder="14-05-1996 (30 வயது)" /></div>
-            <div class="form-group"><label>உயரம் & நிறம் *</label><input type="text" id="mHeight" required placeholder="5.8 அடி / மாநிறம்" /></div>
-            <div class="form-group"><label>கல்வித் தகுதி *</label><input type="text" id="mEdu" required /></div>
-            <div class="form-group"><label>தொழில் & மாத வருமானம் *</label><input type="text" id="mJob" required /></div>
-            <div class="form-group"><label>சமூகம் & உட்பிரிவு *</label><input type="text" id="mCaste" required /></div>
-            <div class="form-group"><label>நட்சத்திரம், ராசி & தோஷம் *</label><input type="text" id="mStar" required /></div>
-            <div class="form-group"><label>தந்தை & தாய் பெயர் / தொழில் *</label><input type="text" id="mParents" required /></div>
-            <div class="form-group"><label>உடன்பிறந்தவர்கள் விவரம்</label><input type="text" id="mSiblings" /></div>
-            <div class="form-group"><label>பூர்வீகம் & வசிக்கும் ஊர் *</label><input type="text" id="mNative" required /></div>
-            <div class="form-group"><label>எதிர்பார்ப்பு (Expectation)</label><input type="text" id="mExpect" /></div>
-            <div class="form-group"><label>தொடர்பு எண் (WhatsApp) *</label><input type="tel" id="mPhone" required /></div>
-            <div class="form-group"><label>வரன் புகைப்படம் (Photo)</label><input type="file" id="mPhoto" accept="image/*" /></div>
-          </div>
-          <button type="submit" class="btn btn-matri">✅ வரன் விவரம் பதிவு செய்</button>
-        </form>
-      </div>
-    </div>
-
-    <!-- TAB 3: GOVT LINKS -->
-    <div id="govt" class="section">
-      <h3 style="margin-bottom:8px; color:#0b3960;">🏛️ அனைத்து அரசு அத்தியாவசிய இணையதளங்கள்</h3>
-      <input type="text" id="govtSearch" class="search-box" placeholder="🔍 தேடவும்: Aadhaar, Ration, Patta, EC, PAN, Voter, EB, PF, Passport, DigiLocker..." onkeyup="filterGovtLinks()" />
-      <div id="govtList"></div>
-    </div>
-
-    <!-- TAB 4: STUDY NOTES (GOOGLE DRIVE FILE LIST -> CLICK OPENS BLOG + SUBSCRIBE TO DOWNLOAD -> DIRECT DRIVE DOWNLOAD) -->
-    <div id="study" class="section">
-      <div class="card" style="margin-bottom:12px;">
-        <h4>📚 கற்போம் பகிர்வோம் — Google Drive PDF Study Notes & Blog</h4>
-        <p>கீழே உள்ள Google Drive கோப்பைக் கிளிக் செய்தால், நமது வலைப்பதிவு (Blog) திறப்பதோடு <b>"Subscribe to Download"</b> வரும் — YouTube Subscribe செய்தவுடன் Google Drive PDF நேரடியாகப் பதிவிறக்கமாகும்!</p>
-        <input type="text" id="studySearch" class="search-box" placeholder="🔍 தேடவும்: தமிழ் இலக்கணம், TNPSC, TET, Drive PDF..." onkeyup="filterStudyNotes()" />
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="btn btn-outline" onclick="filterStudyCat('')">அனைத்தும்</button>
-          <button class="btn btn-outline" onclick="filterStudyCat('தமிழ்')">தமிழ் இலக்கணம்</button>
-          <button class="btn btn-outline" onclick="filterStudyCat('TNPSC')">TNPSC / TET</button>
-          <button class="btn btn-primary" onclick="triggerDriveFlow('https://drive.google.com/drive/folders/1HtaqZSr5Wi8eCy_TzWw1iS3Vs8lC7tIQ', 'Google Drive All Study Materials Folder', 'https://tne-sevai.blogspot.com')">📂 Open Full Google Drive Folder</button>
-        </div>
-      </div>
-
-      <div class="cat-title">📂 Google Drive Study Notes (கிளிக் செய்தால் Blog + Subscribe to Download வரும்)</div>
-      <div id="studyList" class="grid"></div>
-
-      <div class="cat-title" style="margin-top:18px;">✍️ tne-sevai.blogspot.com — வலைப்பதிவு கட்டுரைகள்</div>
-      <div id="blogFeedList" class="grid">
-        <div class="card"><p>tne-sevai.blogspot.com பதிவுகள் ஏற்றப்படுகிறது...</p></div>
-      </div>
-    </div>
-
-    <!-- TAB 5: TOOLS -->
+    <!-- TAB 2: CAMERA/UPLOAD PHOTO CROP TOOL + DOUBLE-SIDE ID CARD A4 SIDE-BY-SIDE ARRANGER -->
     <div id="tools" class="section">
       <div class="grid">
+        <!-- Photo Crop Tool (Camera + Upload + Name & Date) -->
         <div class="card no-print">
-          <h4>✂️ TNPSC & Govt Job போட்டோ கிராப் டூல் (Name & Date)</h4>
-          <div class="form-group"><label>புகைப்படம் தேர்வு செய் *</label><input type="file" id="cropInput" accept="image/*" onchange="loadCropImage(event)" /></div>
+          <h4>✂️ போட்டோ கிராப் டூல் (Camera / Upload + Name & Date)</h4>
+          <p>நேரடியாக கேமராவில் படம் எடுத்தோ அல்லது Upload செய்தோ Crop செய்யவும்.</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+            <label class="btn btn-primary" style="margin:0;">📷 கேமரா திற (Take Photo)
+              <input type="file" accept="image/*" capture="user" style="display:none;" onchange="loadCropImage(event)" />
+            </label>
+            <label class="btn btn-outline" style="margin:0;">📁 File Upload செய்
+              <input type="file" accept="image/*" style="display:none;" onchange="loadCropImage(event)" />
+            </label>
+          </div>
           <div class="grid" style="gap:8px;">
-            <div class="form-group"><label>விண்ணப்பதாரர் பெயர் (Name on Photo)</label><input type="text" id="cropPhotoName" placeholder="உதா: R GANESH" /></div>
-            <div class="form-group"><label>புகைப்படம் எடுத்த தேதி (Date of Photo)</label><input type="date" id="cropPhotoDate" /></div>
+            <div class="form-group"><label>பெயர் (Name on Photo)</label><input type="text" id="cropPhotoName" placeholder="உதா: R GANESH" /></div>
+            <div class="form-group"><label>தேதி (Date of Photo)</label><input type="date" id="cropPhotoDate" /></div>
           </div>
           <div class="form-group">
-            <label>அளவு தேர்வு</label>
+            <label>அளவு தேர்வு (Preset or Custom WxH)</label>
             <select id="cropPresetSelect" onchange="applyCropPreset()">
               <option value="120x150">CSC / e-Sevai Photo (120 x 150 px)</option>
               <option value="200x230">TNPSC / Govt Job Photo (200 x 230 px)</option>
@@ -508,47 +430,116 @@
           <div id="cropResult" style="margin-top:10px;"></div>
         </div>
 
-        <div class="card no-print">
-          <h4>📄 டாக்குமெண்ட் ரீசைசர் (Document Resizer & KB Compressor)</h4>
-          <div class="form-group"><label>ஆவணம் தேர்வு செய் *</label><input type="file" id="docResizeFile" accept="image/*" /></div>
-          <div class="form-group"><label>Target Max KB</label>
-            <select id="docTargetKb">
-              <option value="190">e-Sevai Document (Under 190 KB)</option>
-              <option value="100">TNPSC / Govt Portal (Under 100 KB)</option>
-              <option value="50">Photo / ID Proof (Under 50 KB)</option>
-              <option value="20">Signature (Under 20 KB)</option>
+        <!-- DOUBLE-SIDE ID CARD A4 SIDE-BY-SIDE ARRANGER (Aadhaar, Smart Card, Voter ID, PAN) -->
+        <div class="card">
+          <h4>🪪 இரட்டைப் பக்க ID Card A4 பக்கவாட்டு அடுக்கு (Front & Back Side-by-Side)</h4>
+          <p>ஆதார் கார்டு, ஸ்மார்ட் ரேஷன் கார்டு, வாக்காளர் அட்டை அல்லது பான் கார்டின் <b>முன்பக்கம் (Front)</b> மற்றும் <b>பின்பக்கம் (Back)</b> தனித்தனியாக கேமராவில் எடுத்தோ அல்லது Upload செய்தோ கொடுத்தால் A4 தாளில் பக்கத்து பக்கத்தில் அடுக்கித் தரும்.</p>
+
+          <div class="form-group">
+            <label>அட்டை வகை (ID Card Type)</label>
+            <select id="idCardType">
+              <option value="Aadhaar Card (ஆதார் அட்டை)">Aadhaar Card (ஆதார் அட்டை)</option>
+              <option value="Smart Ration Card (ஸ்மார்ட் குடும்ப அட்டை)">Smart Ration Card (ஸ்மார்ட் குடும்ப அட்டை)</option>
+              <option value="Voter ID Card (வாக்காளர் அட்டை)">Voter ID Card (வாக்காளர் அட்டை)</option>
+              <option value="PAN Card / Driving Licence">PAN Card / Driving Licence</option>
             </select>
           </div>
-          <div class="grid" style="gap:8px;">
-            <div class="form-group"><label>Max Width (px)</label><input type="number" id="docCustomW" placeholder="Auto" /></div>
-            <div class="form-group"><label>Max Height (px)</label><input type="number" id="docCustomH" placeholder="Auto" /></div>
-          </div>
-          <button class="btn btn-primary" onclick="compressDocument()">⚙️ அளவு சுருக்கு</button>
-          <div id="docResizeOutput" style="margin-top:10px;"></div>
-        </div>
 
-        <div class="card" style="grid-column: 1 / -1;">
-          <h4>📝 சுய உறுதிமொழிப் படிவம் (Self-Declaration Generator)</h4>
-          <div class="grid">
-            <div class="form-group"><label>விண்ணப்பதாரர் பெயர் *</label><input type="text" id="dName" oninput="updateDeclaration()" /></div>
-            <div class="form-group"><label>தந்தை / கணவர் பெயர் *</label><input type="text" id="dFather" oninput="updateDeclaration()" /></div>
-            <div class="form-group"><label>முழு முகவரி *</label><input type="text" id="dAddr" oninput="updateDeclaration()" /></div>
-            <div class="form-group"><label>சான்றிதழ் வகை</label>
-              <select id="dType" onchange="updateDeclaration()">
-                <option value="சாதிச் சான்றிதழ் (Community Certificate)">சாதிச் சான்றிதழ்</option>
-                <option value="வருமானச் சான்றிதழ் (Income Certificate)">வருமானச் சான்றிதழ்</option>
-                <option value="இருப்பிடச் சான்றிதழ் (Nativity Certificate)">இருப்பிடச் சான்றிதழ்</option>
-                <option value="முதல் பட்டதாரி சான்றிதழ் (First Graduate)">முதல் பட்டதாரி சான்றிதழ்</option>
-              </select>
+          <div class="grid" style="gap:8px;">
+            <div class="form-group">
+              <label>1️⃣ முன்பக்கம் (Front Side - Camera / Upload) *</label>
+              <input type="file" id="idFrontFile" accept="image/*" capture="environment" onchange="previewIdSide('front', event)" />
+            </div>
+            <div class="form-group">
+              <label>2️⃣ பின்பக்கம் (Back Side - Camera / Upload) *</label>
+              <input type="file" id="idBackFile" accept="image/*" capture="environment" onchange="previewIdSide('back', event)" />
             </div>
           </div>
-          <div class="decl-preview" id="declBox"></div>
-          <button class="btn btn-primary no-print" onclick="window.print()">🖨️ பிரிண்ட் / PDF சேமி</button>
+
+          <button class="btn btn-primary no-print" onclick="generateA4IdSheet()">📄 A4 பக்கத்தில் பக்கத்து பக்கத்தில் அடுக்கு</button>
+          <button class="btn btn-outline no-print" onclick="window.print()">🖨️ A4 பிரிண்ட் செய்</button>
+          <div id="a4IdOutput" style="margin-top:10px; text-align:center;"></div>
         </div>
       </div>
     </div>
 
-    <!-- TAB 6: STATUS -->
+    <!-- LAND SURVEY -->
+    <div id="survey" class="section">
+      <div class="card" style="border-top:4px solid #15803d;">
+        <button class="btn btn-outline" style="margin-bottom:10px;" onclick="openServiceTab('home')">⬅️ முகப்பு திரும்ப</button>
+        <h4 style="color:#15803d;">📐 நில அளவை, பாகப்பிரிவினை & சட்ட ஆலோசனை (Licensed Surveyor & Legal Opinion)</h4>
+        <div class="grid" style="margin:10px 0;">
+          <div class="card" style="background:#f0fdf4;"><h4>📏 நில அளவை & எல்லை நிர்ணயம்</h4><p>நன்செய், புன்செய் நிலங்கள், வீட்டுமனைகள் அளந்து அத்துக்கற்கள் நட்டுத் தரப்படும்.</p></div>
+          <div class="card" style="background:#f0fdf4;"><h4>🗺️ பாகப்பிரிவினை & FMB வரைபடம்</h4><p>குடும்ப பாகப்பிரிவினை (Partition Sketch), உட்பிரிவு பட்டா மாறுதல் வரைபடம் தயார் செய்தல்.</p></div>
+          <div class="card" style="background:#f0fdf4;"><h4>⚖️ சொத்து சட்ட ஆலோசனை (Legal Opinion)</h4><p>நிலம் வாங்கும் முன் பத்திரம், பட்டா, வில்லங்கச் சான்று (EC) சரிபார்த்து சட்ட ஆலோசனை வழங்குதல்.</p></div>
+        </div>
+        <a class="btn btn-wa" href="https://wa.me/919677465290?text=வணக்கம்%20அருணைக்%20குரல்%20வழியாக%20வருகிறேன்.%20நில%20அளவை%20/%20சட்ட%20ஆலோசனை%20விவரம்%20வேண்டும்." target="_blank">💬 WhatsApp: +91 9677465290</a>
+        <a class="btn btn-primary" href="tel:+919677465290">📞 நேரடி அழைப்பு: +91 9677465290</a>
+      </div>
+    </div>
+
+    <!-- MATRIMONY -->
+    <div id="matrimony" class="section">
+      <div class="matri-hero">
+        <h3>💍 அருணைக் குரல் திருமணத் தகவல் மையம்</h3>
+        <p>உங்களுக்குப் பிடித்த வரனின் முழு Biodata அட்டையை நேரடியாகப் பதிவிறக்கம் (Download) செய்து கொள்ளலாம்!</p>
+        <div style="margin-top:8px;">
+          <button class="btn" style="background:#ffb703; color:#000;" onclick="document.getElementById('matriRegBox').scrollIntoView({behavior:'smooth'})">➕ இலவச வரன் பதிவு செய்</button>
+        </div>
+      </div>
+
+      <div class="matri-filter">
+        <div class="form-group" style="margin:0;"><label>தேடல்</label><select id="fGender" onchange="renderApprovedMatrimony()"><option value="">அனைத்தும்</option><option value="மணமகன்">மணமகன்</option><option value="மணமகள்">மணமகள்</option></select></div>
+        <div class="form-group" style="margin:0;"><label>சமூகம்</label><input type="text" id="fCaste" onkeyup="renderApprovedMatrimony()" /></div>
+        <div class="form-group" style="margin:0;"><label>கல்வி / தொழில்</label><input type="text" id="fEdu" onkeyup="renderApprovedMatrimony()" /></div>
+        <div class="form-group" style="margin:0;"><label>ஊர்</label><input type="text" id="fNative" onkeyup="renderApprovedMatrimony()" /></div>
+      </div>
+
+      <div id="approvedProfiles" class="grid" style="margin-bottom:18px;"></div>
+
+      <div class="card" id="matriRegBox" style="border-top:4px solid var(--matri);">
+        <h4 style="color:var(--matri);">📝 புதிய வரன் இலவசப் பதிவு படிவம்</h4>
+        <form onsubmit="submitMatrimony(event)">
+          <div class="grid">
+            <div class="form-group"><label>வரன் முழுப் பெயர் *</label><input type="text" id="mName" required /></div>
+            <div class="form-group"><label>பாலினம் *</label><select id="mGender"><option value="மணமகன் (Groom)">மணமகன் (Groom)</option><option value="மணமகள் (Bride)">மணமகள் (Bride)</option></select></div>
+            <div class="form-group"><label>பிறந்த தேதி & வயது *</label><input type="text" id="mDob" required /></div>
+            <div class="form-group"><label>உயரம் & நிறம் *</label><input type="text" id="mHeight" required /></div>
+            <div class="form-group"><label>கல்வித் தகுதி *</label><input type="text" id="mEdu" required /></div>
+            <div class="form-group"><label>தொழில் & மாத வருமானம் *</label><input type="text" id="mJob" required /></div>
+            <div class="form-group"><label>சமூகம் & உட்பிரிவு *</label><input type="text" id="mCaste" required /></div>
+            <div class="form-group"><label>நட்சத்திரம், ராசி & தோஷம் *</label><input type="text" id="mStar" required /></div>
+            <div class="form-group"><label>தந்தை & தாய் பெயர் / தொழில் *</label><input type="text" id="mParents" required /></div>
+            <div class="form-group"><label>ஊர் *</label><input type="text" id="mNative" required /></div>
+            <div class="form-group"><label>தொடர்பு எண் (WhatsApp) *</label><input type="tel" id="mPhone" required /></div>
+            <div class="form-group"><label>வரன் புகைப்படம் (Private Storage)</label><input type="file" id="mPhoto" accept="image/*" /></div>
+          </div>
+          <button type="submit" class="btn btn-matri">✅ வரன் விவரம் பதிவு செய்</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- GOVT LINKS -->
+    <div id="govt" class="section">
+      <h3 style="margin-bottom:8px; color:#0b3960;">🏛️ அனைத்து அரசு அத்தியாவசிய இணையதளங்கள்</h3>
+      <input type="text" id="govtSearch" class="search-box" placeholder="🔍 தேடவும்: Aadhaar, Ration, Patta, EC, PAN, Voter, EB, PF..." onkeyup="filterGovtLinks()" />
+      <div id="govtList"></div>
+    </div>
+
+    <!-- STUDY NOTES -->
+    <div id="study" class="section">
+      <div class="card" style="margin-bottom:12px;">
+        <h4>📚 கற்போம் பகிர்வோம் — Google Drive PDF Study Notes & Blog</h4>
+        <p>Google Drive கோப்பைக் கிளிக் செய்தால் Blog திறப்பதோடு <b>Subscribe to Download</b> வரும் — <b>Dear Tamil Voice</b> Subscribe செய்தவுடன் PDF திறக்கும்!</p>
+        <input type="text" id="studySearch" class="search-box" placeholder="🔍 தேடவும்..." onkeyup="filterStudyNotes()" />
+        <button class="btn btn-primary" onclick="triggerDriveFlow('https://drive.google.com/drive/folders/1HtaqZSr5Wi8eCy_TzWw1iS3Vs8lC7tIQ', 'Google Drive Full Study Folder', 'https://tne-sevai.blogspot.com')">📂 Open Full Google Drive Folder</button>
+      </div>
+      <div id="studyList" class="grid"></div>
+      <div class="cat-title" style="margin-top:18px;">✍️ tne-sevai.blogspot.com — வலைப்பதிவு கட்டுரைகள்</div>
+      <div id="blogFeedList" class="grid"></div>
+    </div>
+
+    <!-- STATUS -->
     <div id="status" class="section">
       <div class="card">
         <h4>🔍 விண்ணப்ப நிலை அறிதல்</h4>
@@ -558,20 +549,11 @@
       </div>
     </div>
 
-    <!-- TAB 7: DESIGN -->
+    <!-- DESIGN -->
     <div id="design" class="section">
       <div class="card">
         <h4>🎨 பேனர், போஸ்டர், அழைப்பிதழ் & போட்டோ ஃபிரேம் ஆர்டர்</h4>
-        <div class="grid" style="margin-top:10px;">
-          <div class="card">
-            <h4>🖼️ டிஜிட்டல் பேனர் & போஸ்டர்</h4>
-            <a class="btn btn-partner" href="https://wa.me/919994217394?text=வணக்கம்%20அருணைக்%20குரல்%20வழியாக%20வருகிறேன்.%20பேனர்%20/%20போஸ்டர்%20டிசைன்%20ஆர்டர்%20வேண்டும்" target="_blank">📲 WhatsApp ஆர்டர் (9994217394)</a>
-          </div>
-          <div class="card">
-            <h4>🎁 போட்டோ ஃபிரேம் & அழைப்பிதழ்</h4>
-            <a class="btn btn-partner" href="https://wa.me/919994217394?text=வணக்கம்%20அருணைக்%20குரல்%20வழியாக%20வருகிறேன்.%20போட்டோ%20ஃபிரேம்%20/%20அழைப்பிதழ்%20விவரம்%20வேண்டும்" target="_blank">📲 WhatsApp ஆர்டர் (9994217394)</a>
-          </div>
-        </div>
+        <a class="btn btn-partner" href="https://wa.me/919994217394?text=வணக்கம்%20அருணைக்%20குரல்%20வழியாக%20வருகிறேன்.%20பேனர்%20/%20போட்டோ%20ஃபிரேம்%20ஆர்டர்%20வேண்டும்" target="_blank">📲 WhatsApp ஆர்டர் (9994217394)</a>
       </div>
     </div>
   </div>
@@ -582,33 +564,18 @@
 <div class="bottom-bar">
   <button onclick="openServiceTab('home')"><span>🏠</span>முகப்பு</button>
   <button onclick="openServiceTab('apply')"><span>📝</span>இ-சேவை</button>
+  <button onclick="openServiceTab('tools')"><span>🪪</span>ID A4/Crop</button>
   <button onclick="openServiceTab('matrimony')"><span>💍</span>திருமணம்</button>
   <button onclick="openServiceTab('study')"><span>📚</span>Notes</button>
-  <button onclick="openServiceTab('status')"><span>🔍</span>நிலை</button>
 </div>
 
-<!-- BIODATA MODAL -->
-<div class="modal-bg" id="bioModal">
-  <div class="modal-card" style="max-width:520px; border-top:5px solid var(--matri);">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h3 style="color:var(--matri);">💍 முழு வரன் விவரம் (Biodata)</h3>
-      <button class="btn btn-danger" onclick="document.getElementById('bioModal').style.display='none'">✖</button>
-    </div>
-    <div id="bioModalContent"></div>
-  </div>
-</div>
-
-<!-- SUBSCRIBE TO DOWNLOAD GATE MODAL (FOR BOTH DRIVE PDF & MATRIMONY BIODATA) -->
+<!-- SUBSCRIBE TO DOWNLOAD MODAL -->
 <div class="modal-bg" id="ytGateModal">
   <div class="modal-card yt-gate-card">
     <h3 style="color:#cc0000; margin-bottom:8px;">🔔 Subscribe to Download!</h3>
     <p id="ytDocTitle" style="font-weight:700; color:#0f4c81; margin-bottom:8px;"></p>
-    <p id="ytGateDesc" style="font-size:0.83rem; color:#334155; margin-bottom:12px;">
-      கோப்பைப் பதிவிறக்கம் செய்ய நமது <b>Dear Tamil Voice</b> YouTube சேனலை <b>Subscribe</b> செய்துவிட்டு 5 வினாடிகள் காத்திருக்கவும்.
-    </p>
-    <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;">
-      <a id="ytChannelLink" class="btn btn-yt" href="https://www.youtube.com/results?search_query=Dear+Tamil+Voice" target="_blank" onclick="startYtTimer()">▶️ Subscribe Dear Tamil Voice (YouTube)</a>
-    </div>
+    <p id="ytGateDesc" style="font-size:0.83rem; color:#334155; margin-bottom:12px;"></p>
+    <a id="ytChannelLink" class="btn btn-yt" style="width:100%; margin-bottom:10px;" href="https://www.youtube.com/results?search_query=Dear+Tamil+Voice" target="_blank" onclick="startYtTimer()">▶️ Subscribe Dear Tamil Voice (YouTube)</a>
     <p id="ytTimerMsg" style="font-size:0.8rem; color:#b45309; font-weight:700; margin-bottom:8px;">👆 முதலில் மேலே உள்ள Subscribe பட்டனை கிளிக் செய்யவும்</p>
     <button id="unlockPdfBtn" class="btn btn-wa" style="width:100%; opacity:0.45;" disabled onclick="confirmUnlockAction()">🔒 Subscribe செய்தவுடன் Download ஆகும்</button>
     <br><button class="btn btn-outline" style="margin-top:8px;" onclick="document.getElementById('ytGateModal').style.display='none'">ரத்து செய்</button>
@@ -625,83 +592,34 @@
 
     <div class="card" style="margin-bottom:10px; border-left:4px solid #ff0000;">
       <h4>1. Dear Tamil Voice YouTube Link & Apps Script URL</h4>
-      <div class="form-group">
-        <label>Dear Tamil Voice YouTube Channel URL</label>
-        <input type="url" id="adminYtUrl" placeholder="https://www.youtube.com/channel/UC..." />
-      </div>
-      <div class="form-group">
-        <label>Apps Script Web App URL (Drive PDFs + Sheet Ads + Form Sync)</label>
-        <input type="url" id="adminScriptUrl" placeholder="https://script.google.com/macros/s/.../exec" />
-      </div>
-      <button class="btn btn-primary" onclick="saveSettings()">💾 Save & Sync Now</button>
+      <div class="form-group"><label>Dear Tamil Voice Channel URL</label><input type="url" id="adminYtUrl" placeholder="https://www.youtube.com/channel/UC..." /></div>
+      <div class="form-group"><label>Apps Script Web App URL</label><input type="url" id="adminScriptUrl" placeholder="https://script.google.com/macros/s/.../exec" /></div>
+      <button class="btn btn-primary" onclick="saveSettings()">💾 Save & Sync</button>
     </div>
 
     <div class="card" style="margin-bottom:10px; border-left:4px solid #f59e0b;">
-      <h4>2. Photo Ads பதிவேற்றம் (Top Banner & Left/Right Side Gap Ads)</h4>
+      <h4>2. JPG / Photo Ads பதிவேற்றம் (Top Banner & Left/Right Side Gaps)</h4>
       <div class="grid">
-        <div class="form-group"><label>விளம்பர இடம்</label>
-          <select id="adSlot">
-            <option value="TOP">Top Banner Slideshow</option>
-            <option value="LEFT">Left Side Gap Ad</option>
-            <option value="RIGHT">Right Side Gap Ad</option>
-          </select>
-        </div>
-        <div class="form-group"><label>கடை / விளம்பர தலைப்பு *</label><input type="text" id="adTitleInp" /></div>
-        <div class="form-group"><label>WhatsApp / Call எண் (91 உடன்) *</label><input type="text" id="adPhoneInp" value="919843382824" /></div>
-        <div class="form-group"><label>கிளிக் செய்தால்</label>
-          <select id="adActionInp">
-            <option value="WA">WhatsApp Message</option>
-            <option value="CALL">நேரடி போன் அழைப்பு (Call)</option>
-          </select>
-        </div>
-        <div class="form-group"><label>விளம்பரப் படம் *</label><input type="file" id="adImgFile" accept="image/*" /></div>
+        <div class="form-group"><label>விளம்பர இடம்</label><select id="adSlot"><option value="TOP">Top Banner</option><option value="LEFT">Left Side Gap</option><option value="RIGHT">Right Side Gap</option></select></div>
+        <div class="form-group"><label>தலைப்பு *</label><input type="text" id="adTitleInp" /></div>
+        <div class="form-group"><label>WhatsApp / Call எண் *</label><input type="text" id="adPhoneInp" value="919843382824" /></div>
+        <div class="form-group"><label>கிளிக் செய்தால்</label><select id="adActionInp"><option value="WA">WhatsApp</option><option value="CALL">Call</option></select></div>
+        <div class="form-group"><label>JPG / PNG விளம்பரப் படம் *</label><input type="file" id="adImgFile" accept=".jpg,.jpeg,.png,image/*" /></div>
       </div>
-      <button class="btn btn-primary" onclick="addPhotoAd()">➕ Photo Ad சேர்</button>
-    </div>
-
-    <div class="card" style="margin-bottom:10px;">
-      <h4>3. Study Notes Google Drive Link சேர் & Logo Upload</h4>
-      <div class="grid">
-        <div class="form-group"><label>Study Note தலைப்பு</label><input type="text" id="snTitle" /></div>
-        <div class="form-group"><label>Google Drive File Link</label><input type="url" id="snUrl" /></div>
-      </div>
-      <button class="btn btn-primary" onclick="addStudyNote()">➕ Drive PDF Note சேர்</button>
-      <div class="form-group" style="margin-top:8px;"><label>அருணைக் குரல் Logo Upload</label><input type="file" accept="image/*" onchange="uploadLogo(event)" /></div>
+      <button class="btn btn-primary" onclick="addPhotoAd()">➕ JPG விளம்பரம் சேர்</button>
     </div>
 
     <div class="card">
-      <h4>4. திருமண வரன்கள் அனுமதி (Matrimony Approvals)</h4>
+      <h4>3. திருமண வரன்கள் அனுமதி</h4>
       <div id="adminMatrimonyList"></div>
     </div>
-  </div>
-</div>
-
-<button class="ai-fab" onclick="toggleAI()">🤖 AI உதவியாளர்</button>
-<div class="ai-box" id="aiBox">
-  <div class="ai-header">
-    <span>🤖 அருணைக் குரல் AI உதவியாளர்</span>
-    <span style="cursor:pointer;" onclick="toggleAI()">✖</span>
-  </div>
-  <div class="ai-messages" id="aiMessages">
-    <div class="msg-bot">வணக்கம்! நான் <b>அருணைக் குரல் AI</b>. இ-சேவை, நில அளவை (+91 9677465290), தீபம் டிராவல்ஸ், திருமண Biodata Download அல்லது Study Notes பற்றி கேளுங்கள்!</div>
-  </div>
-  <div class="ai-quick">
-    <button onclick="askQuick('நில அளவை')">நில அளவை</button>
-    <button onclick="askQuick('டிராவல்ஸ்')">டிராவல்ஸ்</button>
-    <button onclick="askQuick('திருமணம்')">திருமணம்</button>
-    <button onclick="askQuick('study notes')">Study Notes</button>
-  </div>
-  <div class="ai-input-row">
-    <input type="text" id="aiInput" placeholder="கேள்வியை டைப் செய்யவும்..." onkeypress="if(event.key==='Enter') sendAI()" />
-    <button onclick="sendAI()">அனுப்பு</button>
   </div>
 </div>
 
 <footer>
   <p><b>ARUNAI KURAL DIGITAL HUB (அருணைக் குரல்)</b> • <a href="https://www.arunaikural.in">www.arunaikural.in</a></p>
   <p>Ganesh CSC & e-Sevai Center, No. 500, Bazaar Street, Vadamathimangalam - 606907 | 📞 9843382824</p>
-  <p style="margin-top:4px;">🚐 Deepam Tours & Travels: 7010565800 | +91 9942671536 | 9597775146</p>
-  <p style="margin-top:4px;">📐 Land Survey & Legal Opinion: +91 9677465290</p>
+  <p style="margin-top:4px;">🚐 Deepam Tours & Travels: 7010565800 | +91 9942671536 | 9597775146 | 📐 Land Survey: +91 9677465290</p>
   <button class="admin-footer-btn" onclick="openAdmin()">⚙️ Admin Login</button>
 </footer>
 
@@ -714,456 +632,163 @@
   function toggleLanguage() {
     currentLang = currentLang === "ta" ? "en" : "ta";
     document.getElementById('langBtn').innerText = currentLang === "ta" ? "🌐 English" : "🌐 தமிழ்";
-    document.querySelectorAll('[data-ta]').forEach(el => {
-      el.innerText = currentLang === "ta" ? el.getAttribute('data-ta') : el.getAttribute('data-en');
-    });
     renderServiceThumbnails();
   }
 
   const serviceThumbnails = [
-    { ta: "சாதி / வருமான / இருப்பிடச் சான்றிதழ்", en: "Community / Income / Nativity", sub: "Google Form & Sheet Upload", tab: "apply", service: "சாதிச் சான்றிதழ் (Community Certificate)", img: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&q=80" },
+    { ta: "சாதி / வருமான / இருப்பிடச் சான்றிதழ்", en: "Community / Income / Nativity", sub: "Photo Crop & Declaration உடன்", tab: "apply", service: "சாதிச் சான்றிதழ் (Community Certificate)", img: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&q=80" },
+    { ta: "இரட்டைப் பக்க ID Card A4 & Photo Crop", en: "Double Side ID A4 & Crop", sub: "Aadhaar, Smart Card, Voter, PAN", tab: "tools", img: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=400&q=80" },
     { ta: "நில அளவை, பாகப்பிரிவினை & சட்ட ஆலோசனை", en: "Land Survey & Legal Opinion", sub: "Licensed Surveyor: +91 9677465290", tab: "survey", img: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=400&q=80" },
     { ta: "திருமணத் தகவல் மையம்", en: "Matrimony Services", sub: "இலவச வரன் பதிவு & Biodata Download", tab: "matrimony", img: "https://images.unsplash.com/photo-1519741497674-611481863552?w=400&q=80" },
     { ta: "Study Notes & Drive PDF", en: "Study Notes & Drive PDF", sub: "Drive PDF ➔ Blog ➔ Subscribe Download", tab: "study", img: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=400&q=80" },
     { ta: "பட்டா / சிட்டா / EC & நில ஆவணம்", en: "Patta / Chitta / EC", sub: "Tamil Nilam & TNREGINET", tab: "govt", search: "பட்டா", img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=400&q=80" },
-    { ta: "ஆதார் & பான் கார்டு சேவை", en: "Aadhaar & PAN Card", sub: "myAadhaar / NSDL / UTI", tab: "govt", search: "Aadhaar", img: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=400&q=80" },
-    { ta: "TNPSC Photo Crop & Resizer", en: "TNPSC Photo Crop & Resizer", sub: "Name, Date & Custom WxH", tab: "tools", img: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=400&q=80" },
-    { ta: "விண்ணப்ப நிலை (Status)", en: "Track Application Status", sub: "Application Tracking", tab: "status", img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&q=80" },
     { ta: "25+ அரசு அத்தியாவசிய லிங்க்", en: "25+ Govt Essential Links", sub: "TNPDS, EB, PF, Passport, Voter", tab: "govt", search: "", img: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=400&q=80" },
+    { ta: "விண்ணப்ப நிலை (Status)", en: "Track Application Status", sub: "Application Tracking", tab: "status", img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&q=80" },
     { ta: "தீபம் டூர்ஸ் & டிராவல்ஸ்", en: "Deepam Tours & Travels", sub: "9942671536 / 9597775146 / 7010565800", wa: "https://wa.me/919942671536?text=வணக்கம்%20தீபம்%20டூர்ஸ்%20&%20டிராவல்ஸ்,%20கார்%20/%20வேன்%20புக்கிங்%20விவரம்%20வேண்டும்", img: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=400&q=80" },
-    { ta: "பேனர், போஸ்டர் & ஃபிரேம்", en: "Banner, Poster & Frame", sub: "நேரடி WhatsApp: 9994217394", tab: "design", img: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&q=80" },
-    { ta: "CCTV & LED விளக்குகள்", en: "CCTV & LED Lights", sub: "விற்பனை & சர்வீஸ்: 9843382824", wa: "https://wa.me/919843382824?text=வணக்கம்,%20CCTV%20/%20LED%20விளக்குகள்%20விவரம்%20வேண்டும்", img: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=400&q=80" }
+    { ta: "பேனர், போஸ்டர் & ஃபிரேம்", en: "Banner, Poster & Frame", sub: "நேரடி WhatsApp: 9994217394", tab: "design", img: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&q=80" }
   ];
 
   function renderServiceThumbnails() {
     document.getElementById('serviceThumbGrid').innerHTML = serviceThumbnails.map((s, idx) => `
       <div class="thumb-card" onclick="handleThumbClick(${idx})">
         <img class="thumb-img" src="${s.img}" alt="${s.ta}" loading="lazy" />
-        <div class="thumb-body">
-          <div class="thumb-title">${currentLang === 'ta' ? s.ta : s.en}</div>
-          <div class="thumb-sub">${s.sub}</div>
-        </div>
+        <div class="thumb-body"><div class="thumb-title">${currentLang === 'ta' ? s.ta : s.en}</div><div class="thumb-sub">${s.sub}</div></div>
       </div>`).join('');
   }
   function handleThumbClick(idx) {
     const item = serviceThumbnails[idx];
     if (item.wa) { window.open(item.wa, '_blank'); return; }
     openServiceTab(item.tab);
-    if (item.service) document.getElementById('appService').value = item.service;
+    if (item.service) { document.getElementById('appService').value = item.service; syncAppDeclaration(); }
     if (item.search !== undefined) { document.getElementById('govtSearch').value = item.search; renderGovtLinks(item.search); }
   }
   function openServiceTab(tabId) {
     document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
     document.getElementById(tabId).classList.add('active');
-    document.querySelectorAll('.nav-pill').forEach(b => {
-      b.classList.remove('active');
-      if (b.getAttribute('onclick').includes(`'${tabId}'`)) b.classList.add('active');
-    });
+    document.querySelectorAll('.nav-pill').forEach(b => { b.classList.remove('active'); if (b.getAttribute('onclick').includes(`'${tabId}'`)) b.classList.add('active'); });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   function showTab(tabId, btn) { openServiceTab(tabId); if (btn) btn.classList.add('active'); }
 
-  // Ads
-  const defaultTopAds = [
-    { tag: "விளம்பரம் 1/5 • இ-சேவை", title: "கணேஷ் CSC & இ-சேவை மையம், வடமாதிமங்கலம்", desc: "சாதி, வருமானம், இருப்பிடம், பட்டா, சிட்டா, ஆதார், பான் கார்டு!", phone: "919843382824", action: "WA", img: "" },
-    { tag: "விளம்பரம் 2/5 • நில அளவை & சட்டம்", title: "நில அளவை, பாகப்பிரிவினை & சட்ட ஆலோசனை", desc: "Licensed Surveyor & Legal Opinion தொடர்புக்கு: +91 9677465290", phone: "919677465290", action: "CALL", img: "" },
-    { tag: "விளம்பரம் 3/5 • டிராவல்ஸ்", title: "தீபம் டூர்ஸ் & டிராவல்ஸ் (Deepam Travels)", desc: "கார் & வேன் வாடகைக்கு: +91 9942671536 | 9597775146 | 7010565800", phone: "919942671536", action: "WA", img: "" },
-    { tag: "விளம்பரம் 4/5 • கல்வி", title: "கற்போம் பகிர்வோம் — Drive PDF Study Notes & Blog", desc: "Dear Tamil Voice Subscribe செய்து Google Drive PDF பதிவிறக்கம் செய்யுங்கள்!", phone: "919843382824", action: "WA", img: "" },
-    { tag: "விளம்பரம் 5/5 • டிசைன் & ஃபிரேம்", title: "பேனர், போஸ்டர் & கிஃப்ட் போட்டோ ஃபிரேம்", desc: "நேரடி ஆர்டர்களுக்கு: 9994217394", phone: "919994217394", action: "WA", img: "" }
-  ];
-  const defaultSideAds = {
-    LEFT: [{ title: "கணேஷ் இ-சேவை மையம் (9843382824)", img: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=300&q=80", phone: "919843382824", action: "WA" }],
-    RIGHT: [{ title: "நில அளவை & சட்டம் (+91 9677465290)", img: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=300&q=80", phone: "919677465290", action: "CALL" }]
-  };
-  let sheetSyncedAds = [], slideIdx = 0;
-
-  function triggerAdContact(phone, action, title) {
-    const cleanPhone = String(phone).replace(/[^0-9]/g, '');
-    if (action === "CALL") window.location.href = `tel:+${cleanPhone}`;
-    else window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent('வணக்கம், அருணைக் குரல் (arunaikural.in) விளம்பரம் (' + title + ') பார்த்து தொடர்பு கொள்கிறேன்.')}`, '_blank');
+  // =========================================================================
+  // 1. LIVE SELF-DECLARATION INSIDE E-SEVAI FORM + SIGNATURE PAD & UPLOAD
+  // =========================================================================
+  let signatureDataUrl = "";
+  function syncAppDeclaration() {
+    const name = document.getElementById('appName').value || "____________________";
+    const father = document.getElementById('appFather').value || "____________________";
+    const addr = document.getElementById('appVillage').value || "________________________________________";
+    const service = document.getElementById('appService').value;
+    const today = new Date().toLocaleDateString('ta-IN');
+    document.getElementById('appDeclBox').innerHTML = `
+      <h4 style="text-align:center; text-decoration:underline; color:#92400e; margin-bottom:6px;">சுய உறுதிமொழிப் படிவம் (SELF DECLARATION)</h4>
+      <p style="color:#1e293b;"><b>${addr}</b> என்ற முகவரியில் வசிக்கும் <b>${father}</b> அவர்களின் மகன்/மகள்/மனைவி <b>${name}</b> ஆகிய நான் <b>${service}</b> பெறுவதற்காக விண்ணப்பித்துள்ளேன். மேற்கண்ட விண்ணப்பத்தில் நான் அளித்துள்ள தகவல்கள் மற்றும் இணைத்துள்ள ஆவணங்கள் அனைத்தும் என் அறிவுக்கு எட்டியவரை உண்மையானவை என்றும் உறுதியளிக்கிறேன்.</p>
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:14px;">
+        <span>இடம்: ${addr}<br>தேதி: ${today}</span>
+        <span style="text-align:right;">
+          ${signatureDataUrl ? `<img src="${signatureDataUrl}" style="height:42px; border-bottom:1px solid #000;" /><br>` : ''}
+          விண்ணப்பதாரர் கையொப்பம் (${name})
+        </span>
+      </div>`;
   }
-  function renderAllAds() {
-    const localTop = JSON.parse(localStorage.getItem('ak_top_photo_ads')) || [];
-    const sheetTop = sheetSyncedAds.filter(a => a.slot === "TOP").map(a => ({ tag: "Sponsored Ad", title: a.title, desc: "விவரங்களுக்கு படத்தைக் கிளிக் செய்யவும்", phone: a.phone, action: a.action, img: a.img }));
-    const topAds = [...sheetTop, ...localTop, ...defaultTopAds];
 
-    document.getElementById('adSlider').innerHTML = topAds.map((ad, i) => `
-      <div class="ad-slide ${i === 0 ? 'active' : ''}" onclick="triggerAdContact('${ad.phone}', '${ad.action || 'WA'}', '${ad.title}')">
-        ${ad.img ? `<img class="ad-banner-img" src="${ad.img}" alt="${ad.title}" />` : ''}
-        <span class="ad-tag">${ad.tag}</span>
-        <h3>${ad.title}</h3>
-        <p>${ad.desc || ''}</p>
-        <span class="ad-cta">${ad.action === 'CALL' ? '📞 நேரடி அழைப்பு' : '💬 WhatsApp தொடர்பு'}</span>
-      </div>`).join('');
-    document.getElementById('adDots').innerHTML = topAds.map((_, i) => `<span class="dot ${i === 0 ? 'active' : ''}" onclick="goSlide(${i})"></span>`).join('');
+  // Signature Drawing Canvas
+  const sigCanvas = document.getElementById('sigCanvas'), sigCtx = sigCanvas.getContext('2d');
+  let isDrawingSig = false;
+  sigCtx.strokeStyle = "#0b3960"; sigCtx.lineWidth = 2.5; sigCtx.lineCap = "round";
 
-    const localSide = JSON.parse(localStorage.getItem('ak_side_ads')) || defaultSideAds;
-    const leftList = [...sheetSyncedAds.filter(a => a.slot === "LEFT"), ...(localSide.LEFT || [])];
-    const rightList = [...sheetSyncedAds.filter(a => a.slot === "RIGHT"), ...(localSide.RIGHT || [])];
-
-    document.getElementById('leftSideAds').innerHTML = leftList.map(a => `<div class="side-ad-box" onclick="triggerAdContact('${a.phone}', '${a.action || 'WA'}', '${a.title}')"><img src="${a.img}" /><div class="side-ad-caption">${a.title}</div></div>`).join('');
-    document.getElementById('rightSideAds').innerHTML = rightList.map(a => `<div class="side-ad-box" onclick="triggerAdContact('${a.phone}', '${a.action || 'WA'}', '${a.title}')"><img src="${a.img}" /><div class="side-ad-caption">${a.title}</div></div>`).join('');
+  sigCanvas.addEventListener('pointerdown', e => {
+    isDrawingSig = true;
+    const r = sigCanvas.getBoundingClientRect();
+    sigCtx.beginPath();
+    sigCtx.moveTo((e.clientX - r.left) * (sigCanvas.width / r.width), (e.clientY - r.top) * (sigCanvas.height / r.height));
+  });
+  sigCanvas.addEventListener('pointermove', e => {
+    if (!isDrawingSig) return;
+    const r = sigCanvas.getBoundingClientRect();
+    sigCtx.lineTo((e.clientX - r.left) * (sigCanvas.width / r.width), (e.clientY - r.top) * (sigCanvas.height / r.height));
+    sigCtx.stroke();
+  });
+  window.addEventListener('pointerup', () => {
+    if (isDrawingSig) {
+      isDrawingSig = false;
+      signatureDataUrl = sigCanvas.toDataURL('image/png');
+      syncAppDeclaration();
+    }
+  });
+  function clearSigPad() {
+    sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+    signatureDataUrl = "";
+    syncAppDeclaration();
   }
-  function goSlide(n) {
-    const slides = document.querySelectorAll('.ad-slide'), dots = document.querySelectorAll('.dot');
-    if (!slides.length) return;
-    slides[slideIdx].classList.remove('active'); dots[slideIdx].classList.remove('active');
-    slideIdx = (n + slides.length) % slides.length;
-    slides[slideIdx].classList.add('active'); dots[slideIdx].classList.add('active');
-  }
-  setInterval(() => goSlide(slideIdx + 1), 4000);
-
-  function addPhotoAd() {
-    const slot = document.getElementById('adSlot').value, title = document.getElementById('adTitleInp').value.trim(),
-          phone = document.getElementById('adPhoneInp').value.trim(), action = document.getElementById('adActionInp').value,
-          fileInput = document.getElementById('adImgFile');
-    if (!title || !fileInput.files.length) { alert("விளம்பரத் தலைப்பு மற்றும் படத்தைத் தேர்வு செய்யவும்!"); return; }
-    const reader = new FileReader();
-    reader.onload = ev => {
-      if (slot === "TOP") {
-        const list = JSON.parse(localStorage.getItem('ak_top_photo_ads')) || [];
-        list.unshift({ tag: "Sponsored Photo Ad", title, desc: "கிளிக் செய்து தொடர்பு கொள்ளவும்", phone, action, img: ev.target.result });
-        localStorage.setItem('ak_top_photo_ads', JSON.stringify(list));
-      } else {
-        const side = JSON.parse(localStorage.getItem('ak_side_ads')) || defaultSideAds;
-        side[slot].unshift({ title, img: ev.target.result, phone, action });
-        localStorage.setItem('ak_side_ads', JSON.stringify(side));
-      }
-      renderAllAds(); alert("✅ Photo Ad சேர்க்கப்பட்டது!");
+  function loadSignatureImage(e) {
+    const file = e.target.files[0]; if (!file) return;
+    const r = new FileReader();
+    r.onload = ev => {
+      signatureDataUrl = ev.target.result;
+      const img = new Image();
+      img.onload = () => { sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height); sigCtx.drawImage(img, 0, 0, sigCanvas.width, sigCanvas.height); };
+      img.src = signatureDataUrl;
+      syncAppDeclaration();
     };
-    reader.readAsDataURL(fileInput.files[0]);
+    r.readAsDataURL(file);
   }
 
   // =========================================================================
-  // STUDY NOTES FLOW:
-  // 1. Open Study Notes -> Shows Google Drive Files
-  // 2. Click File -> Opens Blog + Shows "Subscribe to Download" Modal
-  // 3. Subscribe Dear Tamil Voice -> Downloads the Google Drive PDF File directly
+  // 2. DOUBLE-SIDE ID CARD A4 SIDE-BY-SIDE ARRANGER (FRONT & BACK ON A4)
   // =========================================================================
-  const defaultStudyNotes = [
-    { title: "தமிழ் இலக்கணம் — புணர்ச்சி விதிகள் (உயிரீறு, மெய்யீறு)", cat: "Drive PDF • தமிழ் இலக்கணம்", desc: "TNPSC Group 2, Group 4 & B.A Tamil தேர்வுகளுக்கான புணர்ச்சி விதிகள் PDF.", driveUrl: DRIVE_FOLDER_URL, blogUrl: BLOG_BASE_URL },
-    { title: "யாப்பிலக்கணம் & அணி இலக்கணம் — எளிய குறிப்புகள்", cat: "Drive PDF • தமிழ் இலக்கணம்", desc: "வெண்பா, ஆசிரியப்பா, கலிப்பா, வஞ்சிப்பா மற்றும் முக்கிய அணிகளின் PDF.", driveUrl: DRIVE_FOLDER_URL, blogUrl: BLOG_BASE_URL },
-    { title: "TNTET Paper 2 — Physical Science (இயற்பியல் & வேதியியல்)", cat: "Drive PDF • TNPSC / TET", desc: "6 முதல் 10-ஆம் வகுப்பு அறிவியல் பாடங்களின் முக்கிய சூத்திரங்கள் மற்றும் வினாக்கள்.", driveUrl: DRIVE_FOLDER_URL, blogUrl: BLOG_BASE_URL },
-    { title: "சுற்றுச்சூழல் மாசுபாடு & வனவிலங்கு பாதுகாப்புச் சட்டங்கள்", cat: "Drive PDF • அறிவியல் & GK", desc: "மண், ஒலி, நீர், அணு மாசுபாடு & பல்லுயிர் பாதுகாப்பு விரிவான குறிப்புகள்.", driveUrl: DRIVE_FOLDER_URL, blogUrl: BLOG_BASE_URL }
-  ];
-
-  let driveSyncedNotes = [];
-  let blogPostsCache = [];
-  let pendingActionType = ""; // "DRIVE" or "MATRIMONY"
-  let pendingDriveUrl = "";
-  let pendingTitle = "";
-  let pendingProfileId = "";
-  let ytVerified = false;
-
-  function toDirectDriveDownload(url) {
-    const match = String(url).match(/\/d\/([a-zA-Z0-9_-]+)/);
-    if (match && match[1]) {
-      return `https://drive.google.com/uc?export=download&id=${match[1]}`;
-    }
-    return url;
+  let idFrontImg = null, idBackImg = null, a4IdDataUrl = "";
+  function previewIdSide(side, e) {
+    const file = e.target.files[0]; if (!file) return;
+    const r = new FileReader();
+    r.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        if (side === 'front') idFrontImg = img; else idBackImg = img;
+        if (idFrontImg && idBackImg) generateA4IdSheet();
+      };
+      img.src = ev.target.result;
+    };
+    r.readAsDataURL(file);
   }
-
-  function getAllStudyNotes() {
-    const localNotes = JSON.parse(localStorage.getItem('ak_study')) || defaultStudyNotes;
-    return [...driveSyncedNotes, ...localNotes];
-  }
-
-  function renderStudyNotes(q = "") {
-    const notes = getAllStudyNotes(), low = q.toLowerCase();
-    const filtered = notes.filter(n => n.title.toLowerCase().includes(low) || n.cat.toLowerCase().includes(low) || n.desc.toLowerCase().includes(low));
-    document.getElementById('studyList').innerHTML = filtered.map((n, idx) => `
-      <div class="card">
-        <span class="badge badge-drive">${n.cat}</span>
-        <h4 style="margin-top:6px;">📄 ${n.title}</h4>
-        <p>${n.desc}</p>
-        <button class="btn btn-primary" onclick="clickStudyFile(${idx}, '${encodeURIComponent(q)}')">
-          📖 கோப்பைத் திற (Blog & Download PDF)
-        </button>
-      </div>`).join('');
-  }
-  function filterStudyNotes() { renderStudyNotes(document.getElementById('studySearch').value); }
-  function filterStudyCat(cat) { document.getElementById('studySearch').value = cat; renderStudyNotes(cat); }
-
-  function clickStudyFile(idx, encodedQ) {
-    const q = decodeURIComponent(encodedQ).toLowerCase();
-    const notes = getAllStudyNotes().filter(n => n.title.toLowerCase().includes(q) || n.cat.toLowerCase().includes(q) || n.desc.toLowerCase().includes(q));
-    const item = notes[idx];
-    if (!item) return;
-
-    // Find matching blog post if available, otherwise open tne-sevai.blogspot.com
-    let targetBlog = item.blogUrl || BLOG_BASE_URL;
-    if (blogPostsCache.length > 0) {
-      const matchedBlog = blogPostsCache.find(b => b.title.toLowerCase().includes(item.title.slice(0, 12).toLowerCase()));
-      targetBlog = matchedBlog ? matchedBlog.url : blogPostsCache[0].url;
-    }
-    triggerDriveFlow(item.driveUrl || item.url, item.title, targetBlog);
-  }
-
-  function triggerDriveFlow(driveUrl, title, blogUrl) {
-    // Step 1: Open the Blog post in new tab
-    window.open(blogUrl || BLOG_BASE_URL, '_blank');
-
-    // Step 2: Show "Subscribe to Download" modal on current screen
-    pendingActionType = "DRIVE";
-    pendingDriveUrl = toDirectDriveDownload(driveUrl);
-    pendingTitle = title;
-    openSubscribeGate("📄 " + title, "மேலே திறந்துள்ள Blog பதிவைப் படிக்கவும். இந்த Google Drive PDF கோப்பை பதிவிறக்கம் (Download) செய்ய <b>Dear Tamil Voice</b> சேனலை Subscribe செய்யவும்.");
-  }
-
-  // =========================================================================
-  // MATRIMONY BIODATA DIRECT DOWNLOAD WITH YOUTUBE SUBSCRIBE GATE
-  // =========================================================================
-  function requestMatrimonyDownload(profileId) {
-    const list = JSON.parse(localStorage.getItem('ak_matrimony')) || defaultProfiles;
-    const p = list.find(x => x.id === profileId);
-    if (!p) return;
-
-    pendingActionType = "MATRIMONY";
-    pendingProfileId = profileId;
-    pendingTitle = `${p.name} (${p.id}) - திருமண Biodata`;
-    openSubscribeGate("💍 " + pendingTitle, "உங்களுக்குப் பிடித்த இந்த வரனின் முழு Biodata அட்டையை பதிவிறக்கம் (Download) செய்ய <b>Dear Tamil Voice</b> YouTube சேனலை Subscribe செய்யவும்.");
-  }
-
-  function openSubscribeGate(titleText, descHtml) {
-    document.getElementById('ytDocTitle').innerText = titleText;
-    document.getElementById('ytGateDesc').innerHTML = descHtml;
-    document.getElementById('ytChannelLink').href = localStorage.getItem('ak_yt_url') || DEFAULT_YT_URL;
-
-    const btn = document.getElementById('unlockPdfBtn');
-    if (ytVerified) {
-      btn.disabled = false; btn.style.opacity = "1";
-      btn.innerText = "⬇️ Download Now (Subscribed)";
-      document.getElementById('ytTimerMsg').innerText = "✅ ஏற்கனவே Subscribe செய்யப்பட்டுள்ளது! கீழே கிளிக் செய்து Download செய்யவும்.";
-    } else {
-      btn.disabled = true; btn.style.opacity = "0.45";
-      btn.innerText = "🔒 Subscribe செய்தவுடன் Download ஆகும்";
-      document.getElementById('ytTimerMsg').innerText = "👆 முதலில் மேலே உள்ள Subscribe பட்டனை கிளிக் செய்யவும்";
-    }
-    document.getElementById('ytGateModal').style.display = 'block';
-  }
-
-  function startYtTimer() {
-    let sec = 5;
-    const msg = document.getElementById('ytTimerMsg'), btn = document.getElementById('unlockPdfBtn');
-    const iv = setInterval(() => {
-      msg.innerText = `⏳ Dear Tamil Voice Subscription சரிபார்க்கப்படுகிறது... ${sec} வினாடிகள்`;
-      sec--;
-      if (sec < 0) {
-        clearInterval(iv);
-        ytVerified = true;
-        msg.innerText = "✅ சரிபார்க்கப்பட்டது! இப்போது பதிவிறக்கம் (Download) செய்யலாம்.";
-        btn.disabled = false; btn.style.opacity = "1"; btn.innerText = "⬇️ Subscribe to Download — பதிவிறக்கம் செய்";
-      }
-    }, 1000);
-  }
-
-  function confirmUnlockAction() {
-    if (!ytVerified) return;
-    document.getElementById('ytGateModal').style.display = 'none';
-
-    if (pendingActionType === "DRIVE") {
-      window.open(pendingDriveUrl, '_blank');
-    } else if (pendingActionType === "MATRIMONY") {
-      downloadMatrimonyBiodataCard(pendingProfileId);
-    }
-  }
-
-  function downloadMatrimonyBiodataCard(profileId) {
-    const list = JSON.parse(localStorage.getItem('ak_matrimony')) || defaultProfiles;
-    const p = list.find(x => x.id === profileId);
-    if (!p) return;
-
-    // Generate clean downloadable Biodata Image Card via Canvas
+  function generateA4IdSheet() {
+    if (!idFrontImg || !idBackImg) { alert("முன்பக்கம் (Front) மற்றும் பின்பக்கம் (Back) இரண்டையும் தேர்வு செய்யவும்!"); return; }
+    const cardType = document.getElementById('idCardType').value;
+    // Standard A4 Ratio (1240 x 1754 px at 150 DPI)
     const canvas = document.createElement('canvas');
-    canvas.width = 720; canvas.height = 960;
+    canvas.width = 1240; canvas.height = 1754;
     const ctx = canvas.getContext('2d');
-
-    ctx.fillStyle = "#fff8fa";
-    ctx.fillRect(0, 0, 720, 960);
-    ctx.strokeStyle = "#8b1e3f";
-    ctx.lineWidth = 10;
-    ctx.strokeRect(15, 15, 690, 930);
-
-    // Header Banner
-    ctx.fillStyle = "#8b1e3f";
-    ctx.fillRect(15, 15, 690, 105);
-    ctx.fillStyle = "#ffb703";
-    ctx.font = "bold 26px sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText("அருணைக் குரல் திருமணத் தகவல் மையம்", 360, 62);
     ctx.fillStyle = "#ffffff";
-    ctx.font = "18px sans-serif";
-    ctx.fillText("www.arunaikural.in • தொடர்புக்கு: 9843382824", 360, 96);
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Details
-    ctx.textAlign = "left";
-    ctx.fillStyle = "#0f4c81";
-    ctx.font = "bold 24px sans-serif";
-    ctx.fillText(`வரன் எண்: ${p.id} (${p.gender})`, 45, 165);
+    // Standard ID card dimensions on A4 (86mm x 54mm -> ~508 x 320 px each, side-by-side)
+    const cardW = 510, cardH = 325, gap = 60, startX = (1240 - (cardW * 2 + gap)) / 2, startY = 140;
 
-    const rows = [
-      `பெயர்: ${p.name}`,
-      `பிறந்த தேதி & வயது: ${p.dob}`,
-      `உயரம் & நிறம்: ${p.height}`,
-      `கல்வித் தகுதி: ${p.edu}`,
-      `தொழில் & வருமானம்: ${p.job}`,
-      `சமூகம் & உட்பிரிவு: ${p.caste}`,
-      `நட்சத்திரம் & ராசி: ${p.star}`,
-      `பெற்றோர் விவரம்: ${p.parents}`,
-      `உடன்பிறந்தவர்கள்: ${p.siblings || '-'}`,
-      `பூர்வீகம் & ஊர்: ${p.native}`,
-      `எதிர்பார்ப்பு: ${p.expect || '-'}`,
-      `தொடர்பு மையம்: 9843382824 (Arunai Kural)`
-    ];
-    ctx.fillStyle = "#1e293b";
-    ctx.font = "bold 20px sans-serif";
-    let y = 225;
-    rows.forEach(line => {
-      ctx.fillText(line, 45, y, 630);
-      y += 54;
-    });
+    ctx.fillStyle = "#334155";
+    ctx.font = "bold 22px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(`${cardType} - Front & Back Copy`, 620, 90);
 
-    const dataUrl = canvas.toDataURL("image/jpeg", 0.92);
-    const a = document.createElement("a");
-    a.href = dataUrl;
-    a.download = `Biodata_${p.id}_${p.name}.jpg`;
-    a.click();
+    // Left: Front Side
+    ctx.drawImage(idFrontImg, startX, startY, cardW, cardH);
+    ctx.strokeStyle = "#000000"; ctx.lineWidth = 2;
+    ctx.strokeRect(startX, startY, cardW, cardH);
+
+    // Right: Back Side (Side by Side)
+    ctx.drawImage(idBackImg, startX + cardW + gap, startY, cardW, cardH);
+    ctx.strokeRect(startX + cardW + gap, startY, cardW, cardH);
+
+    a4IdDataUrl = canvas.toDataURL('image/jpeg', 0.92);
+    document.getElementById('a4IdOutput').innerHTML = `
+      <p style="color:#166534; font-weight:700; margin-bottom:6px;">✅ A4 தாளில் பக்கத்து பக்கத்தில் தயார்!</p>
+      <img src="${a4IdDataUrl}" style="width:100%; max-width:360px; border:1px solid #94a3b8; margin-bottom:8px;" /><br>
+      <a class="btn btn-wa" href="${a4IdDataUrl}" download="A4_ID_Card_SideBySide.jpg">⬇️ Download A4 JPG</a>`;
   }
 
-  // Sync Drive PDFs + Sheet Ads
-  function syncFromGoogle() {
-    const scriptUrl = localStorage.getItem('ak_script_url');
-    if (!scriptUrl || !scriptUrl.startsWith("http")) return;
-    fetch(scriptUrl).then(r => r.json()).then(res => {
-      if (res && Array.isArray(res.pdfs)) {
-        driveSyncedNotes = res.pdfs.map(f => ({
-          title: f.name,
-          cat: "Drive PDF • Google Drive",
-          desc: "Google Drive கோப்புறையிலிருந்து இணைக்கப்பட்ட PDF.",
-          driveUrl: f.url,
-          blogUrl: BLOG_BASE_URL
-        }));
-        renderStudyNotes();
-      }
-      if (res && Array.isArray(res.ads)) {
-        sheetSyncedAds = res.ads;
-        renderAllAds();
-      }
-    }).catch(() => {});
-  }
-
-  // Blogger Feed (tne-sevai.blogspot.com)
-  function loadBloggerFeed() {
-    const script = document.createElement('script');
-    script.src = `${BLOG_BASE_URL}/feeds/posts/default?alt=json-in-script&max-results=10&callback=renderBloggerPosts`;
-    script.onerror = () => {
-      document.getElementById('blogFeedList').innerHTML = `<div class="card"><h4>✍️ tne-sevai.blogspot.com</h4><a class="btn btn-primary" href="${BLOG_BASE_URL}" target="_blank">🌐 Blogger தளத்திற்குச் செல்</a></div>`;
-    };
-    document.body.appendChild(script);
-  }
-  window.renderBloggerPosts = function(data) {
-    const entries = (data.feed && data.feed.entry) || [];
-    if (!entries.length) return;
-    blogPostsCache = entries.map(e => ({
-      title: e.title.$t,
-      url: (e.link.find(l => l.rel === 'alternate') || {}).href || BLOG_BASE_URL,
-      date: e.published.$t.slice(0, 10)
-    }));
-    document.getElementById('blogFeedList').innerHTML = blogPostsCache.map(b => `
-      <div class="card">
-        <span class="badge badge-edu">✍️ tne-sevai.blogspot.com • ${b.date}</span>
-        <h4 style="margin-top:6px;">${b.title}</h4>
-        <a class="btn btn-primary" href="${b.url}" target="_blank">📖 முழுப் பதிவைப் படி</a>
-      </div>`).join('');
-  };
-
-  // Matrimony Profiles
-  const defaultProfiles = [
-    { id: "AKM101", name: "கார்த்திக் (மாதிரி வரன்)", gender: "மணமகன் (Groom)", dob: "10-06-1995 (31 வயது)", height: "5.8 அடி / மாநிறம்", edu: "B.E (ECE)", job: "பொறியாளர், சென்னை (₹45,000)", caste: "வன்னியர்", star: "அனுஷம் - விருச்சிகம் (தோஷம் இல்லை)", parents: "ராஜேந்திரன் - செல்வி", siblings: "1 தங்கை", native: "போளூர், திருவண்ணாமலை", expect: "பட்டதாரி மணமகள்", photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80", approved: true }
-  ];
-  async function fileToBase64(file) {
-    return new Promise(res => {
-      const r = new FileReader(); r.onload = () => res({ name: file.name, type: file.type, base64: r.result.split(',')[1] }); r.readAsDataURL(file);
-    });
-  }
-  async function submitMatrimony(e) {
-    e.preventDefault();
-    const id = "AKM" + Math.floor(102 + Math.random() * 899);
-    const rawFiles = Array.from(document.getElementById('mPhoto').files);
-    const encodedFiles = await Promise.all(rawFiles.slice(0, 1).map(fileToBase64));
-    const profile = {
-      type: "matrimony", id, name: document.getElementById('mName').value, gender: document.getElementById('mGender').value,
-      dob: document.getElementById('mDob').value, height: document.getElementById('mHeight').value,
-      edu: document.getElementById('mEdu').value, job: document.getElementById('mJob').value,
-      caste: document.getElementById('mCaste').value, star: document.getElementById('mStar').value,
-      parents: document.getElementById('mParents').value, siblings: document.getElementById('mSiblings').value,
-      native: document.getElementById('mNative').value, expect: document.getElementById('mExpect').value,
-      phone: document.getElementById('mPhone').value, files: encodedFiles,
-      photo: encodedFiles[0] ? `data:${encodedFiles[0].type};base64,${encodedFiles[0].base64}` : "https://images.unsplash.com/photo-1511367461989-f85a21fda167?w=200&q=80",
-      approved: false
-    };
-    const scriptUrl = localStorage.getItem('ak_script_url');
-    if (scriptUrl && scriptUrl.startsWith("http")) fetch(scriptUrl, { method: "POST", body: JSON.stringify(profile) }).catch(() => {});
-    const list = JSON.parse(localStorage.getItem('ak_matrimony')) || defaultProfiles;
-    list.unshift(profile); localStorage.setItem('ak_matrimony', JSON.stringify(list));
-    alert(`✅ வரன் பதிவு எண்: ${id}\nநிர்வாகி சரிபார்த்த பிறகு தளத்தில் வெளியிடப்படும்!`);
-    e.target.reset();
-  }
-  function renderApprovedMatrimony() {
-    const list = JSON.parse(localStorage.getItem('ak_matrimony')) || defaultProfiles;
-    const fg = document.getElementById('fGender').value.toLowerCase(), fc = document.getElementById('fCaste').value.toLowerCase(),
-          fe = document.getElementById('fEdu').value.toLowerCase(), fn = document.getElementById('fNative').value.toLowerCase();
-    const filtered = list.filter(p => p.approved && p.gender.toLowerCase().includes(fg) && p.caste.toLowerCase().includes(fc) && (p.edu.toLowerCase().includes(fe) || p.job.toLowerCase().includes(fe)) && p.native.toLowerCase().includes(fn));
-    document.getElementById('approvedProfiles').innerHTML = filtered.map(p => `
-      <div class="matri-card">
-        <div class="matri-top">
-          <img class="matri-avatar" src="${p.photo}" alt="${p.name}" />
-          <div>
-            <span class="matri-id">${p.id} • ${p.gender}</span>
-            <h4 style="color:#6b0f2b; margin-top:4px;">${p.name}</h4>
-            <div style="font-size:0.78rem;">🎂 ${p.dob} • 📏 ${p.height}</div>
-            <div style="font-size:0.78rem; color:#0f4c81; font-weight:700;">🌟 ${p.caste}</div>
-          </div>
-        </div>
-        <div class="matri-details"><div><b>🎓 கல்வி & தொழில்:</b> ${p.edu} | ${p.job}</div><div><b>✨ நட்சத்திரம்:</b> ${p.star}</div><div><b>📍 ஊர்:</b> ${p.native}</div></div>
-        <div class="matri-actions">
-          <button class="btn btn-matri" onclick="viewBiodata('${p.id}')">👁️ முழு விவரம்</button>
-          <button class="btn btn-yt" onclick="requestMatrimonyDownload('${p.id}')">📥 Download Biodata</button>
-          <a class="btn btn-wa" href="https://wa.me/919843382824?text=${encodeURIComponent('வணக்கம், வரன் எண் ' + p.id + ' (' + p.name + ') தொடர்பு விவரம் வேண்டும்.')}" target="_blank">💬 WhatsApp</a>
-        </div>
-      </div>`).join('');
-  }
-  function viewBiodata(id) {
-    const p = (JSON.parse(localStorage.getItem('ak_matrimony')) || defaultProfiles).find(x => x.id === id);
-    if (!p) return;
-    document.getElementById('bioModalContent').innerHTML = `
-      <div style="text-align:center; margin-bottom:10px;"><img src="${p.photo}" style="width:100px; height:115px; border-radius:8px; object-fit:cover; border:2px solid #ffb703;" /><h4>${p.name} (${p.id})</h4></div>
-      <div style="font-size:0.84rem; line-height:1.8;"><b>பாலினம்:</b> ${p.gender}<br><b>பிறந்த தேதி:</b> ${p.dob}<br><b>உயரம்:</b> ${p.height}<br><b>கல்வி:</b> ${p.edu}<br><b>தொழில்:</b> ${p.job}<br><b>சமூகம்:</b> ${p.caste}<br><b>நட்சத்திரம்/ராசி:</b> ${p.star}<br><b>பெற்றோர்:</b> ${p.parents}<br><b>ஊர்:</b> ${p.native}</div>
-      <button class="btn btn-yt" style="width:100%; margin-top:10px;" onclick="document.getElementById('bioModal').style.display='none'; requestMatrimonyDownload('${p.id}')">📥 Subscribe & Download Biodata Card</button>`;
-    document.getElementById('bioModal').style.display = 'block';
-  }
-
-  // Service Apply, Crop Tool, Resizer, Govt Links & Admin
-  async function submitServiceApp(e) {
-    e.preventDefault();
-    const appId = "AK" + Math.floor(1000 + Math.random() * 9000);
-    const name = document.getElementById('appName').value, father = document.getElementById('appFather').value,
-          phone = document.getElementById('appPhone').value, service = document.getElementById('appService').value,
-          village = document.getElementById('appVillage').value, rawFiles = Array.from(document.getElementById('appFiles').files);
-    const encodedFiles = await Promise.all(rawFiles.slice(0, 4).map(fileToBase64));
-    const scriptUrl = localStorage.getItem('ak_script_url');
-    if (scriptUrl && scriptUrl.startsWith("http")) {
-      fetch(scriptUrl, { method: "POST", body: JSON.stringify({ type: "service", id: appId, name, father, phone, service, village, files: encodedFiles }) }).catch(() => {});
-    }
-    const statuses = JSON.parse(localStorage.getItem('ak_statuses')) || [];
-    statuses.unshift({ id: appId, phone, name: `${name} - ${service}`, status: "📥 விண்ணப்பம் பதிவு செய்யப்பட்டது" });
-    localStorage.setItem('ak_statuses', JSON.stringify(statuses));
-    alert(`✅ விண்ணப்பம் பதிவு செய்யப்பட்டது! Application ID: ${appId}`);
-    window.open(`https://wa.me/919843382824?text=${encodeURIComponent(`📝 புதிய இ-சேவை விண்ணப்பம் (${appId})\nபெயர்: ${name}\nசேவை: ${service}\nஊர்: ${village}`)}`, '_blank');
-    e.target.reset();
-  }
-
-  let cropImageObj = null, cropBox = { x: 40, y: 20, w: 140, h: 175 }, isDraggingCrop = false, dragOffset = { x: 0, y: 0 };
+  // =========================================================================
+  // 3. CAMERA / UPLOAD PHOTO CROP TOOL
+  // =========================================================================
+  let cropImageObj = null, cropBox = { x: 40, y: 20, w: 140, h: 175 }, isDraggingCrop = false, dragOffset = { x: 0, y: 0 }, croppedPhotoDataUrl = "";
   function applyCropPreset() {
     const val = document.getElementById('cropPresetSelect').value;
     if (val !== "custom") { const [w, h] = val.split('x').map(Number); document.getElementById('customW').value = w; document.getElementById('customH').value = h; }
@@ -1174,6 +799,7 @@
     reader.onload = ev => {
       cropImageObj = new Image();
       cropImageObj.onload = () => {
+        openServiceTab('tools');
         const stage = document.getElementById('cropStage'), canvas = document.getElementById('cropCanvas');
         stage.style.display = 'block';
         const scale = Math.min(340 / cropImageObj.width, 1);
@@ -1199,12 +825,12 @@
   window.addEventListener('pointerup', () => isDraggingCrop = false);
 
   function executeCrop() {
-    if (!cropImageObj) { alert("முதலில் ஒரு படத்தைத் தேர்வு செய்யவும்!"); return; }
-    const tw = Number(document.getElementById('customW').value) || 200, th = Number(document.getElementById('customH').value) || 230;
+    if (!cropImageObj) { alert("முதலில் கேமரா அல்லது Upload மூலம் படத்தைத் தேர்வு செய்யவும்!"); return; }
+    const tw = Number(document.getElementById('customW').value) || 120, th = Number(document.getElementById('customH').value) || 150;
     const pName = document.getElementById('cropPhotoName').value.trim().toUpperCase(), pDateRaw = document.getElementById('cropPhotoDate').value;
     let pDate = ""; if (pDateRaw) { const [yy, mm, dd] = pDateRaw.split('-'); pDate = `DOP: ${dd}-${mm}-${yy}`; }
     const canvas = document.getElementById('cropCanvas'), out = document.createElement('canvas'); out.width = tw; out.height = th;
-    const ctx = out.getContext('2d'), hasStrip = (pName || pDate), stripH = hasStrip ? Math.max(26, Math.round(th * 0.18)) : 0;
+    const ctx = out.getContext('2d'), hasStrip = (pName || pDate), stripH = hasStrip ? Math.max(24, Math.round(th * 0.18)) : 0;
     ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, tw, th);
     ctx.drawImage(cropImageObj, (cropBox.x / canvas.width) * cropImageObj.width, (cropBox.y / canvas.height) * cropImageObj.height, (cropBox.w / canvas.width) * cropImageObj.width, (cropBox.h / canvas.height) * cropImageObj.height, 0, 0, tw, th - stripH);
     if (hasStrip) {
@@ -1213,128 +839,175 @@
       if (pName && pDate) { ctx.fillText(pName, tw / 2, th - stripH + fs + 1, tw - 6); ctx.fillText(pDate, tw / 2, th - 3, tw - 6); }
       else ctx.fillText(pName || pDate, tw / 2, th - stripH / 2 + fs / 3, tw - 6);
     }
-    const dataUrl = out.toDataURL('image/jpeg', 0.92), kb = Math.round((dataUrl.length * 3) / 4 / 1024);
-    document.getElementById('cropResult').innerHTML = `<p style="color:#166534; font-weight:700;">✅ தயார்! (${tw}x${th} px • ${kb} KB)</p><img src="${dataUrl}" style="border:1px solid #94a3b8; margin:6px 0;" /><br><a class="btn btn-wa" href="${dataUrl}" download="TNPSC_Photo_${tw}x${th}.jpg">⬇️ Download Photo JPG</a>`;
+    croppedPhotoDataUrl = out.toDataURL('image/jpeg', 0.92);
+    const kb = Math.round((croppedPhotoDataUrl.length * 3) / 4 / 1024);
+    document.getElementById('cropResult').innerHTML = `<p style="color:#166534; font-weight:700;">✅ தயார்! (${tw}x${th} px • ${kb} KB)</p><img src="${croppedPhotoDataUrl}" style="border:1px solid #94a3b8; margin:6px 0;" /><br><a class="btn btn-wa" href="${croppedPhotoDataUrl}" download="Photo_${tw}x${th}.jpg">⬇️ Download Photo</a> <button class="btn btn-primary" onclick="attachCroppedToApp()">📎 e-Sevai விண்ணப்பத்தில் இணை</button>`;
+  }
+  function attachCroppedToApp() {
+    document.getElementById('inlinePhotoPreview').innerHTML = `<p style="color:#166534; font-weight:700;">✅ Cropped Photo இணைக்கப்பட்டது!</p><img src="${croppedPhotoDataUrl}" style="height:80px; border:1px solid #94a3b8;" />`;
+    openServiceTab('apply');
   }
 
-  function compressDocument() {
-    const fileInput = document.getElementById('docResizeFile'), maxKb = Number(document.getElementById('docTargetKb').value);
-    const cw = Number(document.getElementById('docCustomW').value), ch = Number(document.getElementById('docCustomH').value), out = document.getElementById('docResizeOutput');
-    if (!fileInput.files.length) return;
-    const reader = new FileReader();
-    reader.onload = ev => {
-      const img = new Image();
-      img.onload = () => {
-        let w = img.width, h = img.height;
-        if (cw && ch) { w = cw; h = ch; } else { const maxW = cw || (maxKb <= 50 ? 450 : 950), s = Math.min(maxW / img.width, 1); w = Math.round(img.width * s); h = Math.round(img.height * s); }
-        const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
-        const ctx = canvas.getContext('2d'); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
-        let q = 0.88, dataUrl = canvas.toDataURL('image/jpeg', q), kb = Math.round((dataUrl.length * 3) / 4 / 1024);
-        while (kb > maxKb && q > 0.18) { q -= 0.08; dataUrl = canvas.toDataURL('image/jpeg', q); kb = Math.round((dataUrl.length * 3) / 4 / 1024); }
-        out.innerHTML = `<p style="color:#166534; font-weight:700;">✅ தயார்! (${w}x${h} px • ${kb} KB)</p><a class="btn btn-wa" href="${dataUrl}" download="doc_${kb}KB.jpg">⬇️ Download File</a>`;
-      };
-      img.src = ev.target.result;
+  // Submit e-Sevai Application + Cropped Photo + Signed Declaration + A4 ID Card
+  async function fileToBase64(file) {
+    return new Promise(res => {
+      const r = new FileReader(); r.onload = () => res({ name: file.name, type: file.type, base64: r.result.split(',')[1] }); r.readAsDataURL(file);
+    });
+  }
+  async function submitServiceApp(e) {
+    e.preventDefault();
+    const appId = "AK" + Math.floor(1000 + Math.random() * 9000);
+    const name = document.getElementById('appName').value, father = document.getElementById('appFather').value,
+          phone = document.getElementById('appPhone').value, service = document.getElementById('appService').value,
+          village = document.getElementById('appVillage').value, rawFiles = Array.from(document.getElementById('appFiles').files);
+
+    const encodedFiles = await Promise.all(rawFiles.slice(0, 4).map(fileToBase64));
+    if (croppedPhotoDataUrl) encodedFiles.push({ name: "Applicant_Photo.jpg", type: "image/jpeg", base64: croppedPhotoDataUrl.split(',')[1] });
+    if (signatureDataUrl) encodedFiles.push({ name: "Applicant_Signature.png", type: "image/png", base64: signatureDataUrl.split(',')[1] });
+    if (a4IdDataUrl) encodedFiles.push({ name: "A4_ID_Card.jpg", type: "image/jpeg", base64: a4IdDataUrl.split(',')[1] });
+
+    const scriptUrl = localStorage.getItem('ak_script_url');
+    if (scriptUrl && scriptUrl.startsWith("http")) {
+      fetch(scriptUrl, { method: "POST", body: JSON.stringify({ type: "service", id: appId, name, father, phone, service, village, files: encodedFiles }) }).catch(() => {});
+    }
+    const statuses = JSON.parse(localStorage.getItem('ak_statuses')) || [];
+    statuses.unshift({ id: appId, phone, name: `${name} - ${service}`, status: "📥 விண்ணப்பம் & கையொப்பமிட்ட Declaration பதிவு செய்யப்பட்டது" });
+    localStorage.setItem('ak_statuses', JSON.stringify(statuses));
+    alert(`✅ விண்ணப்பம் பதிவு செய்யப்பட்டது! Application ID: ${appId}`);
+    window.open(`https://wa.me/919843382824?text=${encodeURIComponent(`📝 புதிய இ-சேவை விண்ணப்பம் (${appId})\nபெயர்: ${name}\nதந்தை/கணவர்: ${father}\nசேவை: ${service}\nஊர்: ${village}`)}`, '_blank');
+    e.target.reset();
+  }
+
+  // Ads, Study Notes, Matrimony, Govt Links
+  const defaultTopAds = [
+    { tag: "விளம்பரம் 1/5 • இ-சேவை", title: "கணேஷ் CSC & இ-சேவை மையம், வடமாதிமங்கலம்", desc: "சாதி, வருமானம், இருப்பிடம், பட்டா, சிட்டா, ஆதார், பான் கார்டு!", phone: "919843382824", action: "WA", img: "" },
+    { tag: "விளம்பரம் 2/5 • நில அளவை & சட்டம்", title: "நில அளவை, பாகப்பிரிவினை & சட்ட ஆலோசனை", desc: "Licensed Surveyor & Legal Opinion தொடர்புக்கு: +91 9677465290", phone: "919677465290", action: "CALL", img: "" },
+    { tag: "விளம்பரம் 3/5 • டிராவல்ஸ்", title: "தீபம் டூர்ஸ் & டிராவல்ஸ் (Deepam Travels)", desc: "கார் & வேன் வாடகைக்கு: +91 9942671536 | 9597775146 | 7010565800", phone: "919942671536", action: "WA", img: "" }
+  ];
+  const defaultSideAds = {
+    LEFT: [{ title: "கணேஷ் இ-சேவை மையம் (9843382824)", img: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=300&q=80", phone: "919843382824", action: "WA" }],
+    RIGHT: [{ title: "நில அளவை & சட்டம் (+91 9677465290)", img: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=300&q=80", phone: "919677465290", action: "CALL" }]
+  };
+  let slideIdx = 0;
+  function triggerAdContact(phone, action, title) {
+    const cleanPhone = String(phone).replace(/[^0-9]/g, '');
+    if (action === "CALL") window.location.href = `tel:+${cleanPhone}`;
+    else window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent('வணக்கம், அருணைக் குரல் விளம்பரம் (' + title + ') பார்த்து தொடர்பு கொள்கிறேன்.')}`, '_blank');
+  }
+  function renderAllAds() {
+    const localTop = JSON.parse(localStorage.getItem('ak_top_photo_ads')) || [];
+    const topAds = [...localTop, ...defaultTopAds];
+    document.getElementById('adSlider').innerHTML = topAds.map((ad, i) => `<div class="ad-slide ${i === 0 ? 'active' : ''}" onclick="triggerAdContact('${ad.phone}', '${ad.action || 'WA'}', '${ad.title}')">${ad.img ? `<img class="ad-banner-img" src="${ad.img}" />` : ''}<span class="ad-tag">${ad.tag}</span><h3>${ad.title}</h3><p>${ad.desc || ''}</p><span class="ad-cta">${ad.action === 'CALL' ? '📞 அழைக்க' : '💬 WhatsApp'}</span></div>`).join('');
+    document.getElementById('adDots').innerHTML = topAds.map((_, i) => `<span class="dot ${i === 0 ? 'active' : ''}" onclick="goSlide(${i})"></span>`).join('');
+    const side = JSON.parse(localStorage.getItem('ak_side_ads')) || defaultSideAds;
+    document.getElementById('leftSideAds').innerHTML = (side.LEFT || []).map(a => `<div class="side-ad-box" onclick="triggerAdContact('${a.phone}', '${a.action}', '${a.title}')"><img src="${a.img}" /><div class="side-ad-caption">${a.title}</div></div>`).join('');
+    document.getElementById('rightSideAds').innerHTML = (side.RIGHT || []).map(a => `<div class="side-ad-box" onclick="triggerAdContact('${a.phone}', '${a.action}', '${a.title}')"><img src="${a.img}" /><div class="side-ad-caption">${a.title}</div></div>`).join('');
+  }
+  function goSlide(n) { const s = document.querySelectorAll('.ad-slide'), d = document.querySelectorAll('.dot'); if (!s.length) return; s[slideIdx].classList.remove('active'); d[slideIdx].classList.remove('active'); slideIdx = (n + s.length) % s.length; s[slideIdx].classList.add('active'); d[slideIdx].classList.add('active'); }
+  setInterval(() => goSlide(slideIdx + 1), 4000);
+  function addPhotoAd() {
+    const slot = document.getElementById('adSlot').value, title = document.getElementById('adTitleInp').value.trim(), phone = document.getElementById('adPhoneInp').value.trim(), action = document.getElementById('adActionInp').value, fileInput = document.getElementById('adImgFile');
+    if (!title || !fileInput.files.length) return;
+    const r = new FileReader();
+    r.onload = ev => {
+      if (slot === "TOP") { const l = JSON.parse(localStorage.getItem('ak_top_photo_ads')) || []; l.unshift({ tag: "Sponsored JPG Ad", title, phone, action, img: ev.target.result }); localStorage.setItem('ak_top_photo_ads', JSON.stringify(l)); }
+      else { const s = JSON.parse(localStorage.getItem('ak_side_ads')) || defaultSideAds; s[slot].unshift({ title, img: ev.target.result, phone, action }); localStorage.setItem('ak_side_ads', JSON.stringify(s)); }
+      renderAllAds(); alert("✅ JPG விளம்பரம் சேர்க்கப்பட்டது!");
     };
-    reader.readAsDataURL(fileInput.files[0]);
+    r.readAsDataURL(fileInput.files[0]);
   }
 
-  function updateDeclaration() {
-    const name = document.getElementById('dName').value || "____________________", father = document.getElementById('dFather').value || "____________________",
-          addr = document.getElementById('dAddr').value || "________________________________________", type = document.getElementById('dType').value, today = new Date().toLocaleDateString('ta-IN');
-    document.getElementById('declBox').innerHTML = `<h4 style="text-align:center; text-decoration:underline; margin-bottom:8px;">சுய உறுதிமொழிப் படிவம் (SELF DECLARATION)</h4><p><b>${addr}</b> என்ற முகவரியில் வசிக்கும் <b>${father}</b> அவர்களின் மகன்/மகள்/மனைவி <b>${name}</b> ஆகிய நான் <b>${type}</b> பெறுவதற்காக விண்ணப்பித்துள்ளேன்.</p><p style="margin-top:8px;">மேற்கண்ட விண்ணப்பத்தில் நான் அளித்துள்ள தகவல்கள் அனைத்தும் உண்மையானவை என்றும் உறுதியளிக்கிறேன்.</p><div style="display:flex; justify-content:space-between; margin-top:24px;"><span>இடம்: வடமாதிமங்கலம்<br>தேதி: ${today}</span><span style="text-align:right;">விண்ணப்பதாரர் கையொப்பம்<br>(${name})</span></div>`;
+  // Study Notes & Subscribe Gate
+  const defaultStudyNotes = [
+    { title: "தமிழ் இலக்கணம் — புணர்ச்சி விதிகள் PDF", desc: "TNPSC & TET முழுமையான குறிப்புகள்.", driveUrl: DRIVE_FOLDER_URL, blogUrl: BLOG_BASE_URL },
+    { title: "யாப்பிலக்கணம் & அணி இலக்கணம் PDF", desc: "எளிய விளக்கம் மற்றும் வினா-விடை.", driveUrl: DRIVE_FOLDER_URL, blogUrl: BLOG_BASE_URL },
+    { title: "TNTET Paper 2 — Physical Science Notes PDF", desc: "6 முதல் 10-ஆம் வகுப்பு அறிவியல் சூத்திரங்கள்.", driveUrl: DRIVE_FOLDER_URL, blogUrl: BLOG_BASE_URL }
+  ];
+  let driveSyncedNotes = [], pendingDriveUrl = "", ytVerified = false;
+  function renderStudyNotes(q = "") {
+    const notes = [...driveSyncedNotes, ...defaultStudyNotes], low = q.toLowerCase();
+    document.getElementById('studyList').innerHTML = notes.filter(n => n.title.toLowerCase().includes(low)).map(n => `
+      <div class="card"><h4>📄 ${n.title}</h4><p>${n.desc}</p>
+      <button class="btn btn-primary" onclick="triggerDriveFlow('${n.driveUrl || n.url}', '${n.title}', '${n.blogUrl || BLOG_BASE_URL}')">📖 கோப்பைத் திற (Blog & Subscribe Download)</button></div>`).join('');
   }
+  function filterStudyNotes() { renderStudyNotes(document.getElementById('studySearch').value); }
+  function triggerDriveFlow(driveUrl, title, blogUrl) {
+    window.open(blogUrl || BLOG_BASE_URL, '_blank');
+    pendingDriveUrl = driveUrl;
+    document.getElementById('ytDocTitle').innerText = "📄 " + title;
+    document.getElementById('ytGateDesc').innerHTML = "<b>Dear Tamil Voice</b> YouTube சேனலை Subscribe செய்தவுடன் Google Drive PDF திறக்கும்.";
+    document.getElementById('ytChannelLink').href = localStorage.getItem('ak_yt_url') || DEFAULT_YT_URL;
+    document.getElementById('ytGateModal').style.display = 'block';
+  }
+  function startYtTimer() {
+    let sec = 5; const msg = document.getElementById('ytTimerMsg'), btn = document.getElementById('unlockPdfBtn');
+    const iv = setInterval(() => { msg.innerText = `⏳ சரிபார்க்கப்படுகிறது... ${sec} வினாடிகள்`; sec--; if (sec < 0) { clearInterval(iv); ytVerified = true; msg.innerText = "✅ சரிபார்க்கப்பட்டது!"; btn.disabled = false; btn.style.opacity = "1"; btn.innerText = "⬇️ Open Drive PDF Now"; } }, 1000);
+  }
+  function confirmUnlockAction() { if (ytVerified) { document.getElementById('ytGateModal').style.display = 'none'; window.open(pendingDriveUrl, '_blank'); } }
+  function syncFromGoogle() {
+    const u = localStorage.getItem('ak_script_url'); if (!u || !u.startsWith("http")) return;
+    fetch(u).then(r => r.json()).then(res => { if (res && Array.isArray(res.pdfs)) { driveSyncedNotes = res.pdfs.map(f => ({ title: f.title, desc: "Google Drive PDF", driveUrl: f.url, blogUrl: BLOG_BASE_URL })); renderStudyNotes(); } }).catch(() => {});
+  }
+  function loadBloggerFeed() {
+    const s = document.createElement('script'); s.src = `${BLOG_BASE_URL}/feeds/posts/default?alt=json-in-script&max-results=8&callback=renderBloggerPosts`; document.body.appendChild(s);
+  }
+  window.renderBloggerPosts = function(data) {
+    const entries = (data.feed && data.feed.entry) || [];
+    document.getElementById('blogFeedList').innerHTML = entries.map(e => { const url = (e.link.find(l => l.rel === 'alternate') || {}).href || BLOG_BASE_URL; return `<div class="card"><h4>${e.title.$t}</h4><a class="btn btn-primary" href="${url}" target="_blank">📖 முழுப் பதிவைப் படி</a></div>`; }).join('');
+  };
 
+  // Matrimony, Govt Links, Status & Admin
+  const defaultProfiles = [{ id: "AKM101", name: "கார்த்திக் (மாதிரி வரன்)", gender: "மணமகன் (Groom)", dob: "10-06-1995 (31 வயது)", height: "5.8 அடி", edu: "B.E (ECE)", job: "பொறியாளர், சென்னை", caste: "வன்னியர்", star: "அனுஷம் - விருச்சிகம்", native: "போளூர்", photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80", approved: true }];
+  async function submitMatrimony(e) {
+    e.preventDefault();
+    const id = "AKM" + Math.floor(102 + Math.random() * 899), rawFiles = Array.from(document.getElementById('mPhoto').files);
+    const encodedFiles = await Promise.all(rawFiles.slice(0, 1).map(fileToBase64));
+    const profile = { type: "matrimony", id, name: document.getElementById('mName').value, gender: document.getElementById('mGender').value, dob: document.getElementById('mDob').value, height: document.getElementById('mHeight').value, edu: document.getElementById('mEdu').value, job: document.getElementById('mJob').value, caste: document.getElementById('mCaste').value, star: document.getElementById('mStar').value, parents: document.getElementById('mParents').value, native: document.getElementById('mNative').value, phone: document.getElementById('mPhone').value, files: encodedFiles, photo: "https://images.unsplash.com/photo-1511367461989-f85a21fda167?w=200&q=80", approved: false };
+    const u = localStorage.getItem('ak_script_url'); if (u && u.startsWith("http")) fetch(u, { method: "POST", body: JSON.stringify(profile) }).catch(() => {});
+    const list = JSON.parse(localStorage.getItem('ak_matrimony')) || defaultProfiles; list.unshift(profile); localStorage.setItem('ak_matrimony', JSON.stringify(list));
+    alert(`✅ வரன் பதிவு எண்: ${id} (புகைப்படம் Private Drive-ல் பாதுகாப்பாகச் சேமிக்கப்பட்டது!)`); e.target.reset();
+  }
+  function renderApprovedMatrimony() {
+    const list = JSON.parse(localStorage.getItem('ak_matrimony')) || defaultProfiles;
+    document.getElementById('approvedProfiles').innerHTML = list.filter(p => p.approved).map(p => `<div class="matri-card"><div class="matri-top"><img class="matri-avatar" src="${p.photo}" /><div><span class="matri-id">${p.id} • ${p.gender}</span><h4>${p.name}</h4><div>${p.dob} • ${p.caste}</div></div></div><div class="matri-details"><div><b>கல்வி/தொழில்:</b> ${p.edu} | ${p.job}</div><div><b>நட்சத்திரம்:</b> ${p.star} | <b>ஊர்:</b> ${p.native}</div></div><div class="matri-actions"><a class="btn btn-wa" href="https://wa.me/919843382824?text=${encodeURIComponent('வணக்கம், வரன் எண் ' + p.id + ' தொடர்பு விவரம் வேண்டும்.')}" target="_blank">💬 WhatsApp</a></div></div>`).join('');
+  }
   const govtLinksData = [
-    { category: "🪪 அடையாள அட்டைகள் (Aadhaar, PAN, Voter ID, Passport)", items: [
-      { name: "myAadhaar (UIDAI ஆதார் போர்ட்டல்)", desc: "ஆதார் டவுன்லோட், முகவரி மாற்றம் & PVC கார்டு ஆர்டர்.", url: "https://myaadhaar.uidai.gov.in/", service: "ஆதார் சேவை" },
-      { name: "NSDL / Protean PAN Card", desc: "புதிய பான் கார்டு விண்ணப்பம் & திருத்தம்.", url: "https://www.onlineservices.nsdl.com/paam/endUserRegisterContact.html", service: "பான் கார்டு" },
-      { name: "Voter ID (ECI வாக்காளர் போர்ட்டல்)", desc: "புதிய வாக்காளர் பதிவு & e-EPIC டவுன்லோட்.", url: "https://voters.eci.gov.in/", service: "வாக்காளர் அட்டை" },
-      { name: "Passport Seva & DigiLocker", desc: "பாஸ்போர்ட் & டிஜிட்டல் ஆவணங்கள்.", url: "https://www.digilocker.gov.in/", service: "DigiLocker" }
-    ]},
-    { category: "🍚 குடும்ப அட்டை & நில ஆவணங்கள் (Ration, Patta, EC)", items: [
-      { name: "TNPDS (ரேஷன் கார்டு போர்ட்டல்)", desc: "ஸ்மார்ட் கார்டு விண்ணப்பம், உறுப்பினர் சேர்த்தல்/நீக்குதல்.", url: "https://www.tnpds.gov.in/", service: "ரேஷன் கார்டு" },
-      { name: "Tamil Nilam (பட்டா / சிட்டா / FMB)", desc: "பட்டா, சிட்டா, அ-பதிவேடு & புலப்படம் பதிவிறக்கம்.", url: "https://eservices.tn.gov.in/eservicesnew/home.html", service: "பட்டா / சிட்டா" },
-      { name: "TNREGINET (வில்லங்கச் சான்று - EC)", desc: "சொத்து வில்லங்கச் சான்று (EC) & திருமணப் பதிவு.", url: "https://tnreginet.gov.in/portal/", service: "வில்லங்கச் சான்று" },
-      { name: "PM-Kisan & Uzhavan Portal", desc: "விவசாயிகள் உதவித்தொகை & பயிர் காப்பீடு.", url: "https://pmkisan.gov.in/", service: "PM-Kisan" }
-    ]},
-    { category: "🏛️ தமிழ்நாடு இ-சேவை, மின்சாரம், வாகனம் & PF", items: [
-      { name: "TNeGA (தமிழ்நாடு இ-சேவை)", desc: "சான்றிதழ் நிலை சரிபார்ப்பு & பதிவிறக்கம்.", url: "https://www.tnesevai.tn.gov.in/", service: "இ-சேவை சான்றிதழ்" },
-      { name: "TANGEDCO (TNEB மின் கட்டணம்)", desc: "ஆன்லைன் மின் கட்டணம் செலுத்துதல்.", url: "https://www.tnebnet.org/awp/login", service: "EB Bill" },
-      { name: "Parivahan (ஓட்டுநர் உரிமம் & RC)", desc: "LLR, Driving Licence, RC & வாகன அபராதம்.", url: "https://parivahan.gov.in/", service: "டிரைவிங் லைசென்ஸ்" },
-      { name: "EPFO (UAN / PF Portal)", desc: "PF இருப்புத் தொகை & கிளைம் விண்ணப்பம்.", url: "https://unifiedportal-mem.epfindia.gov.in/memberinterface/", service: "PF சேவை" }
+    { category: "🪪 அடையாள அட்டைகள் & நில ஆவணங்கள்", items: [
+      { name: "myAadhaar (UIDAI ஆதார்)", desc: "ஆதார் டவுன்லோட் & முகவரி மாற்றம்.", url: "https://myaadhaar.uidai.gov.in/" },
+      { name: "TNPDS (ரேஷன் கார்டு)", desc: "ஸ்மார்ட் கார்டு சேவைகள்.", url: "https://www.tnpds.gov.in/" },
+      { name: "Tamil Nilam (பட்டா / சிட்டா)", desc: "பட்டா, சிட்டா & FMB பதிவிறக்கம்.", url: "https://eservices.tn.gov.in/eservicesnew/home.html" },
+      { name: "TNeGA (தமிழ்நாடு இ-சேவை)", desc: "சான்றிதழ் நிலை சரிபார்ப்பு.", url: "https://www.tnesevai.tn.gov.in/" }
     ]}
   ];
-  function renderGovtLinks(filter = "") {
-    const q = filter.toLowerCase();
-    document.getElementById('govtList').innerHTML = govtLinksData.map(g => {
-      const m = g.items.filter(i => i.name.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q));
-      if (!m.length) return "";
-      return `<div class="cat-title">${g.category}</div><div class="grid">` + m.map(i => `<div class="card"><h4>${i.name}</h4><p>${i.desc}</p><a class="btn btn-primary" href="${i.url}" target="_blank">🔗 நேரடி லிங்க்</a> <a class="btn btn-wa" href="https://wa.me/919843382824?text=${encodeURIComponent('வணக்கம், எனக்கு ' + i.service + ' ஆன்லைனில் விண்ணப்பிக்க வேண்டும்.')}" target="_blank">💬 CSC மூலம் விண்ணப்பிக்க</a></div>`).join('') + `</div>`;
-    }).join('');
+  function renderGovtLinks(f = "") {
+    const q = f.toLowerCase();
+    document.getElementById('govtList').innerHTML = govtLinksData.map(g => `<div class="cat-title">${g.category}</div><div class="grid">` + g.items.filter(i => i.name.toLowerCase().includes(q)).map(i => `<div class="card"><h4>${i.name}</h4><p>${i.desc}</p><a class="btn btn-primary" href="${i.url}" target="_blank">🔗 நேரடி லிங்க்</a></div>`).join('') + `</div>`).join('');
   }
   function filterGovtLinks() { renderGovtLinks(document.getElementById('govtSearch').value); }
-
   function checkAppStatus() {
-    const q = document.getElementById('trackInput').value.trim().toLowerCase(), res = document.getElementById('statusResult');
-    if (!q) return;
-    const found = (JSON.parse(localStorage.getItem('ak_statuses')) || []).filter(s => s.id.toLowerCase() === q || s.phone.includes(q));
-    res.innerHTML = found.length ? found.map(f => `<div class="card" style="background:#f0fdf4; border-color:#86efac;"><h4>🆔 ${f.id} — ${f.name}</h4><p style="color:#166534; font-weight:700;">நிலை: ${f.status}</p></div>`).join('') :
-      `<div class="card"><p>நேரடி நிலை அறிய:</p><a class="btn btn-wa" href="https://wa.me/919843382824?text=${encodeURIComponent('வணக்கம், என் விண்ணப்ப நிலை அறிய வேண்டும்: ' + q)}" target="_blank">💬 WhatsApp-ல் நிலை கேட்க</a></div>`;
+    const q = document.getElementById('trackInput').value.trim().toLowerCase(), found = (JSON.parse(localStorage.getItem('ak_statuses')) || []).filter(s => s.id.toLowerCase() === q || s.phone.includes(q));
+    document.getElementById('statusResult').innerHTML = found.length ? found.map(f => `<div class="card"><h4>${f.id} — ${f.name}</h4><p>${f.status}</p></div>`).join('') : `<p>பதிவு காணப்படவில்லை.</p>`;
   }
-
   function openAdmin() {
-    const pin = prompt("Admin Secret PIN உள்ளிடவும்:");
-    if (pin !== "1996") { if (pin !== null) alert("❌ தவறான PIN!"); return; }
+    if (prompt("Admin Secret PIN:") !== "1996") return;
     document.getElementById('adminScriptUrl').value = localStorage.getItem('ak_script_url') || "";
     document.getElementById('adminYtUrl').value = localStorage.getItem('ak_yt_url') || DEFAULT_YT_URL;
-    renderAdminMatrimony();
+    const list = JSON.parse(localStorage.getItem('ak_matrimony')) || defaultProfiles;
+    document.getElementById('adminMatrimonyList').innerHTML = list.map((p, idx) => `<div style="padding:6px 0; display:flex; justify-content:space-between;"><span>${p.id} - ${p.name}</span><button class="btn btn-wa" onclick="toggleMatrimonyApprove(${idx})">${p.approved ? 'Hide' : 'Approve'}</button></div>`).join('');
     document.getElementById('adminModal').style.display = 'block';
   }
   function saveSettings() {
     const u = document.getElementById('adminScriptUrl').value.trim(), yt = document.getElementById('adminYtUrl').value.trim();
     if (u) { localStorage.setItem('ak_script_url', u); syncFromGoogle(); }
-    if (yt) { localStorage.setItem('ak_yt_url', yt); }
-    alert("✅ YouTube Channel & Apps Script URL சேமிக்கப்பட்டது!");
-  }
-  function addStudyNote() {
-    const title = document.getElementById('snTitle').value.trim(), url = document.getElementById('snUrl').value.trim();
-    if (!title || !url) return;
-    const notes = JSON.parse(localStorage.getItem('ak_study')) || defaultStudyNotes;
-    notes.unshift({ title, cat: "Drive PDF • Study Note", desc: "Google Drive PDF", driveUrl: url, blogUrl: BLOG_BASE_URL });
-    localStorage.setItem('ak_study', JSON.stringify(notes));
-    renderStudyNotes(); alert("✅ Study Note சேர்க்கப்பட்டது!");
-  }
-  function uploadLogo(e) {
-    const f = e.target.files[0]; if (!f) return;
-    const r = new FileReader(); r.onload = ev => { localStorage.setItem('ak_logo', ev.target.result); applyLogo(); alert("✅ லோகோ மாற்றப்பட்டது!"); }; r.readAsDataURL(f);
-  }
-  function applyLogo() { const l = localStorage.getItem('ak_logo'); if (l) document.getElementById('siteLogo').innerHTML = `<img src="${l}" alt="Logo" />`; }
-  function renderAdminMatrimony() {
-    const list = JSON.parse(localStorage.getItem('ak_matrimony')) || defaultProfiles;
-    document.getElementById('adminMatrimonyList').innerHTML = list.map((p, idx) => `<div style="border-bottom:1px solid #e2e8f0; padding:6px 0; display:flex; justify-content:space-between;"><span><b>${p.id}</b> - ${p.name}</span><button class="btn btn-wa" onclick="toggleMatrimonyApprove(${idx})">${p.approved ? 'Hide' : 'Approve'}</button></div>`).join('');
+    if (yt) localStorage.setItem('ak_yt_url', yt);
+    alert("✅ சேமிக்கப்பட்டது!");
   }
   function toggleMatrimonyApprove(idx) {
     const list = JSON.parse(localStorage.getItem('ak_matrimony')) || defaultProfiles;
-    list[idx].approved = !list[idx].approved; localStorage.setItem('ak_matrimony', JSON.stringify(list));
-    renderAdminMatrimony(); renderApprovedMatrimony();
+    list[idx].approved = !list[idx].approved; localStorage.setItem('ak_matrimony', JSON.stringify(list)); renderApprovedMatrimony();
   }
 
-  function toggleAI() { const b = document.getElementById('aiBox'); b.style.display = b.style.display === 'block' ? 'none' : 'block'; }
-  function askQuick(t) { document.getElementById('aiInput').value = t; sendAI(); }
-  function sendAI() {
-    const inp = document.getElementById('aiInput'), q = inp.value.trim(); if (!q) return;
-    const msgs = document.getElementById('aiMessages');
-    msgs.innerHTML += `<div class="msg-user">${q}</div>`; inp.value = '';
-    const low = q.toLowerCase();
-    let reply = "மேலும் விவரங்களுக்கு <b>9843382824</b> எண்ணில் WhatsApp செய்யவும்.";
-    if (low.includes('நில') || low.includes('அளவை')) reply = "📐 <b>நில அளவை & சட்ட ஆலோசனை:</b> உரிமம் பெற்ற நில அளவையர் தொடர்புக்கு: <b>+91 9677465290</b>.";
-    else if (low.includes('டிராவல்ஸ்')) reply = "🚐 <b>தீபம் டூர்ஸ் & டிராவல்ஸ்:</b> <b>+91 9942671536</b>, <b>9597775146</b> அல்லது <b>7010565800</b> அழைக்கவும்.";
-    else if (low.includes('திருமணம்')) reply = "💍 <b>திருமணத் தகவல் மையம்:</b> உங்களுக்குப் பிடித்த வரனின் <b>Download Biodata</b> பட்டனை அழுத்தி YouTube Subscribe செய்தால் Biodata அட்டை பதிவிறக்கமாகும்!";
-    else if (low.includes('study') || low.includes('notes')) reply = "📚 <b>Study Notes:</b> கோப்பைக் கிளிக் செய்தால் Blog திறந்து Subscribe செய்தவுடன் Google Drive PDF டவுன்லோட் ஆகும்!";
-    setTimeout(() => { msgs.innerHTML += `<div class="msg-bot">${reply}</div>`; msgs.scrollTop = msgs.scrollHeight; }, 250);
-  }
-
-  applyLogo(); renderServiceThumbnails(); renderAllAds(); renderApprovedMatrimony(); renderGovtLinks(); renderStudyNotes(); syncFromGoogle(); loadBloggerFeed(); updateDeclaration();
+  renderServiceThumbnails(); renderAllAds(); syncAppDeclaration(); renderApprovedMatrimony(); renderGovtLinks(); renderStudyNotes(); syncFromGoogle(); loadBloggerFeed();
 </script>
 </body>
 </html>
