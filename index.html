@@ -903,13 +903,13 @@
   }
 
   // Admin Panel (Shows Pending + Approved Matrimony Profiles & Syncs to Sheet)
- const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/library/d/1zb6fBx_RBYvsjWWL9NmARD8efdZABkkF6nSStNmPt_PTVxKDm1hby44T/13";
+ const DEFAULT_SCRIPT_URL = "https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnSSrZLHsUSIaPWnEw07HPZQJtx_iLkgVVQgbcKfrV4PtQRT97-GvjOYBdCq-oyP--rufb8q0zF1-AhMx3Mri19bkywJSlY_mNEdCi7XyQOxchGYY_28LEdvigipDSRffiluWsnyFMx-x1jfuCPo9iAYYtq_tlQcitb0nnIHKGhRYDU4i3Zh58T48B8Pygoc7LWH0qCMzh-SS9YnzkXhVkKkoHMTzHPb5OpWO7JAaGZ45mw-3zLIGL1Ts6UaAtRATMvb4A4jv5jDHP-ff91OhxcmlBVvn7q8d4CIh3msb_F5gvZR5RyrPmpsQJeep8ml1zqsc2NPW3scTkiPqgE&lib=M6ZGRPTcq3k_CsaZMuXbLsncF5G8X9Gyh";
 
 async function openAdmin() {
   const enteredPin = prompt("Admin Secret Password உள்ளிடவும்:");
   if (!enteredPin) return;
 
-  const scriptUrl = localStorage.getItem('ak_script_url') || DEFAULT_SCRIPT_URL;
+ const scriptUrl = DEFAULT_SCRIPT_URL;
   if (!scriptUrl || !scriptUrl.startsWith("http")) {
     alert("⚠️ முதலில் Google Apps Script URL-ஐ உள்ளிடவும்.");
     return;
