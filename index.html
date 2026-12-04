@@ -306,7 +306,7 @@
         <p><b>ARUNAI KURAL DIGITAL HUB (அருணைக் குரல்)</b> • <a href="https://www.arunaikural.in">www.arunaikural.in</a></p>
         <p>Ganesh CSC & e-Sevai Center, Vadamathimangalam - 606907 | 📞 9843382824</p>
         <p style="margin-top:4px;">🚐 Deepam Travels: 7010565800 | +91 9942671536 | 9597775146</p>
-        <button class="admin-footer-btn" onclick="openAdmin()">⚙️ Admin Login (1996)</button>
+        <button class="admin-footer-btn" onclick="openAdmin()">⚙️ Admin Login</button>
       </footer>
     </section>
 
@@ -903,13 +903,44 @@
   }
 
   // Admin Panel (Shows Pending + Approved Matrimony Profiles & Syncs to Sheet)
-  function openAdmin() {
-    if (prompt("Admin Secret PIN உள்ளிடவும் (1996):") !== "1996") return;
-    document.getElementById('adminScriptUrl').value = localStorage.getItem('ak_script_url') || "";
-    document.getElementById('adminYtUrl').value = localStorage.getItem('ak_yt_url') || DEFAULT_YT_URL;
-    renderAdminMatrimonyList();
-    document.getElementById('adminModal').style.display = 'block';
+  async function openAdmin() {
+  const enteredPin = prompt("Admin Secret Password உள்ளிடவும்:");
+  if (!enteredPin) return;
+
+  const scriptUrl = localStorage.getItem('ak_script_url');
+  if (!scriptUrl || !scriptUrl.startsWith("http")) {
+    const setupUrl = prompt("முதல் முறை அமைப்பு: உங்கள் Google Apps Script URL-ஐ உள்ளிடவும்:");
+    if (setupUrl && setupUrl.startsWith("http")) {
+      localStorage.setItem('ak_script_url', setupUrl.trim());
+    } else {
+      return;
+    }
   }
+
+  try {
+    const res = await fetch(localStorage.getItem('ak_script_url'), {
+      method: "POST",
+      body: JSON.stringify({ type: "verify_admin", pin: enteredPin })
+    });
+    const result = await res.json();
+    if (!result.ok) {
+      alert("❌ தவறான கடவுச்சொல் (Wrong Password)!");
+      return;
+    }
+  } catch (err) {
+    alert("⚠️ சரிபார்ப்பதில் பிழை. இணைய இணைப்பைச் சரிபார்க்கவும்.");
+    return;
+  }
+
+  document.getElementById('adminYtUrl').value = localStorage.getItem('ak_yt_url') || DEFAULT_ESEVAI_YT;
+  document.getElementById('adminNewsYtUrl').value = localStorage.getItem('ak_news_yt') || DEFAULT_NEWS_YT;
+  document.getElementById('adminTechYtUrl').value = localStorage.getItem('ak_tech_yt') || DEFAULT_TECH_YT;
+  document.getElementById('adminInstaUrl').value = localStorage.getItem('ak_insta_url') || "";
+  document.getElementById('adminFbUrl').value = localStorage.getItem('ak_fb_url') || "";
+  document.getElementById('adminScriptUrl').value = localStorage.getItem('ak_script_url') || "";
+  renderAdminMatrimonyList();
+  document.getElementById('adminModal').style.display = 'block';
+}
   function renderAdminMatrimonyList() {
     const list = getMatrimonyList();
     document.getElementById('adminMatrimonyList').innerHTML = list.map((p, idx) => `
