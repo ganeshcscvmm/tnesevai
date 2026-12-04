@@ -903,41 +903,50 @@
   }
 
   // Admin Panel (Shows Pending + Approved Matrimony Profiles & Syncs to Sheet)
- const DEFAULT_SCRIPT_URL = "https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnSSrZLHsUSIaPWnEw07HPZQJtx_iLkgVVQgbcKfrV4PtQRT97-GvjOYBdCq-oyP--rufb8q0zF1-AhMx3Mri19bkywJSlY_mNEdCi7XyQOxchGYY_28LEdvigipDSRffiluWsnyFMx-x1jfuCPo9iAYYtq_tlQcitb0nnIHKGhRYDU4i3Zh58T48B8Pygoc7LWH0qCMzh-SS9YnzkXhVkKkoHMTzHPb5OpWO7JAaGZ45mw-3zLIGL1Ts6UaAtRATMvb4A4jv5jDHP-ff91OhxcmlBVvn7q8d4CIh3msb_F5gvZR5RyrPmpsQJeep8ml1zqsc2NPW3scTkiPqgE&lib=M6ZGRPTcq3k_CsaZMuXbLsncF5G8X9Gyh";
+ const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzDxbelXpRS--Ys-mpxS_v4gv01_M1n9CyVYsVky1gXtgrv1Wh_hb4dNdzgWieOkaQgIQ/exec";
 
-async function openAdmin() {
+const DEFAULT_SCRIPT_URL = "உங்கள்_APPS_SCRIPT_WEB_APP_URL_ஐ_இங்கே_ஒட்டவும்";
+
+function openAdmin() {
   const enteredPin = prompt("Admin Secret Password உள்ளிடவும்:");
   if (!enteredPin) return;
 
- const scriptUrl = DEFAULT_SCRIPT_URL;
-  if (!scriptUrl || !scriptUrl.startsWith("http")) {
-    alert("⚠️ முதலில் Google Apps Script URL-ஐ உள்ளிடவும்.");
+  const scriptUrl = DEFAULT_SCRIPT_URL.trim();
+  if (!scriptUrl.startsWith("http")) {
+    alert("⚠️ DEFAULT_SCRIPT_URL சரியாக அமைக்கப்படவில்லை.");
     return;
   }
 
-  try {
-    const checkUrl = `${scriptUrl}?action=verify_admin&pin=${encodeURIComponent(enteredPin)}`;
-    const res = await fetch(checkUrl);
-    const result = await res.json();
-    
-    if (!result.ok) {
+  // CORS தடுப்பு இல்லாமல் சரிபார்க்கும் எளிய முறை
+  const callbackName = "akAdminCheck_" + Date.now();
+  const script = document.createElement("script");
+  
+  window[callbackName] = function(result) {
+    delete window[callbackName];
+    script.remove();
+    if (!result || !result.ok) {
       alert("❌ தவறான கடவுச்சொல் (Wrong Password)!");
       return;
     }
-  } catch (err) {
-    alert("⚠️ சர்வர் இணைப்பில் பிழை: " + err.message);
-    return;
-  }
+    localStorage.setItem('ak_script_url', scriptUrl);
+    document.getElementById('adminYtUrl').value = localStorage.getItem('ak_yt_url') || DEFAULT_ESEVAI_YT;
+    document.getElementById('adminNewsYtUrl').value = localStorage.getItem('ak_news_yt') || DEFAULT_NEWS_YT;
+    document.getElementById('adminTechYtUrl').value = localStorage.getItem('ak_tech_yt') || DEFAULT_TECH_YT;
+    document.getElementById('adminInstaUrl').value = localStorage.getItem('ak_insta_url') || "";
+    document.getElementById('adminFbUrl').value = localStorage.getItem('ak_fb_url') || "";
+    document.getElementById('adminScriptUrl').value = scriptUrl;
+    renderAdminMatrimonyList();
+    document.getElementById('adminModal').style.display = 'block';
+  };
 
-  localStorage.setItem('ak_script_url', scriptUrl);
-  document.getElementById('adminYtUrl').value = localStorage.getItem('ak_yt_url') || DEFAULT_ESEVAI_YT;
-  document.getElementById('adminNewsYtUrl').value = localStorage.getItem('ak_news_yt') || DEFAULT_NEWS_YT;
-  document.getElementById('adminTechYtUrl').value = localStorage.getItem('ak_tech_yt') || DEFAULT_TECH_YT;
-  document.getElementById('adminInstaUrl').value = localStorage.getItem('ak_insta_url') || "";
-  document.getElementById('adminFbUrl').value = localStorage.getItem('ak_fb_url') || "";
-  document.getElementById('adminScriptUrl').value = scriptUrl;
-  renderAdminMatrimonyList();
-  document.getElementById('adminModal').style.display = 'block';
+  script.onerror = function() {
+    delete window[callbackName];
+    script.remove();
+    alert("⚠️ சர்வர் இணைப்பில் பிழை. Apps Script URL-ஐச் சரிபார்க்கவும்.");
+  };
+
+  script.src = `${scriptUrl}?action=verify_admin&pin=${encodeURIComponent(enteredPin)}&callback=${callbackName}`;
+  document.body.appendChild(script);
 }
   function renderAdminMatrimonyList() {
     const list = getMatrimonyList();
