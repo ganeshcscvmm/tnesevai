@@ -485,22 +485,26 @@
             <div class="form-group"><label>பெயர் (Name on Photo)</label><input type="text" id="cropPhotoName" placeholder="உதா: R GANESH" /></div>
             <div class="form-group"><label>தேதி (Date of Photo)</label><input type="date" id="cropPhotoDate" /></div>
           </div>
-          <div class="form-group">
-            <label>அளவு தேர்வு</label>
-            <select id="cropPresetSelect" onchange="applyCropPreset()">
-              <option value="120x150">CSC / e-Sevai Photo (120 x 150 px)</option>
-              <option value="200x230">TNPSC / Govt Job Photo (200 x 230 px)</option>
-              <option value="140x60">கையொப்பம் / Signature (140 x 60 px)</option>
-              <option value="custom">Custom Width & Height</option>
-            </select>
-          </div>
-          <div class="grid" style="gap:8px;">
-            <div class="form-group"><label>Width (px)</label><input type="number" id="customW" value="120" /></div>
-            <div class="form-group"><label>Height (px)</label><input type="number" id="customH" value="150" /></div>
-          </div>
-          <div class="crop-stage" id="cropStage" style="display:none;"><canvas id="cropCanvas"></canvas></div>
-          <button class="btn btn-primary" onclick="executeCrop()">✂️ Crop & Generate Photo</button>
-          <div id="cropResult" style="margin-top:10px;"></div>
+         <div class="form-group">
+  <label>அளவு தேர்வு (Select Exam / Document Preset)</label>
+  <select id="cropPresetSelect" onchange="applyCropPreset()">
+    <option value="200x230">TNPSC / Govt Exam Photo (200 x 230 px + Name & Date)</option>
+    <option value="120x150">CSC / e-Sevai Photo (120 x 150 px)</option>
+    <option value="300x360">UPSC / SSC / RRB / TRB Photo (300 x 360 px)</option>
+    <option value="413x531">Passport Size Photo 3.5x4.5cm (413 x 531 px)</option>
+    <option value="140x60">TNPSC / Govt கையொப்பம் / Signature (140 x 60 px)</option>
+    <option value="200x100">SSC / RRB Signature (200 x 100 px)</option>
+    <option value="240x240">Thumb Impression / இடது கை பெருவிரல் ரேகை (240 x 240 px)</option>
+    <option value="custom">Custom Width & Height (விருப்ப அளவு)</option>
+  </select>
+</div>
+<div class="grid" style="gap:8px;">
+  <div class="form-group"><label>Width (px)</label><input type="number" id="customW" value="200" /></div>
+  <div class="form-group"><label>Height (px)</label><input type="number" id="customH" value="230" /></div>
+</div>
+<div class="crop-stage" id="cropStage" style="display:none;"><canvas id="cropCanvas"></canvas></div>
+<button class="btn btn-primary" onclick="executeCrop()">✂️ Crop & Generate Photo</button>
+<div id="cropResult" style="margin-top:10px;"></div>
         </div>
 
         <div class="card">
@@ -1094,21 +1098,86 @@ function openAdmin() {
   }
 
   let cropImageObj = null, cropBox = { x: 40, y: 20, w: 140, h: 175 }, isDraggingCrop = false, dragOffset = { x: 0, y: 0 }, croppedPhotoDataUrl = "";
-  function applyCropPreset() { const v = document.getElementById('cropPresetSelect').value; if (v !== "custom") { const [w, h] = v.split('x').map(Number); document.getElementById('customW').value = w; document.getElementById('customH').value = h; } }
-  function loadCropImage(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { cropImageObj = new Image(); cropImageObj.onload = () => { navigateTo('tools'); const st = document.getElementById('cropStage'), cv = document.getElementById('cropCanvas'); st.style.display = 'block'; const sc = Math.min(340 / cropImageObj.width, 1); cv.width = cropImageObj.width * sc; cv.height = cropImageObj.height * sc; cropBox = { x: cv.width * 0.2, y: cv.height * 0.1, w: cv.width * 0.6, h: cv.height * 0.75 }; drawCropCanvas(); }; cropImageObj.src = ev.target.result; }; r.readAsDataURL(f); }
-  function drawCropCanvas() { const cv = document.getElementById('cropCanvas'), ctx = cv.getContext('2d'); ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(cropImageObj, 0, 0, cv.width, cv.height); ctx.fillStyle = "rgba(0,0,0,0.45)"; ctx.fillRect(0, 0, cv.width, cv.height); ctx.drawImage(cropImageObj, (cropBox.x / cv.width) * cropImageObj.width, (cropBox.y / cv.height) * cropImageObj.height, (cropBox.w / cv.width) * cropImageObj.width, (cropBox.h / cv.height) * cropImageObj.height, cropBox.x, cropBox.y, cropBox.w, cropBox.h); ctx.strokeStyle = "#f4a261"; ctx.lineWidth = 2.5; ctx.strokeRect(cropBox.x, cropBox.y, cropBox.w, cropBox.h); }
-  const cCanvas = document.getElementById('cropCanvas');
-  cCanvas.addEventListener('pointerdown', e => { const r = cCanvas.getBoundingClientRect(); isDraggingCrop = true; dragOffset = { x: e.clientX - r.left - cropBox.x, y: e.clientY - r.top - cropBox.y }; });
-  cCanvas.addEventListener('pointermove', e => { if (!isDraggingCrop || !cropImageObj) return; const r = cCanvas.getBoundingClientRect(); cropBox.x = Math.max(0, Math.min(cCanvas.width - cropBox.w, e.clientX - r.left - dragOffset.x)); cropBox.y = Math.max(0, Math.min(cCanvas.height - cropBox.h, e.clientY - r.top - dragOffset.y)); drawCropCanvas(); });
-  window.addEventListener('pointerup', () => isDraggingCrop = false);
-  function executeCrop() {
-    if (!cropImageObj) return;
-    const tw = Number(document.getElementById('customW').value) || 120, th = Number(document.getElementById('customH').value) || 150, cv = document.getElementById('cropCanvas'), out = document.createElement('canvas'); out.width = tw; out.height = th;
-    out.getContext('2d').drawImage(cropImageObj, (cropBox.x / cv.width) * cropImageObj.width, (cropBox.y / cv.height) * cropImageObj.height, (cropBox.w / cv.width) * cropImageObj.width, (cropBox.h / cv.height) * cropImageObj.height, 0, 0, tw, th);
-    croppedPhotoDataUrl = out.toDataURL('image/jpeg', 0.92);
-    document.getElementById('cropResult').innerHTML = `<img src="${croppedPhotoDataUrl}" style="border:1px solid #94a3b8;" /><br><a class="btn btn-wa" href="${croppedPhotoDataUrl}" download="Photo.jpg">⬇️ Download</a> <button class="btn btn-primary" onclick="document.getElementById('inlinePhotoPreview').innerHTML='<img src=\\'${croppedPhotoDataUrl}\\' height=80>'; navigateTo('apply');">📎 விண்ணப்பத்தில் இணை</button>`;
+  function applyCropPreset() {
+  const val = document.getElementById('cropPresetSelect').value;
+  if (val !== 'custom') {
+    const [w, h] = val.split('x');
+    document.getElementById('customW').value = w;
+    document.getElementById('customH').value = h;
+  }
+}
+
+function executeCrop() {
+  if (!cropImageObj) { alert("⚠️ முதலில் புகைப்படத்தைத் தேர்ந்தெடுக்கவும்!"); return; }
+  const tw = Number(document.getElementById('customW').value) || 200;
+  const th = Number(document.getElementById('customH').value) || 230;
+  const pName = (document.getElementById('cropPhotoName')?.value || "").trim().toUpperCase();
+  const rawDate = document.getElementById('cropPhotoDate')?.value || "";
+  
+  // தேதியை DD-MM-YYYY வடிவத்திற்கு மாற்றுதல்
+  let pDate = "";
+  if (rawDate) {
+    const parts = rawDate.split("-");
+    pDate = parts.length === 3 ? `${parts[2]}-${parts[1]}-${parts[0]}` : rawDate;
   }
 
+  const hasLabel = (pName !== "" || pDate !== "");
+  const stripH = hasLabel ? Math.max(36, Math.round(th * 0.18)) : 0;
+
+  const out = document.createElement('canvas');
+  out.width = tw;
+  out.height = th;
+  const ctx = out.getContext('2d');
+
+  // வெள்ளை பின்னணி மற்றும் புகைப்படம் வரைதல்
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, tw, th);
+  const cv = document.getElementById('cropCanvas');
+  ctx.drawImage(
+    cropImageObj,
+    (cropBox.x / cv.width) * cropImageObj.width,
+    (cropBox.y / cv.height) * cropImageObj.height,
+    (cropBox.w / cv.width) * cropImageObj.width,
+    (cropBox.h / cv.height) * cropImageObj.height,
+    0, 0, tw, th - stripH
+  );
+
+  // பெயர் மற்றும் தேதி கீழே வெள்ளைப் பட்டையில் இணைத்தல்
+  if (hasLabel) {
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, th - stripH, tw, stripH);
+    ctx.strokeStyle = "#000000";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(0.5, th - stripH, tw - 1, stripH - 0.5);
+
+    ctx.fillStyle = "#000000";
+    ctx.textAlign = "center";
+    const fontSize = Math.max(10, Math.floor(stripH * 0.36));
+    ctx.font = `bold ${fontSize}px Arial, sans-serif`;
+
+    if (pName && pDate) {
+      ctx.fillText(pName, tw / 2, th - stripH + fontSize + 1, tw - 6);
+      ctx.fillText(pDate, tw / 2, th - 4, tw - 6);
+    } else {
+      ctx.fillText(pName || pDate, tw / 2, th - Math.round(stripH / 3), tw - 6);
+    }
+  }
+
+  croppedPhotoDataUrl = out.toDataURL('image/jpeg', 0.92);
+  const fileSizeKB = Math.round((croppedPhotoDataUrl.length * 3) / 4 / 1024);
+  const presetText = document.getElementById('cropPresetSelect').selectedOptions[0].text;
+  const waMsg = encodeURIComponent(`வணக்கம் கணேஷ் இ-சேவை மையம்! நான் இணையதளத்தில் (${presetText} - ${fileSizeKB}KB) புகைப்படம் தயாரித்துள்ளேன். பெயர்: ${pName || 'N/A'}, தேதி: ${pDate || 'N/A'}. இதோ அனுப்புகிறேன்:`);
+
+  document.getElementById('cropResult').innerHTML = `
+    <div style="text-align:center; padding:10px; background:#f8fafc; border-radius:8px; border:1px solid #cbd5e1;">
+      <img src="${croppedPhotoDataUrl}" style="border:1px solid #94a3b8; max-width:100%;" />
+      <p style="font-size:0.85rem; color:#0f172a; margin:6px 0;">✅ அளவு: <b>${tw} x ${th} px</b> | கோப்பு அளவு: <b>${fileSizeKB} KB</b></p>
+      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+        <a href="${croppedPhotoDataUrl}" download="${pName || 'TNPSC_Photo'}_${tw}x${th}.jpg" class="btn btn-primary" style="text-decoration:none;">⬇️ Download Photo</a>
+        <a href="https://wa.me/917010565800?text=${waMsg}" target="_blank" class="btn btn-wa" style="text-decoration:none; background:#16a34a; color:#fff;">📲 Send to 7010565800</a>
+      </div>
+    </div>`;
+}
   async function submitServiceApp(e) {
     e.preventDefault();
     const appId = "AK" + Math.floor(1000 + Math.random() * 9000), name = document.getElementById('appName').value, father = document.getElementById('appFather').value, phone = document.getElementById('appPhone').value, service = document.getElementById('appService').value, village = document.getElementById('appVillage').value;
