@@ -903,41 +903,39 @@
   }
 
   // Admin Panel (Shows Pending + Approved Matrimony Profiles & Syncs to Sheet)
-  async function openAdmin() {
+ const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzDxbelXpRS--Ys-mpxS_v4gv01_M1n9CyVYsVky1gXtgrv1Wh_hb4dNdzgWieOkaQgIQ/exec";
+
+async function openAdmin() {
   const enteredPin = prompt("Admin Secret Password உள்ளிடவும்:");
   if (!enteredPin) return;
 
-  const scriptUrl = localStorage.getItem('ak_script_url');
+  const scriptUrl = localStorage.getItem('ak_script_url') || DEFAULT_SCRIPT_URL;
   if (!scriptUrl || !scriptUrl.startsWith("http")) {
-    const setupUrl = prompt("முதல் முறை அமைப்பு: உங்கள் Google Apps Script URL-ஐ உள்ளிடவும்:");
-    if (setupUrl && setupUrl.startsWith("http")) {
-      localStorage.setItem('ak_script_url', setupUrl.trim());
-    } else {
-      return;
-    }
+    alert("⚠️ முதலில் Google Apps Script URL-ஐ உள்ளிடவும்.");
+    return;
   }
 
   try {
-    const res = await fetch(localStorage.getItem('ak_script_url'), {
-      method: "POST",
-      body: JSON.stringify({ type: "verify_admin", pin: enteredPin })
-    });
+    const checkUrl = `${scriptUrl}?action=verify_admin&pin=${encodeURIComponent(enteredPin)}`;
+    const res = await fetch(checkUrl);
     const result = await res.json();
+    
     if (!result.ok) {
       alert("❌ தவறான கடவுச்சொல் (Wrong Password)!");
       return;
     }
   } catch (err) {
-    alert("⚠️ சரிபார்ப்பதில் பிழை. இணைய இணைப்பைச் சரிபார்க்கவும்.");
+    alert("⚠️ சர்வர் இணைப்பில் பிழை: " + err.message);
     return;
   }
 
+  localStorage.setItem('ak_script_url', scriptUrl);
   document.getElementById('adminYtUrl').value = localStorage.getItem('ak_yt_url') || DEFAULT_ESEVAI_YT;
   document.getElementById('adminNewsYtUrl').value = localStorage.getItem('ak_news_yt') || DEFAULT_NEWS_YT;
   document.getElementById('adminTechYtUrl').value = localStorage.getItem('ak_tech_yt') || DEFAULT_TECH_YT;
   document.getElementById('adminInstaUrl').value = localStorage.getItem('ak_insta_url') || "";
   document.getElementById('adminFbUrl').value = localStorage.getItem('ak_fb_url') || "";
-  document.getElementById('adminScriptUrl').value = localStorage.getItem('ak_script_url') || "";
+  document.getElementById('adminScriptUrl').value = scriptUrl;
   renderAdminMatrimonyList();
   document.getElementById('adminModal').style.display = 'block';
 }
