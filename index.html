@@ -927,14 +927,20 @@ function openAdmin() {
       return;
     }
     localStorage.setItem('ak_script_url', scriptUrl);
-    document.getElementById('adminYtUrl').value = localStorage.getItem('ak_yt_url') || DEFAULT_ESEVAI_YT;
-    document.getElementById('adminNewsYtUrl').value = localStorage.getItem('ak_news_yt') || DEFAULT_NEWS_YT;
-    document.getElementById('adminTechYtUrl').value = localStorage.getItem('ak_tech_yt') || DEFAULT_TECH_YT;
-    document.getElementById('adminInstaUrl').value = localStorage.getItem('ak_insta_url') || "";
-    document.getElementById('adminFbUrl').value = localStorage.getItem('ak_fb_url') || "";
-    document.getElementById('adminScriptUrl').value = scriptUrl;
-    renderAdminMatrimonyList();
-    document.getElementById('adminModal').style.display = 'block';
+    const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+    setVal('adminYtUrl', localStorage.getItem('ak_yt_url') || (typeof DEFAULT_ESEVAI_YT !== 'undefined' ? DEFAULT_ESEVAI_YT : ''));
+    setVal('adminNewsYtUrl', localStorage.getItem('ak_news_yt') || (typeof DEFAULT_NEWS_YT !== 'undefined' ? DEFAULT_NEWS_YT : ''));
+    setVal('adminTechYtUrl', localStorage.getItem('ak_tech_yt') || (typeof DEFAULT_TECH_YT !== 'undefined' ? DEFAULT_TECH_YT : ''));
+    setVal('adminInstaUrl', localStorage.getItem('ak_insta_url') || "");
+    setVal('adminFbUrl', localStorage.getItem('ak_fb_url') || "");
+    setVal('adminScriptUrl', scriptUrl);
+    if (typeof renderAdminMatrimonyList === 'function') renderAdminMatrimonyList();
+    const modal = document.getElementById('adminModal');
+    if (modal) {
+      modal.style.display = 'block';
+    } else {
+      alert("⚠️ adminModal பெட்டி காணப்படவில்லை!");
+    }
   };
 
   script.onerror = function() {
