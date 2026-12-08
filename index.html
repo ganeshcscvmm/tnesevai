@@ -759,7 +759,7 @@
 
   // Dedicated Full-Screen Navigation
   function navigateTo(pageId, pushHash = true) {
-    const validPages = ['home', 'apply', 'matrimony', 'govt', 'study', 'tools', 'survey', 'status', 'design'];
+    const validPages = ['home', 'apply','panchayat', 'matrimony', 'govt', 'study', 'tools', 'survey', 'status', 'design'];
     if (!validPages.includes(pageId)) pageId = 'home';
 
     document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
