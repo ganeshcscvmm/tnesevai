@@ -273,6 +273,7 @@
 <div class="nav-wrapper">
   <div class="nav-bar" id="navBar">
     <button class="nav-pill active" data-page="home" onclick="navigateTo('home')" data-ta="🏠 முகப்பு" data-en="🏠 Home">🏠 முகப்பு</button>
+    <button class="nav-pill" data-page="panchayat" onclick="navigateTo('panchayat')" data-ta="🏛️ ஊராட்சி செயலர்" data-en="🏛️ Panchayat Sec.">🏛️ ஊராட்சி செயலர்</button>
     <button class="nav-pill" data-page="apply" onclick="navigateTo('apply')" data-ta="📝 இ-சேவை" data-en="📝 e-Sevai">📝 இ-சேவை</button>
     <button class="nav-pill" data-page="matrimony" onclick="navigateTo('matrimony')" data-ta="💍 திருமணம்" data-en="💍 Matrimony">💍 திருமணம்</button>
     <button class="nav-pill" data-page="govt" onclick="navigateTo('govt')" data-ta="🏛️ அரசு லிங்க்" data-en="🏛️ Govt Links">🏛️ அரசு லிங்க்</button>
@@ -546,7 +547,14 @@
         <a class="btn btn-primary" href="tel:+919677465290">📞 நேரடி அழைப்பு: +91 9677465290</a>
       </div>
     </section>
-    <!-- ஊராட்சி செயலர் பணி விண்ணப்பம் (Panchayat Secretary Post) - தனிப் பிரிவு -->
+    <!-- PAGE 9: PANCHAYAT SECRETARY -->
+    <section id="panchayat" class="section">
+      <div class="fullpage-bar" style="background:#0284c7;">
+        <h2 data-ta="🏛️ ஊராட்சி செயலர் பணி விண்ணப்பம்" data-en="🏛️ Panchayat Secretary Post">🏛️ ஊராட்சி செயலர் பணி விண்ணப்பம்</h2>
+        <button class="back-home-btn" onclick="navigateTo('home')" data-ta="⬅️ முகப்பு" data-en="⬅️ Home">⬅️ முகப்பு</button>
+      </div>
+      <!-- உங்களிடம் ஏற்கனவே உள்ள id="panchayatSecretarySection" div முழுவதையும் இதற்குள் வைக்கவும் -->
+       <!-- ஊராட்சி செயலர் பணி விண்ணப்பம் (Panchayat Secretary Post) - தனிப் பிரிவு -->
 <div class="card no-print" id="panchayatSecretarySection" style="border: 2px solid #0284c7; background: #f0f9ff;">
   <div style="background: #0284c7; color: #fff; padding: 10px 14px; border-radius: 8px; margin-bottom: 12px;">
     <h3 style="margin: 0; font-size: 1.1rem;">🏛️ ஊராட்சி செயலர் பணி விண்ணப்பம் (Panchayat Secretary Post)</h3>
@@ -636,6 +644,8 @@
         <div id="statusResult" style="margin-top:12px;"></div>
       </div>
     </section>
+    </section>
+   
 
     <!-- PAGE 8: DESIGN -->
     <section id="design" class="section">
@@ -716,6 +726,7 @@
   const DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1HtaqZSr5Wi8eCy_TzWw1iS3Vs8lC7tIQ";
   const BLOG_BASE_URL = "https://tne-sevai.blogspot.com";
   const DEFAULT_YT_URL = "https://www.youtube.com/results?search_query=Dear+Tamil+Voice";
+  const validPages = ['home', 'apply', 'panchayat', 'matrimony', 'govt', 'study', 'tools', 'survey', 'status', 'design'];
   let currentLang = "ta";
   let deferredInstallPrompt = null;
 
@@ -772,6 +783,7 @@
 
   // Service Boxes with Hover Zoom
   const serviceThumbnails = [
+    { ta: "ஊராட்சி செயலர் பணி விண்ணப்பம்", en: "Panchayat Secretary Apply", sub: "Photo/Sign 50KB • SSLC/Caste 100KB", tab: "panchayat", img: "https://images.unsplash.com/photo-1577495508048-b635879837f1?w=400&q=80" },
     { ta: "சாதி / வருமான / இருப்பிடச் சான்றிதழ்", en: "Community / Income / Nativity", sub: "Photo Crop & Declaration உடன்", tab: "apply", service: "சாதிச் சான்றிதழ் (Community Certificate)", img: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&q=80" },
     { ta: "திருமணத் தகவல் மையம்", en: "Matrimony Services", sub: "வரன் பதிவு & A4 PDF Download", tab: "matrimony", img: "https://images.unsplash.com/photo-1519741497674-611481863552?w=400&q=80" },
     { ta: "25+ அரசு அத்தியாவசிய லிங்க்", en: "25+ Govt Essential Links", sub: "Aadhaar, Ration, Patta, EC, PAN", tab: "govt", search: "", img: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=400&q=80" },
