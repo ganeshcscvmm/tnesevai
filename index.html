@@ -546,7 +546,83 @@
         <a class="btn btn-primary" href="tel:+919677465290">📞 நேரடி அழைப்பு: +91 9677465290</a>
       </div>
     </section>
+    <!-- ஊராட்சி செயலர் பணி விண்ணப்பம் (Panchayat Secretary Post) - தனிப் பிரிவு -->
+<div class="card no-print" id="panchayatSecretarySection" style="border: 2px solid #0284c7; background: #f0f9ff;">
+  <div style="background: #0284c7; color: #fff; padding: 10px 14px; border-radius: 8px; margin-bottom: 12px;">
+    <h3 style="margin: 0; font-size: 1.1rem;">🏛️ ஊராட்சி செயலர் பணி விண்ணப்பம் (Panchayat Secretary Post)</h3>
+    <p style="margin: 4px 0 0; font-size: 0.85rem;">ஆவணங்கள் அளவு மாற்றம் (50KB / 100KB) & விண்ணப்பப் பதிவு</p>
+  </div>
 
+  <div style="background: #fef3c7; border-left: 4px solid #d97706; padding: 10px; border-radius: 6px; margin-bottom: 14px; font-size: 0.88rem; color: #78350f;">
+    <p style="margin: 0 0 6px;"><b>💰 விண்ணப்பம் மற்றும் சேவைக் கட்டணம்: ₹200/-</b></p>
+    <p style="margin: 0;"><b>📲 முக்கிய அறிவிப்பு:</b> விண்ணப்பம் பதிவேற்றம் செய்யும்போது உங்கள் <b>தொடர்பு எண்ணிற்கு (Contact Number) OTP வரும்</b>. விண்ணப்பிக்கும் நேரத்தில் OTP சொல்லத் தயாராக இருக்கவும்.</p>
+  </div>
+
+  <div class="form-group">
+    <label>1. விண்ணப்பதாரர் முழுப் பெயர் (Applicant Name) *</label>
+    <input type="text" id="psName" placeholder="சான்றிதழில் உள்ளபடி பெயர்" required />
+  </div>
+
+  <div class="form-group">
+    <label>2. தந்தை / கணவர் பெயர் (Father / Husband Name) *</label>
+    <input type="text" id="psFather" placeholder="தந்தை அல்லது கணவர் பெயர்" required />
+  </div>
+
+  <div class="form-group">
+    <label>3. தொடர்பு எண் (OTP வரும் மொபைல் எண்) *</label>
+    <input type="tel" id="psPhone" maxlength="10" placeholder="10 இலக்க மொபைல் எண் (OTP பெறுவதற்கு)" required />
+  </div>
+
+  <div class="form-group">
+    <label>4. மின்னஞ்சல் முகவரி (Email ID) *</label>
+    <input type="email" id="psEmail" placeholder="example@gmail.com" required />
+  </div>
+
+  <div class="form-group">
+    <label>5. ஸ்மார்ட் கார்டு எண் (Smart Ration Card Number) *</label>
+    <input type="text" id="psSmartCard" placeholder="333XXXXXXXXX (12 இலக்க எண்)" required />
+  </div>
+
+  <hr style="border: 0; border-top: 1px dashed #94a3b8; margin: 14px 0;" />
+  <h4 style="margin: 0 0 10px; color: #0f172a;">📎 ஆவணங்களைப் பதிவேற்றி அளவை மாற்றவும் (50KB / 100KB)</h4>
+
+  <div class="form-group" style="background: #fff; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1;">
+    <label><b>📷 புகைப்படம் (Photo - 50 KB-க்குள்)</b></label>
+    <input type="file" accept="image/*" onchange="processPSDoc(event, 'psPhoto', 50, 200, 230)" />
+    <div id="psPhotoPreview" style="margin-top: 6px;"></div>
+  </div>
+
+  <div class="form-group" style="background: #fff; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1;">
+    <label><b>✍️ கையொப்பம் (Signature - 50 KB-க்குள்)</b></label>
+    <input type="file" accept="image/*" onchange="processPSDoc(event, 'psSign', 50, 140, 60)" />
+    <div id="psSignPreview" style="margin-top: 6px;"></div>
+  </div>
+
+  <div class="form-group" style="background: #fff; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1;">
+    <label><b>📜 10-ம் வகுப்பு மதிப்பெண் பட்டியல் (SSLC Marksheet - 100 KB-க்குள்)</b></label>
+    <input type="file" accept="image/*" onchange="processPSDoc(event, 'psSslc', 100, 800, 1100)" />
+    <div id="psSslcPreview" style="margin-top: 6px;"></div>
+  </div>
+
+  <div class="form-group" style="background: #fff; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1;">
+    <label><b>📄 சாதிச் சான்றிதழ் (Community Certificate - 100 KB-க்குள்)</b></label>
+    <input type="file" accept="image/*" onchange="processPSDoc(event, 'psCommunity', 100, 800, 1100)" />
+    <div id="psCommunityPreview" style="margin-top: 6px;"></div>
+  </div>
+
+  <div style="margin: 12px 0; font-size: 0.88rem;">
+    <label style="display: flex; align-items: flex-start; gap: 8px; cursor: pointer;">
+      <input type="checkbox" id="psOtpReady" style="margin-top: 4px;" />
+      <span>நான் விண்ணப்பக் கட்டணம் <b>₹200</b> செலுத்தவும், விண்ணப்பிக்கும்போது எனது மொபைல் எண்ணிற்கு வரும் <b>OTP-ஐ உடனடியாகச் சொல்லவும்</b> தயாராக உள்ளேன்.</span>
+    </label>
+  </div>
+
+  <button class="btn btn-primary" style="width: 100%; background: #16a34a; font-size: 1rem; padding: 12px;" onclick="submitPanchayatSecretary()">
+    📲 விண்ணப்பக் கோரிக்கை அனுப்பு (Send to 7010565800)
+  </button>
+
+  <div id="psFinalStatus" style="margin-top: 12px;"></div>
+</div>
     <!-- PAGE 7: STATUS -->
     <section id="status" class="section">
       <div class="fullpage-bar">
@@ -1195,6 +1271,149 @@ function executeCrop() {
   // Init
   renderServiceThumbnails(); renderAllAds(); syncAppDeclaration(); renderApprovedMatrimony(); renderGovtLinks(); renderCombinedStudyNotes(); syncFromGoogle(); loadAllBloggerPosts();
   navigateTo(window.location.hash.replace('#', '') || 'home', false);
+  const PS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyKNEKfZOWSklZ5jwDiNN2P5CKi-ui3E5ez_ErNvBJNwd8sMzbKJb761p-35hprLP-Y_g/exec";
+
+const psDocs = {
+  psPhoto: null,
+  psSign: null,
+  psSslc: null,
+  psCommunity: null
+};
+
+function processPSDoc(event, docKey, maxKB, targetW, targetH) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement('canvas');
+      let w = img.width;
+      let h = img.height;
+
+      if (docKey === 'psPhoto' || docKey === 'psSign') {
+        w = targetW;
+        h = targetH;
+      } else {
+        const maxDim = 1000;
+        if (w > maxDim || h > maxDim) {
+          if (w > h) {
+            h = Math.round((h * maxDim) / w);
+            w = maxDim;
+          } else {
+            w = Math.round((w * maxDim) / h);
+            h = maxDim;
+          }
+        }
+      }
+
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
+
+      let quality = 0.92;
+      let dataUrl = canvas.toDataURL('image/jpeg', quality);
+      let sizeKB = Math.round((dataUrl.length * 3) / 4 / 1024);
+
+      while (sizeKB > maxKB && quality > 0.15) {
+        quality -= 0.07;
+        dataUrl = canvas.toDataURL('image/jpeg', quality);
+        sizeKB = Math.round((dataUrl.length * 3) / 4 / 1024);
+      }
+
+      psDocs[docKey] = dataUrl;
+      const fileNameMap = {
+        psPhoto: "PS_Photo_50KB.jpg",
+        psSign: "PS_Sign_50KB.jpg",
+        psSslc: "PS_SSLC_100KB.jpg",
+        psCommunity: "PS_Community_100KB.jpg"
+      };
+
+      document.getElementById(docKey + 'Preview').innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; background:#f8fafc; padding:6px 10px; border-radius:6px; border:1px solid #cbd5e1;">
+          <img src="${dataUrl}" style="height:48px; border:1px solid #94a3b8; border-radius:4px;" />
+          <span style="font-size:0.82rem; color:#15803d; font-weight:bold;">✅ தயார்: ${sizeKB} KB (அதிகபட்சம் ${maxKB} KB)</span>
+          <a href="${dataUrl}" download="${fileNameMap[docKey]}" class="btn btn-outline" style="padding:4px 10px; font-size:0.8rem; text-decoration:none;">⬇️ Download</a>
+        </div>
+      `;
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+async function submitPanchayatSecretary() {
+  const name = document.getElementById('psName').value.trim();
+  const father = document.getElementById('psFather').value.trim();
+  const phone = document.getElementById('psPhone').value.trim();
+  const email = document.getElementById('psEmail').value.trim();
+  const smartCard = document.getElementById('psSmartCard').value.trim();
+  const otpReady = document.getElementById('psOtpReady').checked;
+
+  if (!name || !father || phone.length < 10 || !email || !smartCard) {
+    alert("⚠️ பெயர், தந்தை பெயர், 10 இலக்க மொபைல் எண், Email ID மற்றும் ஸ்மார்ட் கார்டு எண் ஆகிய அனைத்தையும் கட்டாயம் நிரப்பவும்!");
+    return;
+  }
+  if (!psDocs.psPhoto || !psDocs.psSign || !psDocs.psSslc || !psDocs.psCommunity) {
+    alert("⚠️ Photo, Signature, SSLC Marksheet மற்றும் Community Certificate ஆகிய 4 ஆவணங்களையும் பதிவேற்றவும்!");
+    return;
+  }
+  if (!otpReady) {
+    alert("⚠️ கட்டணம் ₹200 மற்றும் OTP சொல்லத் தயாராக உள்ளேன் என்ற பெட்டியை (Checkbox) டிக் செய்யவும்!");
+    return;
+  }
+
+  const statusDiv = document.getElementById('psFinalStatus');
+  statusDiv.innerHTML = `<p style="color:#0284c7; font-weight:bold;">⏳ உங்கள் விவரங்கள் மற்றும் 4 ஆவணங்கள் சேமிக்கப்படுகின்றன, காத்திருக்கவும்...</p>`;
+
+  const payload = {
+    action: "panchayat_secretary",
+    name: name,
+    father: father,
+    phone: phone,
+    email: email,
+    smartCard: smartCard,
+    photo: psDocs.psPhoto,
+    sign: psDocs.psSign,
+    sslc: psDocs.psSslc,
+    community: psDocs.psCommunity
+  };
+
+  try {
+    await fetch(PS_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+
+    const msg = 
+`🏛️ *ஊராட்சி செயலர் பணி விண்ணப்பம் (Panchayat Secretary)*
+👤 *பெயர்:* ${name}
+👨 *தந்தை/கணவர்:* ${father}
+📞 *தொடர்பு எண் (OTP):* ${phone}
+📧 *Email ID:* ${email}
+💳 *ஸ்மார்ட் கார்டு:* ${smartCard}
+💰 *கட்டணம்:* ₹200/-
+✅ *நிலை:* 4 ஆவணங்களும் (50KB/100KB) இணையதளத்தில் பதிவேற்றப்பட்டுவிட்டன. OTP சொல்லத் தயாராக உள்ளேன்.`;
+
+    const waUrl = `https://wa.me/917010565800?text=${encodeURIComponent(msg)}`;
+
+    statusDiv.innerHTML = `
+      <div style="background:#dcfce7; border:1px solid #16a34a; padding:12px; border-radius:8px; text-align:center;">
+        <p style="margin:0 0 8px; color:#14532d; font-weight:bold;">✅ உங்கள் விவரங்கள் மற்றும் 4 ஆவணங்களும் பாதுகாப்பாகப் பதிவேற்றப்பட்டுவிட்டன!</p>
+        <a href="${waUrl}" target="_blank" class="btn btn-primary" style="background:#16a34a; text-decoration:none; display:inline-block;">📲 வாட்ஸ்அப்பில் உறுதிப்படுத்து (7010565800)</a>
+      </div>`;
+
+    window.open(waUrl, '_blank');
+  } catch (err) {
+    statusDiv.innerHTML = `<p style="color:#dc2626;">❌ பதிவேற்றத்தில் பிழை ஏற்பட்டது. மீண்டும் முயற்சிக்கவும்.</p>`;
+  }
+}
 </script>
 </body>
 </html>
