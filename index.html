@@ -273,7 +273,7 @@
 <div class="nav-wrapper">
   <div class="nav-bar" id="navBar">
     <button class="nav-pill active" data-page="home" onclick="navigateTo('home')" data-ta="🏠 முகப்பு" data-en="🏠 Home">🏠 முகப்பு</button>
-    <button class="nav-pill" data-page="panchayat" onclick="navigateTo('panchayat')" data-ta="🏛️ ஊராட்சி செயலர்" data-en="🏛️ Panchayat Sec.">🏛️ ஊராட்சி செயலர்</button>
+    <button class="nav-pill" data-page="farmerid" onclick="navigateTo('farmerid')" data-ta="🌾 Farmer ID Card" data-en="🌾 Farmer ID Card">🌾 Farmer ID Card</button>
     <button class="nav-pill" data-page="apply" onclick="navigateTo('apply')" data-ta="📝 இ-சேவை" data-en="📝 e-Sevai">📝 இ-சேவை</button>
     <button class="nav-pill" data-page="matrimony" onclick="navigateTo('matrimony')" data-ta="💍 திருமணம்" data-en="💍 Matrimony">💍 திருமணம்</button>
     <button class="nav-pill" data-page="govt" onclick="navigateTo('govt')" data-ta="🏛️ அரசு லிங்க்" data-en="🏛️ Govt Links">🏛️ அரசு லிங்க்</button>
@@ -547,91 +547,17 @@
         <a class="btn btn-primary" href="tel:+919677465290">📞 நேரடி அழைப்பு: +91 9677465290</a>
       </div>
     </section>
-    <!-- PAGE 9: PANCHAYAT SECRETARY -->
-    <section id="panchayat" class="section">
-      <div class="fullpage-bar" style="background:#0284c7;">
-        <h2 data-ta="🏛️ ஊராட்சி செயலர் பணி விண்ணப்பம்" data-en="🏛️ Panchayat Secretary Post">🏛️ ஊராட்சி செயலர் பணி விண்ணப்பம்</h2>
+   <!-- PAGE 9: AGRISTACK FARMER ID CARD -->
+    <section id="farmerid" class="section">
+      <div class="fullpage-bar" style="background:#1B5E20;">
+        <h2 data-ta="🌾 AgriStack Farmer ID Card Generator" data-en="🌾 AgriStack Farmer ID Card Generator">🌾 AgriStack Farmer ID Card Generator</h2>
         <button class="back-home-btn" onclick="navigateTo('home')" data-ta="⬅️ முகப்பு" data-en="⬅️ Home">⬅️ முகப்பு</button>
       </div>
-      <!-- உங்களிடம் ஏற்கனவே உள்ள id="panchayatSecretarySection" div முழுவதையும் இதற்குள் வைக்கவும் -->
-       <!-- ஊராட்சி செயலர் பணி விண்ணப்பம் (Panchayat Secretary Post) - தனிப் பிரிவு -->
-<div class="card no-print" id="panchayatSecretarySection" style="border: 2px solid #0284c7; background: #f0f9ff;">
-  <div style="background: #0284c7; color: #fff; padding: 10px 14px; border-radius: 8px; margin-bottom: 12px;">
-    <h3 style="margin: 0; font-size: 1.1rem;">🏛️ ஊராட்சி செயலர் பணி விண்ணப்பம் (Panchayat Secretary Post)</h3>
-    <p style="margin: 4px 0 0; font-size: 0.85rem;">ஆவணங்கள் அளவு மாற்றம் (50KB / 100KB) & விண்ணப்பப் பதிவு</p>
-  </div>
-
-  <div style="background: #fef3c7; border-left: 4px solid #d97706; padding: 10px; border-radius: 6px; margin-bottom: 14px; font-size: 0.88rem; color: #78350f;">
-    <p style="margin: 0 0 6px;"><b>💰 விண்ணப்பம் மற்றும் சேவைக் கட்டணம்: ₹200/-</b></p>
-    <p style="margin: 0;"><b>📲 முக்கிய அறிவிப்பு:</b> விண்ணப்பம் பதிவேற்றம் செய்யும்போது உங்கள் <b>தொடர்பு எண்ணிற்கு (Contact Number) OTP வரும்</b>. விண்ணப்பிக்கும் நேரத்தில் OTP சொல்லத் தயாராக இருக்கவும்.</p>
-  </div>
-
-  <div class="form-group">
-    <label>1. விண்ணப்பதாரர் முழுப் பெயர் (Applicant Name) *</label>
-    <input type="text" id="psName" placeholder="சான்றிதழில் உள்ளபடி பெயர்" required />
-  </div>
-
-  <div class="form-group">
-    <label>2. தந்தை / கணவர் பெயர் (Father / Husband Name) *</label>
-    <input type="text" id="psFather" placeholder="தந்தை அல்லது கணவர் பெயர்" required />
-  </div>
-
-  <div class="form-group">
-    <label>3. தொடர்பு எண் (OTP வரும் மொபைல் எண்) *</label>
-    <input type="tel" id="psPhone" maxlength="10" placeholder="10 இலக்க மொபைல் எண் (OTP பெறுவதற்கு)" required />
-  </div>
-
-  <div class="form-group">
-    <label>4. மின்னஞ்சல் முகவரி (Email ID) *</label>
-    <input type="email" id="psEmail" placeholder="example@gmail.com" required />
-  </div>
-
-  <div class="form-group">
-    <label>5. ஸ்மார்ட் கார்டு எண் (Smart Ration Card Number) *</label>
-    <input type="text" id="psSmartCard" placeholder="333XXXXXXXXX (12 இலக்க எண்)" required />
-  </div>
-
-  <hr style="border: 0; border-top: 1px dashed #94a3b8; margin: 14px 0;" />
-  <h4 style="margin: 0 0 10px; color: #0f172a;">📎 ஆவணங்களைப் பதிவேற்றி அளவை மாற்றவும் (50KB / 100KB)</h4>
-
-  <div class="form-group" style="background: #fff; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1;">
-    <label><b>📷 புகைப்படம் (Photo - 50 KB-க்குள்)</b></label>
-    <input type="file" accept="image/*" onchange="processPSDoc(event, 'psPhoto', 50, 200, 230)" />
-    <div id="psPhotoPreview" style="margin-top: 6px;"></div>
-  </div>
-
-  <div class="form-group" style="background: #fff; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1;">
-    <label><b>✍️ கையொப்பம் (Signature - 50 KB-க்குள்)</b></label>
-    <input type="file" accept="image/*" onchange="processPSDoc(event, 'psSign', 50, 140, 60)" />
-    <div id="psSignPreview" style="margin-top: 6px;"></div>
-  </div>
-
-  <div class="form-group" style="background: #fff; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1;">
-    <label><b>📜 10-ம் வகுப்பு மதிப்பெண் பட்டியல் (SSLC Marksheet - 100 KB-க்குள்)</b></label>
-    <input type="file" accept="image/*" onchange="processPSDoc(event, 'psSslc', 100, 800, 1100)" />
-    <div id="psSslcPreview" style="margin-top: 6px;"></div>
-  </div>
-
-  <div class="form-group" style="background: #fff; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1;">
-    <label><b>📄 சாதிச் சான்றிதழ் (Community Certificate - 100 KB-க்குள்)</b></label>
-    <input type="file" accept="image/*" onchange="processPSDoc(event, 'psCommunity', 100, 800, 1100)" />
-    <div id="psCommunityPreview" style="margin-top: 6px;"></div>
-  </div>
-
-  <div style="margin: 12px 0; font-size: 0.88rem;">
-    <label style="display: flex; align-items: flex-start; gap: 8px; cursor: pointer;">
-      <input type="checkbox" id="psOtpReady" style="margin-top: 4px;" />
-      <span>நான் விண்ணப்பக் கட்டணம் <b>₹200</b> செலுத்தவும், விண்ணப்பிக்கும்போது எனது மொபைல் எண்ணிற்கு வரும் <b>OTP-ஐ உடனடியாகச் சொல்லவும்</b> தயாராக உள்ளேன்.</span>
-    </label>
-  </div>
-
-  <button class="btn btn-primary" style="width: 100%; background: #16a34a; font-size: 1rem; padding: 12px;" onclick="submitPanchayatSecretary()">
-    📲 விண்ணப்பக் கோரிக்கை அனுப்பு (Send to 7010565800)
-  </button>
-
-  <div id="psFinalStatus" style="margin-top: 12px;"></div>
-</div>
-      </section>
+      <div style="margin-bottom:10px; text-align:right;">
+        <a class="btn btn-primary" href="farmer-id.html" target="_blank" style="background:#1B5E20; text-decoration:none;">↗️ புதிய டேபில் திற (Full Screen)</a>
+      </div>
+      <iframe src="farmer-id.html" title="AgriStack Farmer ID Card Generator" style="width:100%; height:1150px; border:2px solid #1B5E20; border-radius:12px; background:#fff;"></iframe>
+    </section>
     <!-- PAGE 7: STATUS -->
     <section id="status" class="section">
       <div class="fullpage-bar">
@@ -726,7 +652,7 @@
   const DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1HtaqZSr5Wi8eCy_TzWw1iS3Vs8lC7tIQ";
   const BLOG_BASE_URL = "https://tne-sevai.blogspot.com";
   const DEFAULT_YT_URL = "https://www.youtube.com/results?search_query=Dear+Tamil+Voice";
-  const validPages = ['home', 'apply', 'panchayat', 'matrimony', 'govt', 'study', 'tools', 'survey', 'status', 'design'];
+const validPages = ['home', 'apply', 'farmerid', 'matrimony', 'govt', 'study', 'tools', 'survey', 'status', 'design'];
   let currentLang = "ta";
   let deferredInstallPrompt = null;
 
@@ -783,7 +709,7 @@
 
   // Service Boxes with Hover Zoom
   const serviceThumbnails = [
-    { ta: "ஊராட்சி செயலர் பணி விண்ணப்பம்", en: "Panchayat Secretary Apply", sub: "Photo/Sign 50KB • SSLC/Caste 100KB", tab: "panchayat", img: "https://images.unsplash.com/photo-1577495508048-b635879837f1?w=400&q=80" },
+    { ta: "AgriStack Farmer ID Card", en: "AgriStack Farmer ID Card", sub: "PDF Auto-Fill • PVC 4×6 & A4 Print", tab: "farmerid", img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=400&q=80" },
     { ta: "சாதி / வருமான / இருப்பிடச் சான்றிதழ்", en: "Community / Income / Nativity", sub: "Photo Crop & Declaration உடன்", tab: "apply", service: "சாதிச் சான்றிதழ் (Community Certificate)", img: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&q=80" },
     { ta: "திருமணத் தகவல் மையம்", en: "Matrimony Services", sub: "வரன் பதிவு & A4 PDF Download", tab: "matrimony", img: "https://images.unsplash.com/photo-1519741497674-611481863552?w=400&q=80" },
     { ta: "25+ அரசு அத்தியாவசிய லிங்க்", en: "25+ Govt Essential Links", sub: "Aadhaar, Ration, Patta, EC, PAN", tab: "govt", search: "", img: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=400&q=80" },
