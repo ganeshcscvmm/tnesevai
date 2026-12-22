@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriStack Farmer ID Card Generator Pro (Glossy Multi-Model)</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', 'Noto Sans Tamil', Arial, sans-serif;
+    }
+
+    body {
+      background: #eef4ef;
+      color: #1e293b;
+      min-height: 100vh;
+    }
+
+    .app-header {
+      background: linear-gradient(90deg, #14532d 0%, #1b5e20 60%, #2e7d32 100%);
+      color: #ffffff;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.18);
+    }
+
+    .app-header h1 { font-size: 18px; font-weight: 700; }
+    .app-header p { font-size: 12px; color: #c8e6c9; }
+
+    .header-btns { display: flex; gap: 8px; }
+    .btn {
+      border: none; border-radius: 6px; padding: 8px 14px;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .btn-reset { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.4); }
+    .btn-print { background: #fbbf24; color: #14532d; }
+
+    .container {
+      max-width: 1260px;
+      margin: 20px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .container { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      border: 1px solid #d1e2d3;
+    }
+
+    .panel h2 {
+      font-size: 14px; color: #1B5E20; margin-bottom: 10px;
+      padding-bottom: 5px; border-bottom: 1px solid #e2e8f0;
+    }
+
+    .pdf-upload-box {
+      background: #e8f5e9; border: 2px dashed #1B5E20;
+      border-radius: 10px; padding: 10px; margin-bottom: 12px; text-align: center;
+    }
+    .pdf-upload-box label { font-size: 12.5px; font-weight: 700; color: #1B5E20; margin-bottom: 4px; display: block; }
+    .pdf-status { margin-top: 4px; font-size: 11px; color: #14532d; font-weight: 600; }
+
+    .theme-box {
+      background: #f0fdf4; border: 1px solid #86efac;
+      border-radius: 8px; padding: 10px; margin-bottom: 12px;
+    }
+    .theme-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+    .theme-btn {
+      padding: 7px 6px; border-radius: 6px; border: 2px solid #cbd5e1;
+      background: #fff; font-size: 11px; font-weight: 700; color: #334155; cursor: pointer;
+    }
+    .theme-btn.active { border-color: #1B5E20; background: #1B5E20; color: #fff; }
+
+    .form-group { margin-bottom: 8px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    label { display: block; font-size: 11.5px; font-weight: 600; color: #334155; margin-bottom: 2px; }
+
+    input[type="text"], select, textarea {
+      width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1;
+      border-radius: 6px; font-size: 12.5px; color: #0f172a; background: #f8fafc;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #1B5E20; background: #fff; }
+    input[type="file"] { font-size: 11px; width: 100%; margin-top: 2px; }
+    input[type="range"] { width: 100%; accent-color: #1B5E20; cursor: pointer; }
+
+    .small-btn {
+      margin-top: 3px; background: #e2e8f0; border: none; border-radius: 4px;
+      padding: 3px 8px; font-size: 10.5px; cursor: pointer; color: #1e293b; font-weight: 600;
+    }
+
+    .slider-box {
+      background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; margin: 10px 0;
+    }
+    .slider-header { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: #334155; }
+
+    .layout-box {
+      background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 8px 10px; margin: 10px 0;
+    }
+    .layout-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 5px; }
+    .layout-btn {
+      padding: 7px; border-radius: 6px; border: 2px solid #cbd5e1; background: #fff;
+      font-size: 11.5px; font-weight: 700; color: #334155; cursor: pointer; text-align: center;
+    }
+    .layout-btn span { display: block; font-size: 9.5px; font-weight: 400; }
+    .layout-btn.active { border-color: #1B5E20; background: #1B5E20; color: #fff; }
+
+    .btn-print-full {
+      width: 100%; padding: 9px; background: #1B5E20; color: #fff;
+      font-size: 13.5px; font-weight: 700; border: none; border-radius: 8px; cursor: pointer; margin-bottom: 8px;
+    }
+    .export-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    .btn-export {
+      padding: 7px 4px; border-radius: 6px; border: none; font-size: 11.5px;
+      font-weight: 700; cursor: pointer; color: #fff; text-align: center;
+    }
+    .btn-png { background: #0284c7; }
+    .btn-jpg { background: #d97706; }
+    .btn-pdf { background: #dc2626; }
+
+    .preview-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .badge {
+      background: #fef3c7; color: #92400e; border: 1px solid #f59e0b;
+      padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;
+    }
+
+    .print-only-area {
+      display: flex; flex-direction: column; align-items: center; gap: 18px;
+      padding: 18px; background: #ffffff; border: 2px dashed #a7d1ab; border-radius: 12px;
+    }
+    .card-wrapper { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .side-label { font-size: 11px; font-weight: 700; color: #1B5E20; text-transform: uppercase; }
+    .cut-guide { padding: 1.5mm; border: 0.4mm dashed #64748b; border-radius: 3mm; display: inline-block; background: #fff; }
+
+    /* EXACT CR80 SIZE: 85.6mm x 54mm */
+    .cr80-card {
+      width: 85.6mm;
+      height: 54mm;
+      border-radius: 2.2mm;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.16);
+      background-color: #ffffff;
+      background-size: cover;
+      background-position: center;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Glossy Shine Overlay */
+    .gloss-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(125deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.12) 32%, transparent 33%, transparent 65%, rgba(255,255,255,0.2) 100%);
+      z-index: 3;
+    }
+    .theme-glossy .gloss-overlay,
+    .theme-emerald .gloss-overlay {
+      display: block;
+    }
+
+    /* Shared Top Bar */
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4mm 2.6mm 1mm 2.6mm;
+      position: relative;
+      z-index: 2;
+    }
+    .emblem-slot {
+      width: 7mm;
+      height: 7mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .emblem-slot img, .emblem-slot svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .agri-logo-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 1mm;
+      font-weight: 800;
+      font-size: 7.5pt;
+      letter-spacing: 0.2px;
+    }
+    .agri-logo-inline .a-dark { color: #1b5e20; }
+    .agri-logo-inline .a-light { color: #689f38; }
+
+    /* MODEL 1: AGRISTACK OFFICIAL */
+    .theme-agristack .cr80-card {
+      background-image:
+        radial-gradient(circle at 85% 20%, rgba(165, 214, 167, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(200, 230, 201, 0.45) 0%, transparent 50%),
+        linear-gradient(135deg, #f9fbf7 0%, #eff6ee 50%, #e4efe3 100%);
+      border: 0.35mm solid #9ec4a1;
+    }
+    .theme-agristack .card-top {
+      border-bottom: 0.25mm solid rgba(27, 94, 32, 0.2);
+    }
+
+    /* MODEL 2: GLOSSY GREEN PRO (TOTAL AREA FOCUS) */
+    .theme-glossy .cr80-card {
+      background: linear-gradient(145deg, #ffffff 0%, #e8f5e9 45%, #c8e6c9 100%);
+      border: 0.45mm solid #2e7d32;
+    }
+    .theme-glossy .card-top {
+      background: linear-gradient(90deg, #1b5e20 0%, #2e7d32 50%, #43a047 100%);
+      color: #ffffff;
+      border-bottom: 0.5mm solid #fbbf24;
+    }
+    .theme-glossy .agri-logo-inline .a-dark { color: #ffffff; }
+    .theme-glossy .agri-logo-inline .a-light { color: #fef08a; }
+    .theme-glossy .gov-title-txt { color: #fef9c3 !important; }
+
+    /* MODEL 3: ROYAL EMERALD & GOLD */
+    .theme-emerald .cr80-card {
+      background: linear-gradient(160deg, #064e3b 0%, #065f46 28%, #f0fdf4 28.5%, #dcfce7 100%);
+      border: 0.45mm solid #d97706;
+    }
+    .theme-emerald .card-top {
+      color: #fef3c7;
+      padding-bottom: 1.5mm;
+    }
+    .theme-emerald .agri-logo-inline .a-dark { color: #ffffff; }
+    .theme-emerald .agri-logo-inline .a-light { color: #fcd34d; }
+    .theme-emerald .gov-title-txt { color: #fde68a !important; }
+
+    /* MODEL 4: CLASSIC GREEN */
+    .theme-classic .cr80-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f1f8e9 100%);
+      border: 0.35mm solid #1B5E20;
+    }
+    .theme-classic .card-top {
+      background: #1B5E20;
+      color: #ffffff;
+    }
+    .theme-classic .agri-logo-inline .a-dark { color: #ffffff; }
+    .theme-classic .agri-logo-inline .a-light { color: #bbf7d0; }
+    .theme-classic .gov-title-txt { color: #dcfce7 !important; }
+
+    .gov-title-txt {
+      font-size: 5.5pt;
+      font-weight: 800;
+      color: #1b5e20;
+      letter-spacing: 0.25px;
+      text-align: center;
+    }
+
+    /* Card Body Front */
+    .front-body {
+      display: flex;
+      padding: 1.4mm 2.5mm;
+      gap: 2mm;
+      align-items: center;
+      flex: 1;
+      position: relative;
+      z-index: 2;
+    }
+
+    .photo-box-std {
+      width: 19mm;
+      height: 23.5mm;
+      border: 0.35mm solid #1b5e20;
+      border-radius: 1.2mm;
+      background: #e2e8f0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .photo-box-std img { width: 100%; height: 100%; object-fit: cover; }
+    .photo-placeholder { font-size: 4.8pt; color: #475569; text-align: center; }
+
+    .details-tbl {
+      font-size: 5.4pt;
+      line-height: 1.3;
+      color: #111827;
+      flex: 1;
+    }
+    .details-tbl td { vertical-align: top; padding-bottom: 0.3mm; }
+    .details-tbl .lbl { font-weight: 700; width: 15mm; color: #1b5e20; }
+    .details-tbl .ta-name { font-size: 6.2pt; font-weight: 700; color: #0f172a; }
+
+    .qr-mini {
+      width: 16.5mm;
+      height: 16.5mm;
+      border: 0.25mm solid #94a3b8;
+      background: #ffffff;
+      padding: 0.5mm;
+      border-radius: 1mm;
+      flex-shrink: 0;
+    }
+    .qr-mini img { width: 100%; height: 100%; object-fit: contain; }
+
+    .id-bar {
+      text-align: center;
+      padding: 0.8mm 2mm;
+      font-size: 9pt;
+      font-weight: 800;
+      color: #14532d;
+      letter-spacing: 0.35mm;
+      background: rgba(255,255,255,0.68);
+      border-top: 0.25mm solid rgba(27,94,32,0.2);
+      position: relative;
+      z-index: 2;
+    }
+    .theme-glossy .id-bar, .theme-emerald .id-bar {
+      background: linear-gradient(90deg, #14532d, #1b5e20);
+      color: #fef08a;
+      border-top: 0.35mm solid #fbbf24;
+    }
+
+    /* Back Side */
+    .back-body {
+      padding: 1.8mm 2.6mm;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.5mm;
+      position: relative;
+      z-index: 2;
+    }
+    .addr-block {
+      font-size: 5.5pt;
+      line-height: 1.3;
+      color: #111827;
+      background: rgba(255,255,255,0.62);
+      padding: 1.2mm 1.8mm;
+      border-radius: 1mm;
+      border-left: 0.7mm solid #1b5e20;
+    }
+    .addr-block strong { font-size: 5.8pt; display: block; color: #1b5e20; }
+
+    /* Land Table vs Total Area Only Box */
+    .land-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 4.8pt;
+      text-align: center;
+      background: rgba(255,255,255,0.75);
+    }
+    .land-table th, .land-table td { border: 0.25mm solid #111827; padding: 0.8mm 0.4mm; }
+    .land-table th { font-weight: 700; background: rgba(200, 230, 201, 0.55); color: #0f172a; }
+    .land-table tr.empty-row td { height: 2.5mm; }
+
+    .total-area-card {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+      border: 0.4mm solid #1b5e20;
+      border-radius: 1.5mm;
+      padding: 2mm 3mm;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+    }
+    .ta-left { font-size: 6.2pt; font-weight: 700; color: #1b5e20; }
+    .ta-left span { display: block; font-size: 4.8pt; color: #475569; font-weight: 600; }
+    .ta-val { font-size: 11pt; font-weight: 800; color: #14532d; letter-spacing: 0.2px; }
+
+    /* Toggle Logic */
+    body.show-total-only .land-table { display: none; }
+    body.show-total-only .total-area-card { display: flex; }
+
+    .back-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2mm 3mm;
+      font-size: 5.2pt;
+      font-weight: 700;
+      color: #14532d;
+      background: rgba(255,255,255,0.68);
+      border-top: 0.2mm solid rgba(27,94,32,0.2);
+      position: relative;
+      z-index: 2;
+    }
+
+    @media print {
+      body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+      .no-print { display: none !important; }
+      .container { display: block !important; margin: 0 !important; padding: 0 !important; max-width: none !important; }
+      .panel { border: none !important; box-shadow: none !important; padding: 0 !important; background: transparent !important; }
+      .cr80-card { box-shadow: none !important; }
+      body.print-4x6 .print-only-area {
+        display: flex !important; flex-direction: column !important; justify-content: center !important;
+        align-items: center !important; gap: 10mm !important; width: 4in !important; height: 6in !important;
+        border: none !important; padding: 0 !important; margin: 0 auto !important;
+      }
+      body.print-a4 .print-only-area {
+        display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important;
+        justify-content: center !important; align-items: flex-start !important; gap: 8mm !important;
+        width: 100% !important; border: none !important; padding: 10mm 0 0 0 !important; margin: 0 !important;
+      }
+    }
+  </style>
+  <style id="dynamicPageStyle">
+    @media print {
+      @page { size: 4in 6in portrait; margin: 0; }
+    }
+  </style>
+</head>
+<body class="print-4x6 theme-glossy show-total-only">
+
+  <header class="app-header no-print">
+    <div>
+      <h1>AgriStack Farmer ID Card Generator Pro</h1>
+      <p>Glossy Models • AgriStack Logo • Total Area Format • Emblem Upload • 4×6 & A4</p>
+    </div>
+    <div class="header-btns">
+      <button type="button" class="btn btn-reset" onclick="resetForm()">Reset</button>
+      <button type="button" class="btn btn-print" onclick="printCards()">பிரிண்ட் எடு / Print</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- LEFT FORM -->
+    <section class="panel no-print">
+      <div class="pdf-upload-box">
+        <label>AgriStack PDF Upload (Auto-Fill)</label>
+        <input type="file" id="inPdf" accept="application/pdf" onchange="readPdfFile(event)">
+        <div id="pdfStatus" class="pdf-status">PDF-ல் உள்ள விவரங்கள் OCR மூலம் நிரம்பும்; கிடைக்காதவற்றை சரிபார்த்து நிரப்பவும்.</div>
+      </div>
+
+      <!-- 4 MODELS SELECTOR -->
+      <div class="theme-box">
+        <label>கார்டு மாடல் தேர்வு (4 Models):</label>
+        <div class="theme-btns">
+          <button type="button" id="thGlossy" class="theme-btn active" onclick="setTheme('glossy')">Glossy Green Pro</button>
+          <button type="button" id="thEmerald" class="theme-btn" onclick="setTheme('emerald')">Royal Emerald Gold</button>
+          <button type="button" id="thAgri" class="theme-btn" onclick="setTheme('agristack')">AgriStack Official</button>
+          <button type="button" id="thClassic" class="theme-btn" onclick="setTheme('classic')">Classic Green</button>
+        </div>
+
+        <label style="display:flex; align-items:center; gap:6px; font-size:11.5px; margin-top:8px; cursor:pointer; color:#14532d; font-weight:700;">
+          <input type="checkbox" id="chkTotalOnly" checked onchange="toggleTotalOnly()"> Back-la "Total Area" mattum kaattu
+        </label>
+
+        <div class="form-row" style="margin-top:8px;">
+          <div>
+            <label style="font-size:10.5px;">GOI Emblem (PNG/JPG)</label>
+            <input type="file" accept="image/*" onchange="loadEmblem(event, 'goi')">
+          </div>
+          <div>
+            <label style="font-size:10.5px;">TN Emblem (PNG/JPG)</label>
+            <input type="file" accept="image/*" onchange="loadEmblem(event, 'tn')">
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+          <button type="button" class="small-btn" onclick="document.getElementById('inBg').click()">Custom BG Upload</button>
+          <button type="button" class="small-btn" onclick="clearCustomBg()">Clear BG</button>
+        </div>
+        <input type="file" id="inBg" accept="image/*" style="display:none;" onchange="loadCustomBg(event)">
+      </div>
+
+      <h2>விவசாயி விவரங்கள் (Front Side)</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Farmer ID (11 இலக்க எண்)</label>
+          <input type="text" id="inFarmerId" maxlength="14" value="" placeholder="Enter Farmer ID" oninput="updateCard()">
+        </div>
+        <div class="form-group">
+          <label>ஆதார் / ID Number</label>
+          <input type="text" id="inAadhaar" value="" placeholder="Enter Aadhaar / ID No" oninput="updateCard()">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>பெயர் (தமிழில்)</label>
+          <input type="text" id="inNameTa" value="" placeholder="தமிழ் பெயர்" oninput="updateCard()">
+        </div>
+        <div class="form-group">
+          <label>Name (English)</label>
+          <input type="text" id="inNameEn" value="" placeholder="Enter name" oninput="updateCard()">
+        </div>
+      </div>
+
+      <div class="form-row-3">
+        <div class="form-group">
+          <label>Gender</label>
+          <select id="inGender" onchange="updateCard()">
+            <option value="">Select</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>DOB</label>
+          <input type="text" id="inDob" value="" placeholder="DD/MM/YYYY" oninput="updateCard()">
+        </div>
+        <div class="form-group">
+          <label>Caste</label>
+          <input type="text" id="inCaste" value="" placeholder="Enter caste" oninput="updateCard()">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Area (Rural / Urban)</label>
+          <input type="text" id="inAreaType" value="" placeholder="Rural / Urban" oninput="updateCard()">
+        </div>
+        <div class="form-group">
+          <label>Mobile</label>
+          <input type="text" id="inMobile" maxlength="10" value="" placeholder="Mobile number" oninput="updateCard()">
+        </div>
+      </div>
+
+      <h2 style="margin-top:8px;">முகவரி & மொத்த பரப்பளவு (Back Side)</h2>
+      <div class="form-group">
+        <label>Address (முகவரி)</label>
+        <textarea id="inAddress" rows="2" placeholder="Enter full address" oninput="updateCard()"></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>மொத்த பரப்பளவு (Total Area)</label>
+          <input type="text" id="inTotalArea" value="" placeholder="e.g. 0.165 Hectare" oninput="updateCard()">
+        </div>
+        <div class="form-group">
+          <label>மாவட்டம் / வட்டம் (Table)</label>
+          <input type="text" id="inDist" value="" placeholder="District" oninput="updateCard()">
+        </div>
+      </div>
+
+      <div class="form-row-3">
+        <div class="form-group"><label>வட்டம்</label><input type="text" id="inTaluk" value="" placeholder="Taluk" oninput="updateCard()"></div>
+        <div class="form-group"><label>கிராமம்</label><input type="text" id="inVillage" value="" placeholder="Village" oninput="updateCard()"></div>
+        <div class="form-group"><label>சர்வே / உட்பிரிவு</label><input type="text" id="inSurvey" value="" placeholder="Survey / Subdiv" oninput="updateCard()"></div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Photo (Upload or Ctrl + V)</label>
+          <input type="file" id="inPhoto" accept="image/*" onchange="loadPhoto(event)">
+        </div>
+        <div class="form-group">
+          <label>QR Code (Optional)</label>
+          <input type="file" id="inQr" accept="image/*" onchange="loadCustomQr(event)">
+          <button type="button" class="small-btn" onclick="useAutoQr()">Auto-QR</button>
+        </div>
+      </div>
+
+      <div class="slider-box">
+        <div class="slider-header"><span>Photo Brightness</span><span id="valBright">100%</span></div>
+        <input type="range" id="inBright" min="50" max="160" value="100" oninput="applyFilters()">
+        <div class="slider-header" style="margin-top:4px;"><span>Photo Contrast</span><span id="valContrast">100%</span></div>
+        <input type="range" id="inContrast" min="50" max="160" value="100" oninput="applyFilters()">
+      </div>
+
+      <div class="layout-box">
+        <label>பிரிண்ட் தாள் அளவு (Paper Layout)</label>
+        <div class="layout-btns">
+          <button type="button" id="btn4x6" class="layout-btn active" onclick="setLayout('4x6')">4×6 Photo Paper<span>PVC Pouch (மேல்/கீழ்)</span></button>
+          <button type="button" id="btnA4" class="layout-btn" onclick="setLayout('a4')">A4 Sheet<span>அருகருகே</span></button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-print-full" onclick="printCards()">நேரடியாக பிரிண்ட் எடு (Print)</button>
+      <div class="export-grid">
+        <button type="button" class="btn-export btn-png" onclick="downloadAsImage('png')">Download PNG</button>
+        <button type="button" class="btn-export btn-jpg" onclick="downloadAsImage('jpeg')">Download JPG</button>
+        <button type="button" class="btn-export btn-pdf" onclick="downloadAsPdf()">Download PDF</button>
+      </div>
+      <div id="exportStatus" style="font-size:11px; color:#1B5E20; text-align:center; margin-top:4px; font-weight:600;"></div>
+    </section>
+
+    <!-- RIGHT PREVIEW -->
+    <section class="panel">
+      <div class="preview-header no-print">
+        <h2 style="margin:0; border:none; padding:0;">நேரடி அட்டை முன்னோட்டம் (Live CR80 Preview)</h2>
+        <span id="layoutBadge" class="badge">4×6 in • 85.6mm × 54mm</span>
+      </div>
+
+      <div class="print-only-area" id="captureArea">
+        <!-- FRONT SIDE -->
+        <div class="card-wrapper">
+          <span class="side-label no-print">முன்பக்கம் (Front Side)</span>
+          <div class="cut-guide">
+            <div class="cr80-card" id="cardFrontEl">
+              <div class="gloss-overlay"></div>
+
+              <div class="card-top">
+                <!-- GOI Emblem Slot -->
+                <div class="emblem-slot goi-slot">
+                  <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="30" cy="30" r="27" fill="rgba(255,255,255,0.85)" stroke="#1b5e20" stroke-width="2"/>
+                    <path d="M22 36 L38 36 L36 44 L24 44 Z" fill="#374151"/>
+                    <circle cx="30" cy="24" r="9" fill="#374151"/>
+                    <text x="30" y="51" font-size="6.5" font-weight="bold" text-anchor="middle" fill="#1b5e20">INDIA</text>
+                  </svg>
+                </div>
+
+                <div style="text-align:center;">
+                  <div class="agri-logo-inline">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                      <path d="M12 2C7 5 4 10 4 15c0 4 3 7 8 7s8-3 8-7c0-5-3-10-8-13z" fill="#689f38"/>
+                      <path d="M12 4v16M12 10l4-3M12 14l-4-3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                    <span class="a-dark">Agri</span><span class="a-light">Stack</span>
+                  </div>
+                  <div class="gov-title-txt">GOVERNMENT OF INDIA • FARMER ID</div>
+                </div>
+
+                <!-- TN Emblem Slot -->
+                <div class="emblem-slot tn-slot">
+                  <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="30" cy="30" r="27" fill="rgba(255,255,255,0.9)" stroke="#1b5e20" stroke-width="2"/>
+                    <path d="M20 42 L40 42 L36 22 L30 14 L24 22 Z" fill="#d97706"/>
+                    <rect x="26" y="34" width="8" height="8" fill="#1b5e20"/>
+                    <text x="30" y="51" font-size="6" font-weight="bold" text-anchor="middle" fill="#1b5e20">TN</text>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="front-body">
+                <div class="photo-box-std">
+                  <span id="ph1" class="photo-placeholder">Photo<br>Ctrl+V</span>
+                  <img class="dyn-photo" src="" style="display:none;">
+                </div>
+                <table class="details-tbl">
+                  <tr><td class="lbl">பெயர்</td><td>: <span class="ta-name out-name-ta">Enter Name</span></td></tr>
+                  <tr><td class="lbl">Name</td><td>: <span class="out-name-en">Enter Name</span></td></tr>
+                  <tr><td class="lbl">Gender</td><td>: <span class="out-gender">-</span></td></tr>
+                  <tr><td class="lbl">DOB</td><td>: <span class="out-dob">DD/MM/YYYY</span></td></tr>
+                  <tr><td class="lbl">Caste</td><td>: <span class="out-caste">-</span></td></tr>
+                  <tr><td class="lbl">Area</td><td>: <span class="out-areatype">-</span></td></tr>
+                  <tr><td class="lbl">Mobile</td><td>: <span class="out-mobile">-</span></td></tr>
+                  <tr><td class="lbl">ID No</td><td>: <span class="out-aadhaar">-</span></td></tr>
+                </table>
+                <div class="qr-mini">
+                  <img class="dyn-qr" src="" style="display:none;" crossorigin="anonymous">
+                </div>
+              </div>
+
+              <div class="id-bar">FARMER ID : <span class="out-fid">-----------</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BACK SIDE -->
+        <div class="card-wrapper">
+          <span class="side-label no-print">பின்பக்கம் (Back Side)</span>
+          <div class="cut-guide">
+            <div class="cr80-card" id="cardBackEl">
+              <div class="gloss-overlay"></div>
+
+              <div class="card-top">
+                <div class="emblem-slot goi-slot">
+                  <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="30" cy="30" r="27" fill="rgba(255,255,255,0.85)" stroke="#1b5e20" stroke-width="2"/>
+                    <path d="M22 36 L38 36 L36 44 L24 44 Z" fill="#374151"/>
+                    <circle cx="30" cy="24" r="9" fill="#374151"/>
+                    <text x="30" y="51" font-size="6.5" font-weight="bold" text-anchor="middle" fill="#1b5e20">INDIA</text>
+                  </svg>
+                </div>
+
+                <div style="text-align:center;">
+                  <div class="agri-logo-inline">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                      <path d="M12 2C7 5 4 10 4 15c0 4 3 7 8 7s8-3 8-7c0-5-3-10-8-13z" fill="#689f38"/>
+                      <path d="M12 4v16M12 10l4-3M12 14l-4-3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                    <span class="a-dark">Agri</span><span class="a-light">Stack</span>
+                  </div>
+                  <div class="gov-title-txt">ADDRESS & LAND DETAILS</div>
+                </div>
+
+                <div class="emblem-slot tn-slot">
+                  <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="30" cy="30" r="27" fill="rgba(255,255,255,0.9)" stroke="#1b5e20" stroke-width="2"/>
+                    <path d="M20 42 L40 42 L36 22 L30 14 L24 22 Z" fill="#d97706"/>
+                    <rect x="26" y="34" width="8" height="8" fill="#1b5e20"/>
+                    <text x="30" y="51" font-size="6" font-weight="bold" text-anchor="middle" fill="#1b5e20">TN</text>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="back-body">
+                <div class="addr-block">
+                  <strong>Address / முகவரி</strong>
+                  <span class="out-addr">Enter your address...</span>
+                </div>
+
+                <!-- TOTAL AREA ONLY BOX -->
+                <div class="total-area-card">
+                  <div class="ta-left">
+                    மொத்த பரப்பளவு
+                    <span>TOTAL LAND AREA</span>
+                  </div>
+                  <div class="ta-val out-total-area">-</div>
+                </div>
+
+                <!-- FULL LAND TABLE (when unchecked) -->
+                <table class="land-table">
+                  <thead>
+                    <tr>
+                      <th>மாவட்டம்</th>
+                      <th>வட்டம்</th>
+                      <th>கிராமம்</th>
+                      <th>சர்வே</th>
+                      <th>பரப்பளவு</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="out-dist">-</td>
+                      <td class="out-taluk">-</td>
+                      <td class="out-village">-</td>
+                      <td class="out-survey">-</td>
+                      <td class="out-total-area">-</td>
+                    </tr>
+                    <tr class="empty-row"><td></td><td></td><td></td><td></td><td></td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="back-footer">
+                <span>&#9742; 1800-180-1551</span>
+                <span>&#127760; www.tnfr.agristack.gov.in</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    if (window['pdfjsLib']) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    let currentLayout = '4x6';
+    let isCustomQr = false;
+    let qrDebounce = null;
+
+    function setTheme(theme) {
+      document.body.classList.remove('theme-glossy', 'theme-emerald', 'theme-agristack', 'theme-classic');
+      document.body.classList.add('theme-' + theme);
+      document.getElementById('thGlossy').classList.toggle('active', theme === 'glossy');
+      document.getElementById('thEmerald').classList.toggle('active', theme === 'emerald');
+      document.getElementById('thAgri').classList.toggle('active', theme === 'agristack');
+      document.getElementById('thClassic').classList.toggle('active', theme === 'classic');
+    }
+
+    function toggleTotalOnly() {
+      const checked = document.getElementById('chkTotalOnly').checked;
+      document.body.classList.toggle('show-total-only', checked);
+    }
+
+    function loadEmblem(event, type) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const cls = type === 'goi' ? '.goi-slot' : '.tn-slot';
+        document.querySelectorAll(cls).forEach(slot => {
+          slot.innerHTML = `<img src="${e.target.result}" alt="${type} emblem">`;
+        });
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function loadCustomBg(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const bgUrl = `url('${e.target.result}')`;
+        document.getElementById('cardFrontEl').style.backgroundImage = bgUrl;
+        document.getElementById('cardBackEl').style.backgroundImage = bgUrl;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearCustomBg() {
+      document.getElementById('cardFrontEl').style.backgroundImage = '';
+      document.getElementById('cardBackEl').style.backgroundImage = '';
+      document.getElementById('inBg').value = '';
+    }
+
+    function setAllText(cls, val) {
+      const FB = {'out-fid':'-----------','out-name-ta':'Enter Name','out-name-en':'Enter Name','out-dob':'DD/MM/YYYY','out-addr':'Enter your address...'};
+      const v = (val && val.trim()) ? val : (FB[cls] || '-');
+      document.querySelectorAll('.' + cls).forEach(el => el.textContent = v);
+    }
+
+    function updateAutoQr() {
+      if (isCustomQr) return;
+      const fid = document.getElementById('inFarmerId').value.trim();
+      const name = document.getElementById('inNameEn').value.trim();
+      const area = document.getElementById('inTotalArea').value.trim();
+      if (!fid && !name) { document.querySelectorAll('.dyn-qr').forEach(img => img.style.display = 'none'); return; }
+      const qrText = `Farmer ID: ${fid}\nName: ${name}\nTotal Area: ${area}`;
+      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrText)}`;
+      document.querySelectorAll('.dyn-qr').forEach(img => { img.src = qrUrl; img.style.display = 'block'; });
+    }
+
+    function updateCard() {
+      setAllText('out-fid', document.getElementById('inFarmerId').value);
+      setAllText('out-aadhaar', document.getElementById('inAadhaar').value);
+      setAllText('out-name-ta', document.getElementById('inNameTa').value);
+      setAllText('out-name-en', document.getElementById('inNameEn').value);
+      setAllText('out-gender', document.getElementById('inGender').value);
+      setAllText('out-dob', document.getElementById('inDob').value);
+      setAllText('out-caste', document.getElementById('inCaste').value);
+      setAllText('out-areatype', document.getElementById('inAreaType').value);
+      setAllText('out-mobile', document.getElementById('inMobile').value);
+      setAllText('out-addr', document.getElementById('inAddress').value);
+      setAllText('out-total-area', document.getElementById('inTotalArea').value);
+      setAllText('out-dist', document.getElementById('inDist').value);
+      setAllText('out-taluk', document.getElementById('inTaluk').value);
+      setAllText('out-village', document.getElementById('inVillage').value);
+      setAllText('out-survey', document.getElementById('inSurvey').value);
+
+      clearTimeout(qrDebounce);
+      qrDebounce = setTimeout(updateAutoQr, 300);
+    }
+
+    function applyPhotoSrc(src) {
+      document.querySelectorAll('.dyn-photo').forEach(img => {
+        img.src = src;
+        img.style.display = 'block';
+      });
+      document.getElementById('ph1').style.display = 'none';
+      applyFilters();
+    }
+
+    function loadPhoto(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => applyPhotoSrc(e.target.result);
+      reader.readAsDataURL(file);
+    }
+
+    function loadCustomQr(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      isCustomQr = true;
+      const reader = new FileReader();
+      reader.onload = e => {
+        document.querySelectorAll('.dyn-qr').forEach(img => { img.src = e.target.result; img.style.display = 'block'; });
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function useAutoQr() {
+      isCustomQr = false;
+      document.getElementById('inQr').value = '';
+      updateAutoQr();
+    }
+
+    function applyFilters() {
+      const b = document.getElementById('inBright').value;
+      const c = document.getElementById('inContrast').value;
+      document.getElementById('valBright').textContent = b + '%';
+      document.getElementById('valContrast').textContent = c + '%';
+      document.querySelectorAll('.dyn-photo').forEach(img => {
+        img.style.filter = `brightness(${b}%) contrast(${c}%)`;
+      });
+    }
+
+    async function readPdfFile(event) {
+      const file = event.target.files[0];
+      const status = document.getElementById('pdfStatus');
+      if (!file || !window['pdfjsLib']) return;
+      status.textContent = 'PDF படிக்கப்படுகிறது...';
+      try {
+        const ab = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: ab }).promise;
+        let text = '';
+        for (let i = 1; i <= pdf.numPages; i++) {
+          const page = await pdf.getPage(i);
+          const tc = await page.getTextContent();
+          text += tc.items.map(it => it.str).join(' ') + '\n';
+        }
+        const idM = text.match(/\b(\d{11})\b/);
+        if (idM) document.getElementById('inFarmerId').value = idM[1];
+        const mobM = text.match(/\b([6-9]\d{9})\b/);
+        if (mobM) document.getElementById('inMobile').value = mobM[1];
+        const dobM = text.match(/(\d{2}[\/\-]\d{2}[\/\-]\d{4})/);
+        if (dobM) document.getElementById('inDob').value = dobM[1].replace(/-/g, '/');
+        updateCard();
+        status.textContent = 'PDF படிக்கப்பட்டது! விவரங்களைச் சரிபார்த்துக் கொள்ளவும்.';
+      } catch (e) {
+        status.textContent = 'PDF பிழை: ' + e.message;
+      }
+    }
+
+    function setLayout(layout) {
+      currentLayout = layout;
+      document.body.classList.remove('print-4x6', 'print-a4');
+      document.body.classList.add('print-' + layout);
+      document.getElementById('dynamicPageStyle').textContent =
+        layout === '4x6'
+          ? '@media print { @page { size: 4in 6in portrait; margin: 0; } }'
+          : '@media print { @page { size: A4 portrait; margin: 10mm; } }';
+      document.getElementById('btn4x6').classList.toggle('active', layout === '4x6');
+      document.getElementById('btnA4').classList.toggle('active', layout === 'a4');
+      document.getElementById('layoutBadge').textContent = layout === '4x6' ? '4×6 in • 85.6mm × 54mm' : 'A4 Sheet • 85.6mm × 54mm';
+    }
+
+    function printCards() { setLayout(currentLayout); window.print(); }
+
+    async function downloadAsImage(format) {
+      const st = document.getElementById('exportStatus');
+      st.textContent = 'Generating...';
+      const canvas = await html2canvas(document.getElementById('captureArea'), { scale: 3, useCORS: true, backgroundColor: '#ffffff' });
+      const ext = format === 'jpeg' ? 'jpg' : 'png';
+      const a = document.createElement('a');
+      a.download = `Farmer_ID_${document.getElementById('inFarmerId').value}.${ext}`;
+      a.href = canvas.toDataURL(`image/${format}`, 0.95);
+      a.click();
+      st.textContent = `${ext.toUpperCase()} Downloaded!`;
+    }
+
+    async function downloadAsPdf() {
+      const st = document.getElementById('exportStatus');
+      st.textContent = 'Generating PDF...';
+      const { jsPDF } = window.jspdf;
+      const canvas = await html2canvas(document.getElementById('captureArea'), { scale: 3, useCORS: true, backgroundColor: '#ffffff' });
+      const imgData = canvas.toDataURL('image/jpeg', 0.98);
+      const pdf = currentLayout === '4x6'
+        ? new jsPDF({ orientation: 'portrait', unit: 'in', format: [4, 6] })
+        : new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const w = currentLayout === '4x6' ? 4 : 190;
+      const h = (canvas.height * w) / canvas.width;
+      pdf.addImage(imgData, 'JPEG', currentLayout === '4x6' ? 0 : 10, currentLayout === '4x6' ? Math.max(0, (6 - h) / 2) : 15, w, h);
+      pdf.save(`Farmer_ID_${document.getElementById('inFarmerId').value}.pdf`);
+      st.textContent = 'PDF Downloaded!';
+    }
+
+    function resetForm() { location.reload(); }
+
+    document.addEventListener('paste', function(event) {
+      const items = (event.clipboardData || event.originalEvent.clipboardData).items;
+      for (let i = 0; i < items.length; i++) {
+        if (items[i].type.indexOf('image') !== -1) {
+          const reader = new FileReader();
+          reader.onload = e => applyPhotoSrc(e.target.result);
+          reader.readAsDataURL(items[i].getAsFile());
+          break;
+        }
+      }
+    });
+
+    updateAutoQr();
+  </script>
+<script>
+/* AgriStack PDF Auto-Fill: OCR-first parser for scanned and text PDFs.
+   All processing happens locally in the browser; no Farmer Registry lookup is performed. */
+(function () {
+  let workerPromise;
+  const $ = id => document.getElementById(id);
+  const put = (id, value) => { if (value && $(id)) $(id).value = String(value).trim(); };
+  const clean = s => (s || '').replace(/[|]/g, ' ').replace(/\s+/g, ' ').trim();
+  const loadScript = src => new Promise((resolve, reject) => {
+    const el = document.createElement('script'); el.src = src;
+    el.onload = resolve; el.onerror = () => reject(new Error('OCR library load failed')); document.head.appendChild(el);
+  });
+  async function getWorker(status) {
+    if (!window.Tesseract) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.0/tesseract.min.js');
+    if (!workerPromise) workerPromise = Tesseract.createWorker('eng', 1, {
+      logger: m => { if (m.status && status) status.textContent = 'OCR: ' + m.status + (m.progress ? ' ' + Math.round(m.progress * 100) + '%' : ''); }
+    });
+    return workerPromise;
+  }
+  async function renderPage(pdf, pageNo) {
+    const page = await pdf.getPage(pageNo), base = page.getViewport({ scale: 1 });
+    const viewport = page.getViewport({ scale: 1800 / base.width });
+    const canvas = document.createElement('canvas'); canvas.width = Math.round(viewport.width); canvas.height = Math.round(viewport.height);
+    await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+    return canvas;
+  }
+  async function recognize(worker, canvas, box) {
+    let source = canvas;
+    if (box) {
+      const [x0,y0,x1,y1] = box, c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round((x1-x0)*canvas.width)); c.height = Math.max(1, Math.round((y1-y0)*canvas.height));
+      c.getContext('2d').drawImage(canvas, Math.round(x0*canvas.width), Math.round(y0*canvas.height), c.width, c.height, 0, 0, c.width, c.height);
+      source = c;
+    }
+    const r = await worker.recognize(source); return clean(r.data.text);
+  }
+  function firstMatch(text, regex) { const m = text.match(regex); return m ? clean(m[1]) : ''; }
+  function fillFromText(t1, t2) {
+    let m;
+    m = t1.match(/\b(\d{11})\b/); if (m) put('inFarmerId', m[1]);
+    m = t1.match(/Farmer\s*Name\s*as\s*per\s*Aadhaar\s*in\s*English\s*[:\-]?\s*([A-Za-z][A-Za-z .'-]{1,60})/i); if (m) put('inNameEn', m[1]);
+    m = t1.match(/\b(Female|Male|Other)\b/i); if (m) put('inGender', /^f/i.test(m[1]) ? 'Female' : /^m/i.test(m[1]) ? 'Male' : 'Other');
+    m = t1.match(/Caste\s*Category\s*[:\-]?\s*([A-Za-z]+)/i); if (m) put('inCaste', m[1].toUpperCase());
+    m = t1.match(/Date\s*of\s*Birth\s*[:\-]?\s*(\d{2}[\/.-]\d{2}[\/.-]\d{4})/i); if (m) put('inDob', m[1].replace(/[.-]/g,'/'));
+    m = t1.match(/Mobile\s*Number\s*[:\-]?\s*(\d{10})/i); if (m) put('inMobile', m[1]);
+    m = t1.match(/Farmer\s*ID\s*[:\-]?\s*(\d{11})/i); if (m) put('inFarmerId', m[1]);
+    m = t1.match(/Address\s*In\s*English\s*[:\-]?\s*(.+?)(?=\s+Farmer\s*type|\s+Occupations|$)/i); if (m) put('inAddress', m[1]);
+    if (t2) {
+      // Keep source-language spellings; never invent a Tamil translation when the PDF field is blank.
+      m = t2.match(/TAMIL\s*NADU\s+([A-Z ]{3,40})\s+([A-Za-z ]{2,35})\s+([A-Za-z ]{2,40})/i);
+      if (m) { put('inDist', m[1]); put('inTaluk', m[2]); put('inVillage', m[3]); }
+      m = t2.match(/\b(\d{1,5})\s+([A-Z0-9/.-]{1,12})\b/); if (m) put('inSurvey', m[1] + (m[2] ? '/' + m[2] : ''));
+      m = t2.match(/Total\s*Land\s*Area\s*Owned\s*\(Hectare\)\s*[:\-]?\s*([\d.]+)/i); if (m) put('inTotalArea', m[1] + ' Hectare');
+    }
+  }
+  window.readPdfFile = async function (event) {
+    const file = event.target.files && event.target.files[0], status = $('pdfStatus');
+    if (!file || !status) return;
+    if (file.type !== 'application/pdf' && !/\.pdf$/i.test(file.name)) { status.textContent = 'PDF கோப்பை மட்டும் தேர்வு செய்யவும்.'; return; }
+    const ids = ['inFarmerId','inNameEn','inNameTa','inGender','inDob','inCaste','inMobile','inAddress','inTotalArea','inDist','inTaluk','inVillage','inSurvey'];
+    ids.forEach(id => { if ($(id)) $(id).value = ''; });
+    try {
+      status.textContent = 'PDF திறக்கப்படுகிறது...';
+      const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+      const worker = await getWorker(status);
+      const p1 = await renderPage(pdf, 1);
+      status.textContent = 'பக்கம் 1: விவசாயி விவரங்கள் படிக்கப்படுகிறது...';
+      const text1 = await recognize(worker, p1);
+      // Targeted OCR crops help when the PDF is a scanned image and labels are faint.
+      const crops1 = await Promise.all([
+        recognize(worker, p1, [.02,.20,.66,.32]), // Farmer ID / enrollment
+        recognize(worker, p1, [.02,.34,.61,.42]), // English name
+        recognize(worker, p1, [.60,.34,.98,.42]), // local-language name
+        recognize(worker, p1, [.02,.40,.98,.49]), // gender, caste, DOB
+        recognize(worker, p1, [.02,.53,.66,.61]), // mobile
+        recognize(worker, p1, [.02,.64,.75,.73])  // address
+      ]);
+      fillFromText(text1 + ' ' + crops1.join(' '), '');
+      const id = firstMatch(crops1[0] + ' ' + text1, /\b(\d{11})\b/); if (id) put('inFarmerId', id);
+      const name = firstMatch(crops1[1], /(?:English)?\s*([A-Z][A-Za-z .'-]{2,55})$/i); if (name && !/farmer|aadhaar/i.test(name)) put('inNameEn', name);
+      const tamil = (crops1[2].match(/[\u0B80-\u0BFF][\u0B80-\u0BFF\s.]*/g) || []).join(' ').trim();
+      if (tamil) put('inNameTa', tamil);
+      const mobile = firstMatch(crops1[4] + ' ' + text1, /\b([6-9]\d{9})\b/); if (mobile) put('inMobile', mobile);
+      const address = firstMatch(crops1[5], /(?:Address\s*In\s*English)?\s*[:\-]?\s*(NO\s*\d.*|\d+.*)/i); if (address) put('inAddress', address);
+
+      if (pdf.numPages >= 2) {
+        status.textContent = 'பக்கம் 2: நில விவரங்கள் படிக்கப்படுகிறது...';
+        const p2 = await renderPage(pdf, 2), text2 = await recognize(worker, p2);
+        const landCells = await Promise.all([
+          recognize(worker,p2,[.10,.12,.20,.34]), // district
+          recognize(worker,p2,[.20,.12,.29,.34]), // sub-district
+          recognize(worker,p2,[.29,.12,.39,.34]), // village
+          recognize(worker,p2,[.39,.12,.47,.34]), // survey and subdivision
+          recognize(worker,p2,[.48,.12,.64,.34]), // owner/identifier fields
+          recognize(worker,p2,[.02,.32,.60,.39])  // total area row
+        ]);
+        fillFromText('', text2 + ' ' + landCells.join(' '));
+        const district = firstMatch(landCells[0], /(?:TAMIL\s*NADU)?\s*([A-Z][A-Z ]{2,30})/i);
+        const taluk = firstMatch(landCells[1], /([A-Za-z][A-Za-z ]{2,25})/);
+        const village = firstMatch(landCells[2], /([A-Za-z][A-Za-z ]{2,30})/);
+        if (district && !/district|state/i.test(district)) put('inDist', district);
+        if (taluk && !/district|sub/i.test(taluk)) put('inTaluk', taluk);
+        if (village && !/village/i.test(village)) put('inVillage', village);
+        const survey = (landCells[3].match(/\d{1,5}\s*(?:\/\s*[A-Z0-9-]+)?/i) || [])[0]; if (survey) put('inSurvey', survey.replace(/\s/g,''));
+        const total = firstMatch(text2 + ' ' + landCells[5], /Total\s*Land\s*Area\s*Owned\s*\(Hectare\)\s*([\d.]+)/i) || firstMatch(text2, /Hectare\s*\)?\s*([\d.]+)/i);
+        if (total) put('inTotalArea', total + ' Hectare');
+      }
+      // Page 1 in some registrations has local-language name/address fields blank.
+      // Do not fabricate Tamil spellings; user can type/correct them manually.
+      if (typeof updateCard === 'function') updateCard();
+      const labels = {inFarmerId:'Farmer ID',inNameEn:'English name',inNameTa:'தமிழ் பெயர்',inGender:'Gender',inDob:'DOB',inCaste:'Caste',inMobile:'Mobile',inAddress:'Address',inTotalArea:'Total land area',inDist:'District',inTaluk:'Taluk',inVillage:'Village',inSurvey:'Survey number'};
+      const missing = Object.keys(labels).filter(id => !$(id).value).map(id => labels[id]);
+      status.textContent = 'PDF வாசிப்பு முடிந்தது. ' + (missing.length ? 'சரிபார்க்க / நிரப்ப வேண்டியவை: ' + missing.join(', ') + '. ' : 'கிடைத்த விவரங்கள் நிரப்பப்பட்டன. ') + 'OCR முடிவுகளை அசல் PDF-உடன் ஒப்பிட்டு சரிபார்க்கவும். தமிழ் புலங்கள் PDF-ல் இல்லாவிட்டால் கைமுறையாக நிரப்பவும்.';
+    } catch (error) {
+      console.error(error); status.textContent = 'PDF படிக்க முடியவில்லை: ' + error.message + '. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.';
+    }
+  };
+})();
+</script>
+
+</body>
+</html>
